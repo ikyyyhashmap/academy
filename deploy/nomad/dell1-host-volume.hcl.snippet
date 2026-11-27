@@ -1,0 +1,7 @@
+# Add inside `client { ... }` on dell1 (/etc/nomad.d/client.hcl or nomad-client.hcl.j2)
+# Ensure directory exists: sudo mkdir -p /srv/nomad-data/academy-pg && sudo chown 70:70 /srv/nomad-data/academy-pg
+
+host_volume "academy_pg" {
+  path      = "/srv/nomad-data/academy-pg"
+  read_only = false
+}

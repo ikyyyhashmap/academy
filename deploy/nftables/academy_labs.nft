@@ -1,0 +1,18 @@
+# Dedicated nftables table for student lab egress isolation (runnerd / Phase 3)
+# Apply with: sudo nft -f deploy/nftables/academy_labs.nft
+# Never flush host tables; this table is self-contained.
+
+table inet academy_labs {
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+
+        # Drop student lab bridge/veth egress to RFC1918, Tailscale CGNAT, and link-local
+        ip saddr 10.200.0.0/16 ip daddr {
+            10.0.0.0/8,
+            172.16.0.0/12,
+            192.168.0.0/16,
+            100.64.0.0/10,
+            169.254.0.0/16
+        } counter drop
+    }
+}

@@ -1,0 +1,9 @@
+slug: ospf-area0-repair
+title: OSPF Area 0 Adjacency Repair
+mode: network
+category: Routing
+difficulty: medium
+points: 100
+tags: [frr, ospf, veth, netacad]
+topology: topology.yaml
+grader: grade.sh

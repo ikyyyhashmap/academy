@@ -1,0 +1,10 @@
+slug: midterm-netsec-ptsa
+title: Midterm Network & Security PTSA
+description: Timed hands-on Skills Assessment combining OSPF topology repair and host privilege audit.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: ospf-area0-repair
+    points: 60
+  - unit_slug: linux-privesc-suid
+    points: 40
