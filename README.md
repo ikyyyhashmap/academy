@@ -58,6 +58,9 @@ flowchart LR
 │   └── README.md        # Datacenter deployment runbook
 ├── docs/
 │   └── TEACHER_AUTHORING_GUIDE.md
+├── .agents/
+│   └── skills/
+│       └── academy-teacher/SKILL.md   # Reusable AI agent skill for curriculum authoring
 ├── testdata/content/    # Curriculum repo (roadmaps, courses, practice, exams, blog)
 ├── web/                 # Svelte 5 frontend
 ├── Containerfile        # Multi-stage OCI build (node -> golang -> alpine)
@@ -115,7 +118,7 @@ See [deploy/README.md](deploy/README.md) for the full Nomad + Podman + HAProxy +
 ## Curriculum Authoring & Teacher Guide
 
 All courses, roadmaps, coding problems, CTF labs, exams, and blog posts are authored in Git.
-Read [docs/TEACHER_AUTHORING_GUIDE.md](docs/TEACHER_AUTHORING_GUIDE.md) for full YAML/Markdown templates and classroom workflows.
+Read [docs/TEACHER_AUTHORING_GUIDE.md](docs/TEACHER_AUTHORING_GUIDE.md) for full YAML/Markdown templates and classroom workflows, or use the [.agents/skills/academy-teacher/SKILL.md](.agents/skills/academy-teacher/SKILL.md) agent skill.
 
 Common CLI commands:
 ```bash
