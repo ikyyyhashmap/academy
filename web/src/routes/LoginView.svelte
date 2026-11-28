@@ -126,18 +126,20 @@
       </button>
     </form>
 
-    <div class="divider">
-      <span class="font-mono text-[11px] text-[var(--text-muted)]">PROTOTYPE DEMO ACCOUNTS</span>
-    </div>
+    {#if store.backendStatus !== 'connected'}
+      <div class="divider">
+        <span class="font-mono text-[11px] text-[var(--text-muted)]">PROTOTYPE DEMO ACCOUNTS</span>
+      </div>
 
-    <div class="grid gap-2 sm:grid-cols-2">
-      <button type="button" class="btn" onclick={() => demoSignIn('student')}>
-        <span>Student (Maya Lin)</span>
-      </button>
-      <button type="button" class="btn" onclick={() => demoSignIn('instructor')}>
-        <span>Instructor (Prof. Vance)</span>
-      </button>
-    </div>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <button type="button" class="btn" onclick={() => demoSignIn('student')}>
+          <span>Student (Maya Lin)</span>
+        </button>
+        <button type="button" class="btn" onclick={() => demoSignIn('instructor')}>
+          <span>Instructor (Prof. Vance)</span>
+        </button>
+      </div>
+    {/if}
   </div>
 </div>
 

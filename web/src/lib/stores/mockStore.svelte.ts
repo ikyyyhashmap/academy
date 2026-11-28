@@ -1007,6 +1007,7 @@ class AcademyStore {
   checkpointSolved = $state<Record<string, boolean>>({});
   enrolledClassroomIds = $state<string[]>(['cs-410-netsec', 'cs-302-systems']);
   backendStatus = $state<'checking' | 'connected' | 'offline'>('checking');
+  authChecked = $state(false);
   authenticatedUser = $state<ApiUser | null>(null);
 
   constructor() {
@@ -1103,6 +1104,20 @@ class AcademyStore {
     if (!unit) return;
     const s = this.getOrCreateSession(unit);
     s.status = 'booting';
+    if (this.backendStatus === 'connected' && this.authenticatedUser) {
+      void apiPost<{ id: string; status: 'running'; targetIp: string; ttlSeconds: number }>(
+        `/api/labs/${encodeURIComponent(unitSlug)}/start`
+      )
+        .then((res) => {
+          s.status = res.status;
+          s.targetIp = res.targetIp;
+          s.ttlSeconds = res.ttlSeconds;
+        })
+        .catch(() => {
+          s.status = 'running';
+        });
+      return;
+    }
     window.setTimeout(() => {
       s.status = 'running';
       if (s.ttlSeconds <= 0) s.ttlSeconds = 3600;
@@ -1112,6 +1127,9 @@ class AcademyStore {
   stopLab(unitSlug: string): void {
     const s = this.labSessions[unitSlug];
     if (s) s.status = 'stopped';
+    if (this.backendStatus === 'connected' && this.authenticatedUser) {
+      void apiPost(`/api/labs/${encodeURIComponent(unitSlug)}/stop`).catch(() => {});
+    }
   }
 
   resetLab(unitSlug: string): void {
@@ -1136,6 +1154,9 @@ class AcademyStore {
   extendLabTtl(unitSlug: string, seconds = 1800): void {
     const s = this.labSessions[unitSlug];
     if (s) s.ttlSeconds += seconds;
+    if (this.backendStatus === 'connected' && this.authenticatedUser) {
+      void apiPost(`/api/labs/${encodeURIComponent(unitSlug)}/extend`).catch(() => {});
+    }
   }
 
   markNetworkFixApplied(unitSlug: string, fixKey: string): void {
@@ -1743,15 +1764,17 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
       this.backendStatus = 'connected';
     } catch {
       this.backendStatus = 'offline';
+      this.authChecked = true;
       return;
     }
 
-    const [rmRes, unitRes, blogRes, examRes, syncRes, meRes] = await Promise.allSettled([
+    const [rmRes, unitRes, blogRes, examRes, syncRes, lbRes, meRes] = await Promise.allSettled([
       apiGet<ApiRoadmap[]>('/api/roadmaps'),
       apiGet<ApiUnit[]>('/api/units'),
       apiGet<ApiBlogPost[]>('/api/blog'),
       apiGet<ApiExam[]>('/api/exams'),
       apiGet<ApiSyncRun[]>('/api/admin/sync-runs'),
+      apiGet<LeaderboardEntry[]>('/api/leaderboard'),
       apiGet<ApiUser>('/api/auth/me')
     ]);
 
@@ -1819,7 +1842,7 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
       }
     }
 
-    if (syncRes.status === 'fulfilled' && syncRes.value.length > 0) {
+    if (syncRes.status === 'fulfilled') {
       this.syncLogs = syncRes.value.map((s) => ({
         id: `sync-${s.id}`,
         commitSha: s.commitSha,
@@ -1830,12 +1853,26 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
       }));
     }
 
+    if (lbRes.status === 'fulfilled') {
+      this.leaderboardUsers = lbRes.value;
+    }
+
     if (meRes.status === 'fulfilled') {
       this.applyAuthenticatedUser(meRes.value);
       await this.hydrateAuthenticatedState();
     } else {
-      this.authenticatedUser = null;
+      this.clearAuthenticatedState();
     }
+    this.authChecked = true;
+  }
+
+  private clearAuthenticatedState(): void {
+    this.authenticatedUser = null;
+    this.classrooms = [];
+    this.enrolledClassroomIds = [];
+    this.solvedUnits = {};
+    this.activeLabsMonitor = [];
+    this.submissions = [];
   }
 
   private applyAuthenticatedUser(user: ApiUser): void {
@@ -1874,8 +1911,67 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
         }));
         this.enrolledClassroomIds = details.map((d) => d.id);
       }
+      if (this.role === 'instructor') {
+        try {
+          const labs = await apiGet<Array<{
+            id: string;
+            studentName: string;
+            studentHandle: string;
+            unitSlug: string;
+            workerNode: string;
+            status: 'running' | 'stopped';
+            ttlSeconds: number;
+          }>>('/api/admin/labs');
+          this.activeLabsMonitor = labs.map((l) => {
+            const u = this.getUnit(l.unitSlug);
+            return {
+              id: l.id,
+              studentName: l.studentName,
+              studentHandle: l.studentHandle,
+              unitSlug: l.unitSlug,
+              unitTitle: u?.title ?? l.unitSlug,
+              mode: u?.mode === 'network' ? 'network' : 'ctf',
+              workerNode: l.workerNode,
+              memoryMb: 256,
+              ttlSeconds: l.ttlSeconds,
+              status: l.status
+            };
+          });
+        } catch {
+          // Keep existing monitor rows if endpoint unavailable
+        }
+      }
     } catch {
       // Keep existing state if partial fetch fails
+    }
+  }
+
+  async loadUnitSubmissions(unitSlug: string): Promise<void> {
+    if (this.backendStatus !== 'connected' || !this.authenticatedUser) return;
+    try {
+      const rows = await apiGet<Array<{
+        id: string;
+        unitSlug: string;
+        language: CodeLanguage;
+        verdict: Submission['verdict'];
+        runtimeMs: number;
+        memoryMb: number;
+        passedTests: number;
+        totalTests: number;
+        stdout: string;
+        timestamp: string;
+      }>>(`/api/units/${encodeURIComponent(unitSlug)}/submissions`);
+      if (rows.length > 0) {
+        const mapped: Submission[] = rows.map((r) => ({
+          ...r,
+          verdict: r.verdict || 'AC',
+          code: ''
+        }));
+        const others = this.submissions.filter((s) => s.unitSlug !== unitSlug);
+        this.submissions = [...mapped, ...others];
+      }
+    } catch {
+      // Keep local submissions
     }
   }
 
@@ -1926,7 +2022,7 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
         // Ignore
       }
     }
-    this.authenticatedUser = null;
+    this.clearAuthenticatedState();
   }
 
   async triggerSync(): Promise<void> {

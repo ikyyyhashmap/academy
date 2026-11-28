@@ -1,21 +1,27 @@
 package server
 
 import (
+	"bytes"
+	"context"
 	"crypto/rand"
+	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"academy/internal/auth"
 	"academy/internal/catalog"
 	"academy/internal/db"
 	"academy/internal/grading"
+	"github.com/coder/websocket"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 )
@@ -25,13 +31,18 @@ type Config struct {
 	ForgejoWebhookSecret string
 	WebDistDir           string
 	ContentDir           string
+	ContentGitURL        string
+	RunnerAuthToken      string
+	RunnerURL            string
 	CookieSecure         bool
 }
 
 type Server struct {
-	q   *db.Queries
-	cfg Config
-	mux *http.ServeMux
+	q      *db.Queries
+	cfg    Config
+	mux    *http.ServeMux
+	rl     *RateLimiter
+	syncMu sync.Mutex
 }
 
 func New(q *db.Queries, cfg Config) *Server {
@@ -39,6 +50,7 @@ func New(q *db.Queries, cfg Config) *Server {
 		q:   q,
 		cfg: cfg,
 		mux: http.NewServeMux(),
+		rl:  NewRateLimiter(),
 	}
 	s.routes()
 	return s
@@ -50,8 +62,8 @@ func (s *Server) Handler() http.Handler {
 
 func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/health", s.handleHealth)
-	s.mux.HandleFunc("POST /api/auth/register", s.handleRegister)
-	s.mux.HandleFunc("POST /api/auth/login", s.handleLogin)
+	s.mux.Handle("POST /api/auth/register", s.rl.Middleware(5, time.Minute)(http.HandlerFunc(s.handleRegister)))
+	s.mux.Handle("POST /api/auth/login", s.rl.Middleware(10, time.Minute)(http.HandlerFunc(s.handleLogin)))
 	s.mux.HandleFunc("POST /api/auth/logout", s.handleLogout)
 	s.mux.Handle("GET /api/auth/me", auth.RequireAuth(http.HandlerFunc(s.handleMe)))
 	s.mux.Handle("GET /api/me/solves", auth.RequireAuth(http.HandlerFunc(s.handleMySolves)))
@@ -63,12 +75,20 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/blog", s.handleListBlog)
 	s.mux.HandleFunc("GET /api/blog/{slug}", s.handleGetBlog)
 	s.mux.HandleFunc("GET /api/exams", s.handleListExams)
+	s.mux.HandleFunc("GET /api/exams/{id}", s.handleGetExam)
+	s.mux.HandleFunc("GET /api/leaderboard", s.handleLeaderboard)
+
+	s.mux.Handle("POST /api/labs/{slug}/start", auth.RequireAuth(http.HandlerFunc(s.handleStartLab)))
+	s.mux.Handle("POST /api/labs/{slug}/stop", auth.RequireAuth(http.HandlerFunc(s.handleStopLab)))
+	s.mux.Handle("POST /api/labs/{slug}/extend", auth.RequireAuth(http.HandlerFunc(s.handleExtendLab)))
+	s.mux.Handle("GET /api/labs/{slug}/ws", auth.RequireAuth(http.HandlerFunc(s.handleLabWS)))
 
 	s.mux.Handle("POST /api/exams/{id}/start", auth.RequireAuth(http.HandlerFunc(s.handleStartExam)))
 	s.mux.Handle("POST /api/exams/{id}/submit", auth.RequireAuth(http.HandlerFunc(s.handleSubmitExam)))
 	s.mux.Handle("PUT /api/exams/{id}/report", auth.RequireAuth(http.HandlerFunc(s.handleUpdateExamReport)))
 
-	s.mux.Handle("POST /api/units/{slug}/flag", auth.RequireAuth(http.HandlerFunc(s.handleSubmitFlag)))
+	s.mux.Handle("POST /api/units/{slug}/flag", s.rl.Middleware(15, time.Minute)(auth.RequireAuth(http.HandlerFunc(s.handleSubmitFlag))))
+	s.mux.Handle("GET /api/units/{slug}/submissions", auth.RequireAuth(http.HandlerFunc(s.handleListSubmissions)))
 	s.mux.Handle("POST /api/units/{slug}/submissions", auth.RequireAuth(http.HandlerFunc(s.handleCreateSubmission)))
 
 	s.mux.Handle("GET /api/classrooms", auth.RequireAuth(http.HandlerFunc(s.handleListClassrooms)))
@@ -80,6 +100,11 @@ func (s *Server) routes() {
 
 	s.mux.HandleFunc("GET /api/admin/sync-runs", s.handleListSyncRuns)
 	s.mux.Handle("POST /api/admin/sync", auth.RequireRole("instructor", "admin")(http.HandlerFunc(s.handleTriggerSync)))
+	s.mux.Handle("GET /api/admin/labs", auth.RequireRole("instructor", "admin")(http.HandlerFunc(s.handleListRunningLabs)))
+	s.mux.Handle("POST /api/admin/users/role", auth.RequireRole("instructor", "admin")(http.HandlerFunc(s.handleUpdateUserRole)))
+
+	s.mux.Handle("POST /api/internal/runner/claim", s.requireRunnerToken(http.HandlerFunc(s.handleRunnerClaim)))
+	s.mux.Handle("POST /api/internal/runner/complete", s.requireRunnerToken(http.HandlerFunc(s.handleRunnerComplete)))
 
 	s.mux.HandleFunc("POST /api/webhooks/forgejo", s.handleForgejoWebhook)
 	s.mux.HandleFunc("GET /", s.handleSPA)
@@ -228,10 +253,7 @@ type unitDTO struct {
 }
 
 func toUnitDTO(u db.Unit) unitDTO {
-	spec := json.RawMessage(u.SpecJson)
-	if len(spec) == 0 {
-		spec = json.RawMessage("{}")
-	}
+	spec := sanitizeUnitSpecJSON(u.SpecJson)
 	tags := u.Tags
 	if tags == nil {
 		tags = []string{}
@@ -250,6 +272,58 @@ func toUnitDTO(u db.Unit) unitDTO {
 		Spec:       spec,
 		CommitSha:  u.CommitSha,
 	}
+}
+
+// sanitizeUnitSpecJSON strips hidden evaluation tests before a unit spec is
+// exposed over the public catalog API. Sample tests stay visible so the
+// workspace "Run" panel can execute them, but hidden inputs and expected
+// outputs must never leave the control plane (they are only served to
+// runnerd via the authenticated claim endpoint).
+func sanitizeUnitSpecJSON(raw []byte) json.RawMessage {
+	if len(raw) == 0 {
+		return json.RawMessage("{}")
+	}
+	var spec map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &spec); err != nil {
+		return json.RawMessage(raw)
+	}
+	testsRaw, ok := spec["tests"]
+	if !ok {
+		return json.RawMessage(raw)
+	}
+	var tests []map[string]json.RawMessage
+	if err := json.Unmarshal(testsRaw, &tests); err != nil {
+		return json.RawMessage(raw)
+	}
+	visible := make([]json.RawMessage, 0, len(tests))
+	for _, tc := range tests {
+		var hidden bool
+		if h, ok := tc["isHidden"]; ok {
+			_ = json.Unmarshal(h, &hidden)
+		}
+		if hidden {
+			continue
+		}
+		encoded, err := json.Marshal(tc)
+		if err != nil {
+			return json.RawMessage(raw)
+		}
+		visible = append(visible, encoded)
+	}
+	if len(visible) == 0 {
+		delete(spec, "tests")
+	} else {
+		encoded, err := json.Marshal(visible)
+		if err != nil {
+			return json.RawMessage(raw)
+		}
+		spec["tests"] = encoded
+	}
+	out, err := json.Marshal(spec)
+	if err != nil {
+		return json.RawMessage(raw)
+	}
+	return out
 }
 
 type blogDTO struct {
@@ -403,6 +477,19 @@ func (s *Server) handleListExams(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
+func (s *Server) handleGetExam(w http.ResponseWriter, r *http.Request) {
+	row, err := s.q.GetExam(r.Context(), r.PathValue("id"))
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "exam not found")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, toExamDTO(row))
+}
+
 func (s *Server) handleStartExam(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFromContext(r.Context())
 	ex, err := s.q.GetExam(r.Context(), r.PathValue("id"))
@@ -423,21 +510,66 @@ func (s *Server) handleStartExam(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, attempt)
 }
 
+func computeExamScore(tasksJSON []byte, solvedSlugs map[string]bool) int32 {
+	var tasks []catalog.ExamTask
+	if err := json.Unmarshal(tasksJSON, &tasks); err != nil {
+		return 0
+	}
+	var total int32
+	for _, t := range tasks {
+		if solvedSlugs[t.UnitSlug] {
+			total += int32(t.Points)
+		}
+	}
+	return total
+}
+
+func canManageClassroom(u auth.User, instructorID string) bool {
+	return u.Role == "admin" || instructorID == u.ID
+}
+
+func canAccessClassroom(u auth.User, instructorID string, memberIDs []string) bool {
+	if canManageClassroom(u, instructorID) {
+		return true
+	}
+	for _, id := range memberIDs {
+		if id == u.ID {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Server) handleSubmitExam(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFromContext(r.Context())
-	var body struct {
-		Score int32 `json:"score"`
+	ex, err := s.q.GetExam(r.Context(), r.PathValue("id"))
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "exam not found")
+		return
 	}
-	_ = json.NewDecoder(r.Body).Decode(&body)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	solves, err := s.q.ListUserSolves(r.Context(), u.ID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	solvedMap := make(map[string]bool, len(solves))
+	for _, sv := range solves {
+		solvedMap[sv.UnitSlug] = true
+	}
+	totalScore := computeExamScore(ex.TasksJson, solvedMap)
 	if err := s.q.SubmitExamAttempt(r.Context(), db.SubmitExamAttemptParams{
-		ExamID: r.PathValue("id"),
+		ExamID: ex.ID,
 		UserID: u.ID,
-		Score:  pgtype.Int4{Int32: body.Score, Valid: true},
+		Score:  pgtype.Int4{Int32: totalScore, Valid: true},
 	}); err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]bool{"submitted": true})
+	writeJSON(w, http.StatusOK, map[string]any{"submitted": true, "score": totalScore})
 }
 
 func (s *Server) handleUpdateExamReport(w http.ResponseWriter, r *http.Request) {
@@ -583,7 +715,22 @@ func (s *Server) handleJoinClassroom(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleClassroomGradebook(w http.ResponseWriter, r *http.Request) {
-	rows, err := s.q.ListClassroomGradebook(r.Context(), r.PathValue("id"))
+	u, _ := auth.UserFromContext(r.Context())
+	id := r.PathValue("id")
+	cls, err := s.q.GetClassroomByID(r.Context(), id)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "classroom not found")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if !canManageClassroom(u, cls.InstructorID) {
+		writeErr(w, http.StatusForbidden, "forbidden")
+		return
+	}
+	rows, err := s.q.ListClassroomGradebook(r.Context(), id)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
@@ -621,6 +768,7 @@ func (s *Server) handleMySolves(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFromContext(r.Context())
 	id := r.PathValue("id")
 	cls, err := s.q.GetClassroomByID(r.Context(), id)
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -636,6 +784,15 @@ func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) 
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	memberIDs := make([]string, 0, len(members))
+	for _, m := range members {
+		memberIDs = append(memberIDs, m.ID)
+	}
+	if !canAccessClassroom(u, cls.InstructorID, memberIDs) {
+		writeErr(w, http.StatusForbidden, "forbidden")
+		return
+	}
+	isManager := canManageClassroom(u, cls.InstructorID)
 	assignments, err := s.q.ListClassroomAssignments(r.Context(), id)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
@@ -671,6 +828,9 @@ func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) 
 
 	studentsOut := make([]studentDTO, 0, len(members))
 	for _, m := range members {
+		if !isManager && m.ID != u.ID {
+			continue
+		}
 		studentsOut = append(studentsOut, studentDTO{
 			ID:     m.ID,
 			Name:   m.DisplayName,
@@ -690,6 +850,9 @@ func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) 
 	}
 	gradesOut := make([]gradeDTO, 0, len(gradebook))
 	for _, g := range gradebook {
+		if !isManager && g.StudentID != u.ID {
+			continue
+		}
 		status := "missing"
 		var submittedAt *string
 		if g.SolvedAt.Valid {
@@ -711,11 +874,15 @@ func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) 
 		})
 	}
 
+	inviteCode := ""
+	if isManager {
+		inviteCode = cls.InviteCode
+	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"id":           cls.ID,
 		"name":         cls.Name,
 		"term":         cls.Term,
-		"inviteCode":   cls.InviteCode,
+		"inviteCode":   inviteCode,
 		"instructorId": cls.InstructorID,
 		"students":     studentsOut,
 		"assignments":  assignOut,
@@ -724,6 +891,21 @@ func (s *Server) handleClassroomDetails(w http.ResponseWriter, r *http.Request) 
 }
 
 func (s *Server) handleCreateAssignment(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFromContext(r.Context())
+	id := r.PathValue("id")
+	cls, err := s.q.GetClassroomByID(r.Context(), id)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "classroom not found")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if !canManageClassroom(u, cls.InstructorID) {
+		writeErr(w, http.StatusForbidden, "forbidden")
+		return
+	}
 	var body struct {
 		Title      string `json:"title"`
 		TargetType string `json:"targetType"`
@@ -824,6 +1006,451 @@ func (s *Server) handleTriggerSync(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (s *Server) handleListSubmissions(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFromContext(r.Context())
+	rows, err := s.q.ListSubmissionsByUserAndUnit(r.Context(), db.ListSubmissionsByUserAndUnitParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	type subDTO struct {
+		ID          string  `json:"id"`
+		UnitSlug    string  `json:"unitSlug"`
+		Language    string  `json:"language"`
+		Status      string  `json:"status"`
+		Verdict     string  `json:"verdict"`
+		RuntimeMs   int32   `json:"runtimeMs"`
+		MemoryMb    float64 `json:"memoryMb"`
+		PassedTests int32   `json:"passedTests"`
+		TotalTests  int32   `json:"totalTests"`
+		Stdout      string  `json:"stdout"`
+		Timestamp   string  `json:"timestamp"`
+	}
+	out := make([]subDTO, 0, len(rows))
+	for _, row := range rows {
+		ts := ""
+		if row.CreatedAt.Valid {
+			ts = row.CreatedAt.Time.Format("15:04:05")
+		}
+		out = append(out, subDTO{
+			ID:          row.ID,
+			UnitSlug:    row.UnitSlug,
+			Language:    row.Language,
+			Status:      row.Status,
+			Verdict:     row.Verdict,
+			RuntimeMs:   row.RuntimeMs,
+			MemoryMb:    row.MemoryMb,
+			PassedTests: row.PassedTests,
+			TotalTests:  row.TotalTests,
+			Stdout:      row.Stdout,
+			Timestamp:   ts,
+		})
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) handleListRunningLabs(w http.ResponseWriter, r *http.Request) {
+	rows, err := s.q.ListRunningLabSessions(r.Context())
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	type labDTO struct {
+		ID            string `json:"id"`
+		StudentName   string `json:"studentName"`
+		StudentHandle string `json:"studentHandle"`
+		UnitSlug      string `json:"unitSlug"`
+		WorkerNode    string `json:"workerNode"`
+		Status        string `json:"status"`
+		TargetIP      string `json:"targetIp"`
+		TtlSeconds    int    `json:"ttlSeconds"`
+	}
+	out := make([]labDTO, 0, len(rows))
+	for _, row := range rows {
+		ttl := 0
+		if row.TtlExpiresAt.Valid {
+			ttl = int(time.Until(row.TtlExpiresAt.Time).Seconds())
+			if ttl < 0 {
+				ttl = 0
+			}
+		}
+		out = append(out, labDTO{
+			ID:            row.ID,
+			StudentName:   row.DisplayName,
+			StudentHandle: row.Handle,
+			UnitSlug:      row.UnitSlug,
+			WorkerNode:    row.WorkerNode,
+			Status:        row.Status,
+			TargetIP:      row.TargetIp,
+			TtlSeconds:    ttl,
+		})
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) requireRunnerToken(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if s.cfg.RunnerAuthToken == "" {
+			writeErr(w, http.StatusServiceUnavailable, "runner auth token not configured")
+			return
+		}
+		const prefix = "Bearer "
+		authHdr := r.Header.Get("Authorization")
+		if !strings.HasPrefix(authHdr, prefix) {
+			writeErr(w, http.StatusUnauthorized, "missing bearer token")
+			return
+		}
+		tok := strings.TrimPrefix(authHdr, prefix)
+		if subtle.ConstantTimeCompare([]byte(tok), []byte(s.cfg.RunnerAuthToken)) != 1 {
+			writeErr(w, http.StatusUnauthorized, "invalid runner token")
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func (s *Server) handleRunnerClaim(w http.ResponseWriter, r *http.Request) {
+	job, err := s.q.ClaimNextGradingJob(r.Context())
+	if errors.Is(err, pgx.ErrNoRows) {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	var spec catalog.UnitSpec
+	if u, err := s.q.GetUnit(r.Context(), job.UnitSlug); err == nil && len(u.SpecJson) > 0 {
+		_ = json.Unmarshal(u.SpecJson, &spec)
+	}
+	tl := spec.TimeLimitMs
+	if tl <= 0 {
+		tl = 2000
+	}
+	mem := spec.MemoryLimitMb
+	if mem <= 0 {
+		mem = 128
+	}
+
+	writeJSON(w, http.StatusOK, map[string]any{
+		"id":            job.ID,
+		"userId":        job.UserID,
+		"unitSlug":      job.UnitSlug,
+		"language":      job.Language,
+		"code":          job.Code,
+		"timeLimitMs":   tl,
+		"memoryLimitMb": mem,
+		"tests":         spec.Tests,
+	})
+}
+
+// checkRoleChange enforces least privilege for role assignment: only an admin
+// may grant the admin role or modify an existing admin account. Instructors may
+// still promote students to instructor.
+func checkRoleChange(actorRole, targetRole, newRole string) error {
+	if actorRole != "admin" && actorRole != "instructor" {
+		return errors.New("insufficient role to modify user roles")
+	}
+	if actorRole == "admin" {
+		return nil
+	}
+	if targetRole == "admin" {
+		return errors.New("only admins can modify admin accounts")
+	}
+	if newRole == "admin" {
+		return errors.New("only admins can grant the admin role")
+	}
+	return nil
+}
+
+func (s *Server) handleUpdateUserRole(w http.ResponseWriter, r *http.Request) {
+	actor, ok := auth.UserFromContext(r.Context())
+	if !ok {
+		writeErr(w, http.StatusUnauthorized, "authentication required")
+		return
+	}
+	var body struct {
+		Identifier string `json:"identifier"`
+		Role       string `json:"role"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeErr(w, http.StatusBadRequest, "invalid json")
+		return
+	}
+	identifier := strings.TrimSpace(body.Identifier)
+	if identifier == "" {
+		writeErr(w, http.StatusBadRequest, "identifier is required")
+		return
+	}
+	switch body.Role {
+	case "student", "instructor", "admin":
+	default:
+		writeErr(w, http.StatusBadRequest, "invalid role")
+		return
+	}
+	target, err := s.q.GetUserByHandleOrEmail(r.Context(), identifier)
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "user not found")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if err := checkRoleChange(actor.Role, target.Role, body.Role); err != nil {
+		writeErr(w, http.StatusForbidden, err.Error())
+		return
+	}
+	if err := s.q.UpdateUserRole(r.Context(), db.UpdateUserRoleParams{
+		Handle: identifier,
+		Role:   body.Role,
+	}); err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "identifier": target.Handle, "role": body.Role})
+}
+
+func (s *Server) handleRunnerComplete(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		ID          string  `json:"id"`
+		UserID      string  `json:"userId"`
+		UnitSlug    string  `json:"unitSlug"`
+		Verdict     string  `json:"verdict"`
+		RuntimeMs   int32   `json:"runtimeMs"`
+		MemoryMb    float64 `json:"memoryMb"`
+		PassedTests int32   `json:"passedTests"`
+		TotalTests  int32   `json:"totalTests"`
+		Stdout      string  `json:"stdout"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeErr(w, http.StatusBadRequest, "invalid json")
+		return
+	}
+	if err := s.q.CompleteSubmission(r.Context(), db.CompleteSubmissionParams{
+		ID:          body.ID,
+		Verdict:     body.Verdict,
+		RuntimeMs:   body.RuntimeMs,
+		MemoryMb:    body.MemoryMb,
+		PassedTests: body.PassedTests,
+		TotalTests:  body.TotalTests,
+		Stdout:      body.Stdout,
+	}); err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if body.Verdict == "AC" && body.UserID != "" && body.UnitSlug != "" {
+		pts := int32(100)
+		if unit, err := s.q.GetUnit(r.Context(), body.UnitSlug); err == nil {
+			pts = unit.Points
+		}
+		_ = s.q.UpsertUserUnitSolve(r.Context(), db.UpsertUserUnitSolveParams{
+			UserID:       body.UserID,
+			UnitSlug:     body.UnitSlug,
+			PointsEarned: pts,
+			Detail:       "nsjail verified",
+		})
+	}
+	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
+func (s *Server) handleLeaderboard(w http.ResponseWriter, r *http.Request) {
+	rows, err := s.q.ListLeaderboard(r.Context())
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	type lbDTO struct {
+		Rank        int    `json:"rank"`
+		ID          string `json:"id"`
+		Name        string `json:"name"`
+		Handle      string `json:"handle"`
+		Cohort      string `json:"cohort"`
+		SolvedCount int32  `json:"solvedCount"`
+		FirstBloods int    `json:"firstBloods"`
+		Points      int32  `json:"points"`
+		LastSolve   string `json:"lastSolve"`
+	}
+	out := make([]lbDTO, 0, len(rows))
+	for i, row := range rows {
+		last := "—"
+		if ts, ok := row.LastSolve.(time.Time); ok && !ts.IsZero() {
+			last = ts.Format("2006-01-02 15:04")
+		}
+		out = append(out, lbDTO{
+			Rank:        i + 1,
+			ID:          row.ID,
+			Name:        row.DisplayName,
+			Handle:      row.Handle,
+			Cohort:      "CS-410",
+			SolvedCount: row.SolvedCount,
+			FirstBloods: 0,
+			Points:      row.Points,
+			LastSolve:   last,
+		})
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) handleStartLab(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
+		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
+		return
+	}
+	u, _ := auth.UserFromContext(r.Context())
+	slug := r.PathValue("slug")
+	labID := newID("lab")
+	ttlMin := 45
+	flag := grading.GenerateDynamicFlag(s.cfg.FlagHMACSecret, "FLAG{", u.ID, slug, labID)
+
+	payload, _ := json.Marshal(map[string]any{
+		"id":         labID,
+		"userId":     u.ID,
+		"unitSlug":   slug,
+		"image":      "docker.io/library/alpine:latest",
+		"flag":       flag,
+		"ttlMinutes": ttlMin,
+	})
+	req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, strings.TrimRight(s.cfg.RunnerURL, "/")+"/labs/start", bytes.NewReader(payload))
+	req.Header.Set("Authorization", "Bearer "+s.cfg.RunnerAuthToken)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := (&http.Client{Timeout: 20 * time.Second}).Do(req)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "runnerd unreachable: "+err.Error())
+		return
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 300 {
+		msg, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		writeErr(w, http.StatusBadGateway, "runnerd error: "+strings.TrimSpace(string(msg)))
+		return
+	}
+
+	expires := time.Now().Add(time.Duration(ttlMin) * time.Minute)
+	_ = s.q.UpsertLabSession(r.Context(), db.UpsertLabSessionParams{
+		ID:           labID,
+		UserID:       u.ID,
+		UnitSlug:     slug,
+		WorkerNode:   "thinkstation1",
+		Status:       "running",
+		TargetIp:     "127.0.0.1",
+		TtlExpiresAt: pgtype.Timestamptz{Time: expires, Valid: true},
+		StateJson:    []byte("{}"),
+	})
+	writeJSON(w, http.StatusOK, map[string]any{
+		"id":         labID,
+		"status":     "running",
+		"targetIp":   "127.0.0.1",
+		"ttlSeconds": ttlMin * 60,
+	})
+}
+
+func (s *Server) handleStopLab(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFromContext(r.Context())
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil {
+		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+		return
+	}
+	if s.cfg.RunnerURL != "" && s.cfg.RunnerAuthToken != "" {
+		payload, _ := json.Marshal(map[string]string{"id": sess.ID})
+		req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, strings.TrimRight(s.cfg.RunnerURL, "/")+"/labs/stop", bytes.NewReader(payload))
+		req.Header.Set("Authorization", "Bearer "+s.cfg.RunnerAuthToken)
+		req.Header.Set("Content-Type", "application/json")
+		if resp, err := (&http.Client{Timeout: 10 * time.Second}).Do(req); err == nil {
+			resp.Body.Close()
+		}
+	}
+	_ = s.q.UpdateLabSessionStatus(r.Context(), db.UpdateLabSessionStatusParams{
+		ID:     sess.ID,
+		Status: "stopped",
+	})
+	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
+func (s *Server) handleExtendLab(w http.ResponseWriter, r *http.Request) {
+	u, _ := auth.UserFromContext(r.Context())
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "no active lab session")
+		return
+	}
+	_ = s.q.ExtendLabSessionTTL(r.Context(), db.ExtendLabSessionTTLParams{
+		ID:   sess.ID,
+		Secs: 1800,
+	})
+	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
+func (s *Server) handleLabWS(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
+		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
+		return
+	}
+	u, _ := auth.UserFromContext(r.Context())
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil || sess.Status != "running" {
+		writeErr(w, http.StatusNotFound, "no running lab session")
+		return
+	}
+
+	wsBase := strings.Replace(strings.TrimRight(s.cfg.RunnerURL, "/"), "http://", "ws://", 1)
+	wsBase = strings.Replace(wsBase, "https://", "wss://", 1)
+	upstream, _, err := websocket.Dial(r.Context(), wsBase+"/labs/"+sess.ID+"/ws", &websocket.DialOptions{
+		HTTPHeader: http.Header{"Authorization": []string{"Bearer " + s.cfg.RunnerAuthToken}},
+	})
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "runnerd ws dial failed")
+		return
+	}
+	defer upstream.CloseNow()
+
+	client, err := websocket.Accept(w, r, &websocket.AcceptOptions{InsecureSkipVerify: true})
+	if err != nil {
+		return
+	}
+	defer client.Close(websocket.StatusNormalClosure, "closed")
+
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+
+	go func() {
+		defer cancel()
+		for {
+			typ, data, err := upstream.Read(ctx)
+			if err != nil {
+				return
+			}
+			if err := client.Write(ctx, typ, data); err != nil {
+				return
+			}
+		}
+	}()
+
+	for {
+		typ, data, err := client.Read(ctx)
+		if err != nil {
+			break
+		}
+		if err := upstream.Write(ctx, typ, data); err != nil {
+			break
+		}
+	}
+}
+
 func (s *Server) handleForgejoWebhook(w http.ResponseWriter, r *http.Request) {
 	body, err := io.ReadAll(io.LimitReader(r.Body, 2<<20))
 	if err != nil {
@@ -835,6 +1462,57 @@ func (s *Server) handleForgejoWebhook(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusUnauthorized, "invalid webhook signature")
 		return
 	}
+
+	var payload struct {
+		After string `json:"after"`
+	}
+	_ = json.Unmarshal(body, &payload)
+	commitSHA := strings.TrimSpace(payload.After)
+	if len(commitSHA) > 12 {
+		commitSHA = commitSHA[:12]
+	}
+
+	if s.cfg.ContentDir != "" && s.q != nil {
+		go func(sha string) {
+			s.syncMu.Lock()
+			defer s.syncMu.Unlock()
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+
+			if s.cfg.ContentGitURL != "" {
+				pulledSHA, err := catalog.PullGitRepo(ctx, s.cfg.ContentGitURL, s.cfg.ContentDir)
+				if err != nil {
+					log.Printf("webhook git pull failed: %v", err)
+					_ = s.q.InsertSyncRun(ctx, db.InsertSyncRunParams{
+						CommitSha:     sha,
+						TriggerSource: "webhook",
+						Status:        "warning",
+						Summary:       "git pull failed: " + err.Error(),
+					})
+					return
+				}
+				if sha == "" {
+					sha = pulledSHA
+				}
+			}
+
+			bundle, err := catalog.LoadDirectory(s.cfg.ContentDir)
+			if err != nil {
+				log.Printf("webhook catalog load failed: %v", err)
+				_ = s.q.InsertSyncRun(ctx, db.InsertSyncRunParams{
+					CommitSha:     sha,
+					TriggerSource: "webhook",
+					Status:        "warning",
+					Summary:       "catalog validation failed: " + err.Error(),
+				})
+				return
+			}
+			if err := catalog.SyncBundle(ctx, s.q, bundle, sha, "webhook"); err != nil {
+				log.Printf("webhook catalog sync failed: %v", err)
+			}
+		}(commitSHA)
+	}
+
 	writeJSON(w, http.StatusAccepted, map[string]string{"status": "accepted"})
 }
 

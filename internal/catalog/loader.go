@@ -30,22 +30,31 @@ type RoadmapSpec struct {
 	Nodes       []RoadmapNode `yaml:"nodes" json:"nodes"`
 }
 
+type CodeTestCase struct {
+	Name           string `yaml:"name" json:"name"`
+	Input          string `yaml:"input" json:"input"`
+	ExpectedOutput string `yaml:"expected_output" json:"expectedOutput"`
+	IsHidden       bool   `yaml:"is_hidden" json:"isHidden,omitempty"`
+}
+
 type UnitSpec struct {
-	Slug          string   `yaml:"slug" json:"slug"`
-	Title         string   `yaml:"title" json:"title"`
-	Source        string   `yaml:"-" json:"source"`
-	CourseName    string   `yaml:"-" json:"courseName"`
-	Mode          string   `yaml:"mode" json:"mode"`
-	Category      string   `yaml:"category" json:"category"`
-	Difficulty    string   `yaml:"difficulty" json:"difficulty"`
-	Points        int      `yaml:"points" json:"points"`
-	Tags          []string `yaml:"tags" json:"tags"`
-	TopologyFile  string   `yaml:"topology" json:"topologyFile,omitempty"`
-	GraderFile    string   `yaml:"grader" json:"graderFile,omitempty"`
-	TimeLimitMs   int      `yaml:"time_limit_ms" json:"timeLimitMs,omitempty"`
-	MemoryLimitMb int      `yaml:"memory_limit_mb" json:"memoryLimitMb,omitempty"`
-	Markdown      string   `yaml:"-" json:"markdown"`
-	TopologyYAML  string   `yaml:"-" json:"topologyYaml,omitempty"`
+	Slug          string            `yaml:"slug" json:"slug"`
+	Title         string            `yaml:"title" json:"title"`
+	Source        string            `yaml:"-" json:"source"`
+	CourseName    string            `yaml:"-" json:"courseName"`
+	Mode          string            `yaml:"mode" json:"mode"`
+	Category      string            `yaml:"category" json:"category"`
+	Difficulty    string            `yaml:"difficulty" json:"difficulty"`
+	Points        int               `yaml:"points" json:"points"`
+	Tags          []string          `yaml:"tags" json:"tags"`
+	TopologyFile  string            `yaml:"topology" json:"topologyFile,omitempty"`
+	GraderFile    string            `yaml:"grader" json:"graderFile,omitempty"`
+	TimeLimitMs   int               `yaml:"time_limit_ms" json:"timeLimitMs,omitempty"`
+	MemoryLimitMb int               `yaml:"memory_limit_mb" json:"memoryLimitMb,omitempty"`
+	Markdown      string            `yaml:"-" json:"markdown"`
+	TopologyYAML  string            `yaml:"-" json:"topologyYaml,omitempty"`
+	Templates     map[string]string `yaml:"-" json:"templates,omitempty"`
+	Tests         []CodeTestCase    `yaml:"-" json:"tests,omitempty"`
 }
 
 type ExamTask struct {
@@ -287,6 +296,44 @@ func loadUnitDir(dir, source, courseName, mdName string) (UnitSpec, error) {
 		}
 		spec.TopologyYAML = string(topoBytes)
 	}
+
+	if tmplEntries, err := os.ReadDir(filepath.Join(dir, "template")); err == nil {
+		extLang := map[string]string{".py": "python", ".cpp": "cpp", ".go": "go", ".sh": "bash"}
+		templates := make(map[string]string)
+		for _, te := range tmplEntries {
+			if te.IsDir() {
+				continue
+			}
+			if lang, ok := extLang[filepath.Ext(te.Name())]; ok {
+				if raw, err := os.ReadFile(filepath.Join(dir, "template", te.Name())); err == nil {
+					templates[lang] = string(raw)
+				}
+			}
+		}
+		if len(templates) > 0 {
+			spec.Templates = templates
+		}
+	}
+
+	if testEntries, err := os.ReadDir(filepath.Join(dir, "tests")); err == nil {
+		for _, te := range testEntries {
+			if te.IsDir() || !strings.HasSuffix(te.Name(), ".in") {
+				continue
+			}
+			base := strings.TrimSuffix(te.Name(), ".in")
+			inBytes, errIn := os.ReadFile(filepath.Join(dir, "tests", te.Name()))
+			outBytes, errOut := os.ReadFile(filepath.Join(dir, "tests", base+".out"))
+			if errIn == nil && errOut == nil {
+				spec.Tests = append(spec.Tests, CodeTestCase{
+					Name:           base,
+					Input:          string(inBytes),
+					ExpectedOutput: string(outBytes),
+					IsHidden:       strings.HasPrefix(base, "hidden"),
+				})
+			}
+		}
+	}
+
 	return spec, nil
 }
 
@@ -345,6 +392,11 @@ func loadBlog(dir string, b *Bundle) error {
 		var post BlogPostSpec
 		if err := yaml.Unmarshal([]byte(fm), &post); err != nil {
 			return fmt.Errorf("blog %s frontmatter: %w", e.Name(), err)
+		}
+		switch post.Kind {
+		case "article", "guide", "writeup":
+		default:
+			return fmt.Errorf("blog %s invalid kind %q (expected article|guide|writeup)", e.Name(), post.Kind)
 		}
 		post.Markdown = body
 		b.BlogPosts = append(b.BlogPosts, post)

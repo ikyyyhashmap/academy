@@ -19,7 +19,7 @@ COPY db/ ./db/
 RUN go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
 
 FROM docker.io/library/alpine:3.21
-RUN apk add --no-cache ca-certificates tzdata \
+RUN apk add --no-cache ca-certificates tzdata git \
   && adduser -D -H -u 10001 academy
 WORKDIR /app
 COPY --from=go-builder /out/server /app/server

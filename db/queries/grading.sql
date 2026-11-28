@@ -70,3 +70,15 @@ WHERE exam_id = $1 AND user_id = $2 AND submitted_at IS NULL;
 UPDATE exam_attempts
 SET report_draft = $3
 WHERE exam_id = $1 AND user_id = $2 AND submitted_at IS NULL;
+
+-- name: ListLeaderboard :many
+SELECT u.id, u.handle, u.display_name,
+       COUNT(s.unit_slug)::int AS solved_count,
+       COALESCE(SUM(s.points_earned), 0)::int AS points,
+       MAX(s.solved_at) AS last_solve
+FROM users u
+LEFT JOIN user_unit_solves s ON s.user_id = u.id
+WHERE u.role = 'student'
+GROUP BY u.id, u.handle, u.display_name
+ORDER BY points DESC, solved_count DESC, u.handle ASC
+LIMIT 50;

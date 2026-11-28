@@ -1,0 +1,9 @@
+[Unit]
+Description=Academy PostgreSQL Restic Backup to MooseFS
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=RESTIC_REPOSITORY=/mnt/mfs/backup/restic
+Environment=RESTIC_PASSWORD_FILE=/etc/restic/academy-password
+ExecStart=/opt/academy/backup-pg.sh

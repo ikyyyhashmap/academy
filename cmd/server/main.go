@@ -23,7 +23,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		log.Fatal("usage: server <serve|migrate|sync|seed>")
+		log.Fatal("usage: server <serve|migrate|sync|seed|promote>")
 	}
 
 	switch os.Args[1] {
@@ -35,8 +35,10 @@ func main() {
 		runSync(os.Args[2:])
 	case "seed":
 		runSeed()
+	case "promote":
+		runPromote(os.Args[2:])
 	default:
-		log.Fatalf("unknown subcommand %q (expected serve|migrate|sync|seed)", os.Args[1])
+		log.Fatalf("unknown subcommand %q (expected serve|migrate|sync|seed|promote)", os.Args[1])
 	}
 }
 
@@ -66,6 +68,9 @@ func runServe() {
 		ForgejoWebhookSecret: os.Getenv("FORGEJO_WEBHOOK_SECRET"),
 		WebDistDir:           os.Getenv("WEB_DIST_DIR"),
 		ContentDir:           os.Getenv("CONTENT_DIR"),
+		ContentGitURL:        os.Getenv("CONTENT_GIT_URL"),
+		RunnerAuthToken:      os.Getenv("RUNNER_AUTH_TOKEN"),
+		RunnerURL:            os.Getenv("RUNNER_URL"),
 		CookieSecure:         os.Getenv("COOKIE_SECURE") == "true",
 	})
 
@@ -246,6 +251,42 @@ func runSeed() {
 		})
 	}
 	log.Printf("seeded instructor (evance), student (mlin), and classroom %s (%s)", cls.Name, cls.InviteCode)
+}
+
+func runPromote(args []string) {
+	fs := flag.NewFlagSet("promote", flag.ExitOnError)
+	user := fs.String("user", "", "handle or email")
+	role := fs.String("role", "instructor", "student | instructor | admin")
+	_ = fs.Parse(args)
+	if *user == "" {
+		log.Fatal("--user is required")
+	}
+	switch *role {
+	case "student", "instructor", "admin":
+	default:
+		log.Fatalf("invalid role %q", *role)
+	}
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		log.Fatal("DATABASE_URL is required")
+	}
+	pool, err := pgxpool.New(context.Background(), dsn)
+	if err != nil {
+		log.Fatalf("connect postgres: %v", err)
+	}
+	defer pool.Close()
+	q := db.New(pool)
+	target, err := q.GetUserByHandleOrEmail(context.Background(), *user)
+	if err != nil {
+		log.Fatalf("user %q not found: %v", *user, err)
+	}
+	if err := q.UpdateUserRole(context.Background(), db.UpdateUserRoleParams{
+		Handle: target.Handle,
+		Role:   *role,
+	}); err != nil {
+		log.Fatalf("promote failed: %v", err)
+	}
+	log.Printf("updated %s role from %s to %s", target.Handle, target.Role, *role)
 }
 
 func envOr(k, fallback string) string {

@@ -162,3 +162,19 @@ func (q *Queries) GetUserByID(ctx context.Context, id string) (GetUserByIDRow, e
 	)
 	return i, err
 }
+
+const updateUserRole = `-- name: UpdateUserRole :exec
+UPDATE users
+SET role = $2
+WHERE handle = $1 OR email = $1
+`
+
+type UpdateUserRoleParams struct {
+	Handle string `json:"handle"`
+	Role   string `json:"role"`
+}
+
+func (q *Queries) UpdateUserRole(ctx context.Context, arg UpdateUserRoleParams) error {
+	_, err := q.db.Exec(ctx, updateUserRole, arg.Handle, arg.Role)
+	return err
+}

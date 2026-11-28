@@ -29,3 +29,8 @@ LIMIT 1;
 -- name: DeleteSession :exec
 DELETE FROM sessions
 WHERE token_hash = $1;
+
+-- name: UpdateUserRole :exec
+UPDATE users
+SET role = $2
+WHERE handle = $1 OR email = $1;

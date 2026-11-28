@@ -45,8 +45,8 @@ job "academy-server" {
         WEB_DIST_DIR  = "/app/web/dist"
         CONTENT_DIR   = "/app/content"
         AUTO_MIGRATE  = "true"
-        # Set to "true" when terminating HTTPS at HAProxy
-        COOKIE_SECURE = "false"
+        COOKIE_SECURE = "true"
+        RUNNER_URL    = "http://172.16.1.8:8096"
       }
 
       template {
@@ -54,6 +54,7 @@ job "academy-server" {
 DATABASE_URL=postgres://academy:{{ with nomadVar "nomad/jobs/academy" }}{{ .pg_password }}{{ end }}@127.0.0.1:5432/academy?sslmode=disable
 FLAG_HMAC_SECRET={{ with nomadVar "nomad/jobs/academy" }}{{ .flag_hmac_secret }}{{ end }}
 FORGEJO_WEBHOOK_SECRET={{ with nomadVar "nomad/jobs/academy" }}{{ .forgejo_webhook_secret }}{{ end }}
+RUNNER_AUTH_TOKEN={{ with nomadVar "nomad/jobs/academy" }}{{ .runner_auth_token }}{{ end }}
 EOH
         destination = "secrets/server.env"
         env         = true

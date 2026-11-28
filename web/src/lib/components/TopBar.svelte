@@ -41,9 +41,12 @@
       <a href="/" onclick={(e) => handleNavClick(e, '/')} class="brand-link">
         <Icon name="shield" size={16} />
         <span class="font-mono text-xs font-bold tracking-wider">ACADEMY</span>
-        <span class="proto-tag font-mono">v1</span>
+        {#if store.backendStatus !== 'connected'}
+          <span class="proto-tag font-mono">v1</span>
+        {/if}
       </a>
 
+      {#if store.backendStatus !== 'connected' || store.authenticatedUser}
       <nav aria-label="Primary" class="desktop-nav">
         {#each primaryNav as item (item.href)}
           <a
@@ -69,7 +72,7 @@
         </button>
 
         <nav bind:this={moreMenuEl} id="more-nav-menu" popover aria-label="More pages" class="more-popover">
-          {#each moreNav as item (item.href)}
+          {#each moreNav.filter((i) => i.section !== 'admin' || store.role === 'instructor') as item (item.href)}
             <a
               href={item.href}
               onclick={(e) => {
@@ -84,6 +87,7 @@
           {/each}
         </nav>
       </nav>
+      {/if}
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
@@ -93,9 +97,20 @@
 
       {#if store.authenticatedUser}
         <span class="desktop-role badge font-mono text-[11px]">@{store.authenticatedUser.handle}</span>
-        <button type="button" class="desktop-role btn btn-ghost text-xs" onclick={() => void store.logout()}>
+        <button
+          type="button"
+          class="desktop-role btn btn-ghost text-xs"
+          onclick={async () => {
+            await store.logout();
+            router.navigate('/login');
+          }}
+        >
           Sign Out
         </button>
+      {:else if store.backendStatus === 'connected'}
+        <a href="/login" onclick={(e) => handleNavClick(e, '/login')} class="desktop-role btn btn-primary text-xs">
+          Sign In
+        </a>
       {:else}
         <div class="desktop-role role-switch" role="group" aria-label="Prototype View Mode">
         <button
@@ -149,6 +164,7 @@
   </div>
 
   <nav bind:this={mobileMenuEl} id="mobile-nav-menu" popover="auto" aria-label="Mobile Navigation" class="mobile-popover scroller">
+    {#if store.backendStatus !== 'connected'}
     <div class="mobile-role-row">
       <span class="text-xs font-semibold text-[var(--text-muted)]">View Mode</span>
       <div class="flex items-center gap-1.5">
@@ -184,6 +200,7 @@
         </button>
       </div>
     </div>
+    {/if}
 
     <div class="mobile-links-grid">
       {#each [...primaryNav, ...moreNav] as item (item.href)}

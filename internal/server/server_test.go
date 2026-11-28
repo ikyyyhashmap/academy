@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"academy/internal/auth"
 	"academy/internal/db"
 )
 
@@ -57,5 +58,88 @@ func TestRoadmapDTORawJSON(t *testing.T) {
 	}
 	if !strings.Contains(string(raw), `"spec":{"nodes":[{"id":"a"}]}`) {
 		t.Fatalf("expected raw JSON object for spec, got %s", string(raw))
+	}
+}
+
+func TestUnitDTOStripsHiddenTests(t *testing.T) {
+	spec := `{"slug":"dijkstra","templates":{"python":"def solve(): pass"},"tests":[` +
+		`{"name":"sample1","input":"1 2","expectedOutput":"3"},` +
+		`{"name":"hidden1","input":"4 5","expectedOutput":"9","isHidden":true}]}`
+	raw, err := json.Marshal(toUnitDTO(db.Unit{Slug: "dijkstra", Mode: "code", SpecJson: []byte(spec)}))
+	if err != nil {
+		t.Fatalf("marshal dto: %v", err)
+	}
+	got := string(raw)
+	if strings.Contains(got, "hidden1") || strings.Contains(got, `"4 5"`) || strings.Contains(got, `"expectedOutput":"9"`) {
+		t.Fatalf("hidden test case leaked to public DTO: %s", got)
+	}
+	if !strings.Contains(got, `"sample1"`) || !strings.Contains(got, `"templates"`) {
+		t.Fatalf("visible sample test or template dropped: %s", got)
+	}
+}
+
+func TestUnitDTOWithoutTestsIsUnchanged(t *testing.T) {
+	spec := `{"slug":"ospf","mode":"network","topologyYaml":"nodes: []"}`
+	raw, err := json.Marshal(toUnitDTO(db.Unit{Slug: "ospf", Mode: "network", SpecJson: []byte(spec)}))
+	if err != nil {
+		t.Fatalf("marshal dto: %v", err)
+	}
+	if !strings.Contains(string(raw), `"topologyYaml":"nodes: []"`) {
+		t.Fatalf("unrelated spec fields were lost: %s", string(raw))
+	}
+}
+
+func TestCheckRoleChange(t *testing.T) {
+	cases := []struct {
+		actor, target, newRole string
+		allowed                bool
+	}{
+		{"admin", "student", "admin", true},
+		{"admin", "admin", "instructor", true},
+		{"instructor", "student", "instructor", true},
+		{"instructor", "student", "student", true},
+		{"instructor", "student", "admin", false},
+		{"instructor", "admin", "student", false},
+		{"student", "student", "instructor", false},
+	}
+	for _, tc := range cases {
+		err := checkRoleChange(tc.actor, tc.target, tc.newRole)
+		if (err == nil) != tc.allowed {
+			t.Fatalf("checkRoleChange(%q,%q,%q) = %v, want allowed=%v", tc.actor, tc.target, tc.newRole, err, tc.allowed)
+		}
+	}
+}
+
+func TestComputeExamScore(t *testing.T) {
+	tasksJSON := []byte(`[{"unitSlug":"u1","points":60},{"unitSlug":"u2","points":40}]`)
+	if got := computeExamScore(tasksJSON, map[string]bool{"u1": true}); got != 60 {
+		t.Fatalf("expected 60, got %d", got)
+	}
+	if got := computeExamScore(tasksJSON, map[string]bool{"u1": true, "u2": true}); got != 100 {
+		t.Fatalf("expected 100, got %d", got)
+	}
+}
+
+func TestCanAccessClassroom(t *testing.T) {
+	stu := auth.User{ID: "u-stu", Role: "student"}
+	other := auth.User{ID: "u-other", Role: "student"}
+	inst := auth.User{ID: "u-inst", Role: "instructor"}
+	otherInst := auth.User{ID: "u-inst2", Role: "instructor"}
+	adm := auth.User{ID: "u-adm", Role: "admin"}
+
+	if !canAccessClassroom(stu, "u-inst", []string{"u-stu"}) {
+		t.Fatal("enrolled student should access classroom")
+	}
+	if canAccessClassroom(other, "u-inst", []string{"u-stu"}) {
+		t.Fatal("non-member student should not access classroom")
+	}
+	if !canAccessClassroom(inst, "u-inst", nil) {
+		t.Fatal("owner instructor should access classroom")
+	}
+	if canAccessClassroom(otherInst, "u-inst", nil) {
+		t.Fatal("non-owner instructor should not access classroom")
+	}
+	if !canAccessClassroom(adm, "u-inst", nil) {
+		t.Fatal("admin should access any classroom")
 	}
 }

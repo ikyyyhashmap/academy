@@ -129,6 +129,17 @@
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="authoring-title">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <h2 id="authoring-title" class="panel-title m-0">Teacher Authoring &amp; CLI</h2>
+      <span class="badge font-mono">docs/TEACHER_AUTHORING_GUIDE.md</span>
+    </div>
+    <p class="text-xs text-[var(--text-muted)] m-0">
+      Validate curriculum before pushing: <code class="font-mono">go run ./cmd/server sync --dir ./testdata/content --dry-run</code>
+      · Promote instructor: <code class="font-mono">/app/server promote --user &lt;handle&gt; --role instructor</code>
+    </p>
+  </section>
+
   <SortableTable
     id="admin-labs-table"
     caption="Active Student Labs (Tier 2/3 runnerd)"

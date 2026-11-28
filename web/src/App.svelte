@@ -2,6 +2,7 @@
   import type { Component } from 'svelte';
   import TopBar from './lib/components/TopBar.svelte';
   import { router } from './lib/router.svelte';
+  import { store } from './lib/stores/mockStore.svelte';
 
   let ActiveView = $state<Component | null>(null);
 
@@ -24,7 +25,22 @@
 
   $effect(() => {
     const { section, param } = router.current;
-    const key = section === 'courses' && param ? 'courseDetail' : section;
+    const isConnected = store.backendStatus === 'connected';
+    const checked = store.authChecked;
+    const authed = store.authenticatedUser !== null;
+
+    if (isConnected && !checked) {
+      ActiveView = null;
+      return;
+    }
+
+    let key = section === 'courses' && param ? 'courseDetail' : section;
+    if (isConnected && !authed) {
+      key = 'login';
+    } else if (isConnected && key === 'admin' && store.role !== 'instructor') {
+      key = 'dashboard';
+    }
+
     const load = loaders[key] ?? loaders.dashboard;
     let cancelled = false;
     void load().then((mod) => {
@@ -40,7 +56,9 @@
   <TopBar />
 
   <main class="app-main">
-    {#if ActiveView}
+    {#if store.backendStatus === 'connected' && !store.authChecked}
+      <div class="loading-shell font-mono text-xs">Checking session...</div>
+    {:else if ActiveView}
       <ActiveView />
     {:else}
       <div class="loading-shell font-mono text-xs">Loading workbench view...</div>

@@ -152,6 +152,55 @@ func (q *Queries) GetActiveExamAttempt(ctx context.Context, arg GetActiveExamAtt
 	return i, err
 }
 
+const listLeaderboard = `-- name: ListLeaderboard :many
+SELECT u.id, u.handle, u.display_name,
+       COUNT(s.unit_slug)::int AS solved_count,
+       COALESCE(SUM(s.points_earned), 0)::int AS points,
+       MAX(s.solved_at) AS last_solve
+FROM users u
+LEFT JOIN user_unit_solves s ON s.user_id = u.id
+WHERE u.role = 'student'
+GROUP BY u.id, u.handle, u.display_name
+ORDER BY points DESC, solved_count DESC, u.handle ASC
+LIMIT 50
+`
+
+type ListLeaderboardRow struct {
+	ID          string      `json:"id"`
+	Handle      string      `json:"handle"`
+	DisplayName string      `json:"display_name"`
+	SolvedCount int32       `json:"solved_count"`
+	Points      int32       `json:"points"`
+	LastSolve   interface{} `json:"last_solve"`
+}
+
+func (q *Queries) ListLeaderboard(ctx context.Context) ([]ListLeaderboardRow, error) {
+	rows, err := q.db.Query(ctx, listLeaderboard)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListLeaderboardRow{}
+	for rows.Next() {
+		var i ListLeaderboardRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Handle,
+			&i.DisplayName,
+			&i.SolvedCount,
+			&i.Points,
+			&i.LastSolve,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listSubmissionsByUserAndUnit = `-- name: ListSubmissionsByUserAndUnit :many
 SELECT id, user_id, unit_slug, language, status, verdict, runtime_ms, memory_mb, passed_tests, total_tests, stdout, created_at, completed_at
 FROM submissions
