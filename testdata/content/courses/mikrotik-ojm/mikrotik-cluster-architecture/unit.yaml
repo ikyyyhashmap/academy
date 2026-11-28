@@ -1,0 +1,9 @@
+slug: mikrotik-cluster-architecture
+title: MikroTik Service Provider & Cluster Architecture
+mode: network
+category: Architecture
+difficulty: hard
+points: 200
+tags: [mikrotik, bgp, wireguard, vrf, cluster]
+topology: topology.yaml
+grader: grade.sh

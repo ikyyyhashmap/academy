@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"academy/internal/auth"
 	"academy/internal/db"
@@ -141,5 +142,18 @@ func TestCanAccessClassroom(t *testing.T) {
 	}
 	if !canAccessClassroom(adm, "u-inst", nil) {
 		t.Fatal("admin should access any classroom")
+	}
+}
+
+func TestValidateExamWindow(t *testing.T) {
+	start := time.Date(2026, 11, 28, 10, 0, 0, 0, time.UTC)
+	if _, code, _ := validateExamWindow(start, true, 90, start.Add(10*time.Minute)); code != http.StatusConflict {
+		t.Fatalf("expected 409 for already submitted, got %d", code)
+	}
+	if _, code, _ := validateExamWindow(start, false, 90, start.Add(92*time.Minute)); code != http.StatusForbidden {
+		t.Fatalf("expected 403 for expired exam, got %d", code)
+	}
+	if _, code, _ := validateExamWindow(start, false, 90, start.Add(45*time.Minute)); code != 0 {
+		t.Fatalf("expected 0 for valid window, got %d", code)
 	}
 }

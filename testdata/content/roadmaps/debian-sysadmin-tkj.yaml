@@ -1,0 +1,25 @@
+slug: debian-sysadmin-tkj
+title: Debian System Administrator (TKJ / PKL)
+track: Systems Administration
+description: Kurikulum administrasi server Debian berbasis Jobsheet PT Forit Asta Solusindo dari hardening SSH/UFW, Nginx+PHP+MariaDB, hingga backup dan incident troubleshooting.
+nodes:
+  - id: linux-perms
+    title: Linux Permissions & SUID Audit
+    prereq_ids: []
+    unit_slugs: [linux-privesc-suid]
+    resources: []
+  - id: ssh-ufw-f2b
+    title: SSH, UFW & Fail2Ban Hardening
+    prereq_ids: [linux-perms]
+    unit_slugs: [ssh-ufw-fail2ban-hardening]
+    resources: []
+  - id: web-db-stack
+    title: Nginx, PHP-FPM & MariaDB Stack
+    prereq_ids: [ssh-ufw-f2b]
+    unit_slugs: [nginx-php-mariadb-stack]
+    resources: []
+  - id: backup-ops
+    title: Backup, Monitoring & Troubleshooting
+    prereq_ids: [web-db-stack]
+    unit_slugs: [linux-backup-monitoring-troubleshooting]
+    resources: []

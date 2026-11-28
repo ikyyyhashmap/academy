@@ -1,0 +1,29 @@
+slug: mikrotik-ojm-2026
+title: MikroTik OJM 2026 & Service Provider Track
+track: Networking & Routing
+description: Jalur persiapan Olimpiade Jaringan MikroTik (OJM 2026) dari static/recursive routing, OSPF troubleshooting, hingga arsitektur cluster 224 router.
+nodes:
+  - id: static-recursive
+    title: Static, Recursive Failover & PBR
+    prereq_ids: []
+    unit_slugs: [routeros-static-recursive-routing]
+    resources:
+      - title: MikroTik RouterOS IP Routing Docs
+        url: https://wiki.mikrotik.com/wiki/Manual:IP/Route
+  - id: ospf-neighbor
+    title: OSPF Neighbor & Adjacency Debugging
+    prereq_ids: [static-recursive]
+    unit_slugs: [ospf-neighbor-troubleshooting]
+    resources:
+      - title: RFC 2328 OSPF Version 2
+        url: https://datatracker.ietf.org/doc/html/rfc2328
+  - id: ospf-area0
+    title: OSPF Area 0 Lab Repair
+    prereq_ids: [ospf-neighbor]
+    unit_slugs: [ospf-area0-repair]
+    resources: []
+  - id: cluster-arch
+    title: Service Provider Cluster (BGP + WireGuard)
+    prereq_ids: [ospf-area0]
+    unit_slugs: [mikrotik-cluster-architecture]
+    resources: []

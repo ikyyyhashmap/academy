@@ -1,0 +1,7 @@
+slug: ssh-ufw-fail2ban-hardening
+title: SSH, UFW & Fail2Ban Server Hardening
+mode: ctf
+category: Linux Security
+difficulty: easy
+points: 100
+tags: [debian, ssh, ufw, fail2ban, hardening]

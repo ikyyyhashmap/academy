@@ -1,0 +1,20 @@
+nodes:
+  - id: pe1
+    label: PE1-Transit
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.3.1/24
+  - id: ce1
+    label: CE1-TenantA
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.3.2/24
+links:
+  - id: l1
+    a: pe1:eth1
+    b: ce1:eth1
+    subnet: 172.30.3.0/30
+objectives:
+  - id: obj-bgp-pe-ce
+    description: Sesi BGP PE1-Transit dan CE1-TenantA berstatus Established
+    weight: 100

@@ -14,7 +14,7 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDirectory failed: %v", err)
 	}
-	if len(b.Roadmaps) != 1 || len(b.Units) != 3 || len(b.Exams) != 1 || len(b.BlogPosts) != 1 {
+	if len(b.Roadmaps) != 3 || len(b.Units) != 9 || len(b.Exams) != 2 || len(b.BlogPosts) != 4 {
 		t.Fatalf("unexpected fixture counts: roadmaps=%d units=%d exams=%d blog=%d",
 			len(b.Roadmaps), len(b.Units), len(b.Exams), len(b.BlogPosts))
 	}

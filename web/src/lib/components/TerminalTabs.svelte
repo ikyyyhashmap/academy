@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { Terminal } from '@xterm/xterm';
   import { FitAddon } from '@xterm/addon-fit';
   import Icon from './Icon.svelte';
@@ -27,6 +28,7 @@
   let hostEl = $state<HTMLDivElement | null>(null);
   let termInstance: Terminal | null = null;
   let fitAddon: FitAddon | null = null;
+  let lastRenderedKey = '';
 
   interface TabRuntime {
     lineBuffer: string;
@@ -275,10 +277,11 @@
   $effect(() => {
     if (!hostEl) return;
 
-    const isDark = theme.effectiveTheme === 'dark';
+    const isDark = untrack(() => theme.effectiveTheme === 'dark');
+    const fontSize = untrack(() => store.preferences.editorFontSize);
     const term = new Terminal({
       cursorBlink: true,
-      fontSize: store.preferences.editorFontSize,
+      fontSize,
       fontFamily: "'JetBrains Mono', 'IBM Plex Mono', monospace",
       theme: isDark
         ? { background: '#111214', foreground: '#eceef2', cursor: '#e09f3e' }
@@ -287,17 +290,32 @@
     const fit = new FitAddon();
     term.loadAddon(fit);
     term.open(hostEl);
-    fit.fit();
+    if (hostEl.clientWidth > 0 && hostEl.clientHeight > 0) {
+      fit.fit();
+    }
 
     termInstance = term;
     fitAddon = fit;
+    lastRenderedKey = '';
 
+    let rafId = 0;
+    let lastW = hostEl.clientWidth;
+    let lastH = hostEl.clientHeight;
     const ro = new ResizeObserver(() => {
-      try {
-        fit.fit();
-      } catch {
-        // Ignore transient resize errors
-      }
+      if (!hostEl) return;
+      const w = hostEl.clientWidth;
+      const h = hostEl.clientHeight;
+      if (w <= 0 || h <= 0 || (w === lastW && h === lastH)) return;
+      lastW = w;
+      lastH = h;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        try {
+          fit.fit();
+        } catch {
+          // Ignore transient resize errors
+        }
+      });
     });
     ro.observe(hostEl);
 
@@ -360,26 +378,29 @@
         rt.transcript.push(`${currentPrompt(tab, rt)}^C`);
         term.writeln('^C');
         term.write(currentPrompt(tab, rt));
-      } else if (data >= ' ') {
+      } else if (!data.startsWith('\x1b') && data >= ' ') {
         rt.lineBuffer += data;
         term.write(data);
       }
     });
 
     return () => {
+      cancelAnimationFrame(rafId);
       ro.disconnect();
       dataDispose.dispose();
       term.dispose();
       termInstance = null;
       fitAddon = null;
+      lastRenderedKey = '';
     };
   });
 
   $effect(() => {
     const tab = tabs.find((t) => t.id === activeTabId) ?? tabs[0];
-    if (termInstance && tab) {
+    const key = tab ? `${unitSlug}:${tab.id}` : '';
+    if (termInstance && tab && key !== lastRenderedKey) {
+      lastRenderedKey = key;
       renderActiveTab(termInstance, tab);
-      fitAddon?.fit();
     }
   });
 
@@ -493,8 +514,10 @@
   }
 
   .xterm-host {
+    position: relative;
     flex: 1;
     min-block-size: 0;
+    overflow: hidden;
     padding: 0.35rem 0.5rem;
   }
 </style>

@@ -1,0 +1,9 @@
+slug: routeros-static-recursive-routing
+title: RouterOS Static, Recursive Failover & PBR
+mode: network
+category: Routing
+difficulty: easy
+points: 100
+tags: [mikrotik, routing, failover, ecmp, pbr]
+topology: topology.yaml
+grader: grade.sh

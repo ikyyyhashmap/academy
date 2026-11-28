@@ -540,6 +540,17 @@ func canAccessClassroom(u auth.User, instructorID string, memberIDs []string) bo
 	return false
 }
 
+func validateExamWindow(startedAt time.Time, submitted bool, durationMin int32, now time.Time) (time.Time, int, string) {
+	if submitted {
+		return time.Time{}, http.StatusConflict, "exam already submitted"
+	}
+	deadline := startedAt.Add(time.Duration(durationMin)*time.Minute + 30*time.Second)
+	if now.After(deadline) {
+		return deadline, http.StatusForbidden, "exam duration expired"
+	}
+	return deadline, 0, ""
+}
+
 func (s *Server) handleSubmitExam(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFromContext(r.Context())
 	ex, err := s.q.GetExam(r.Context(), r.PathValue("id"))
@@ -551,6 +562,23 @@ func (s *Server) handleSubmitExam(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	attempt, err := s.q.GetActiveExamAttempt(r.Context(), db.GetActiveExamAttemptParams{
+		ExamID: ex.ID,
+		UserID: u.ID,
+	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusBadRequest, "exam attempt not started")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	deadline, errCode, errMsg := validateExamWindow(attempt.StartedAt.Time, attempt.SubmittedAt.Valid, ex.DurationMinutes, time.Now())
+	if errCode != 0 {
+		writeErr(w, errCode, errMsg)
+		return
+	}
 	solves, err := s.q.ListUserSolves(r.Context(), u.ID)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
@@ -558,7 +586,9 @@ func (s *Server) handleSubmitExam(w http.ResponseWriter, r *http.Request) {
 	}
 	solvedMap := make(map[string]bool, len(solves))
 	for _, sv := range solves {
-		solvedMap[sv.UnitSlug] = true
+		if sv.SolvedAt.Valid && !sv.SolvedAt.Time.Before(attempt.StartedAt.Time) && !sv.SolvedAt.Time.After(deadline) {
+			solvedMap[sv.UnitSlug] = true
+		}
 	}
 	totalScore := computeExamScore(ex.TasksJson, solvedMap)
 	if err := s.q.SubmitExamAttempt(r.Context(), db.SubmitExamAttemptParams{
@@ -649,21 +679,42 @@ func (s *Server) handleCreateSubmission(w http.ResponseWriter, r *http.Request) 
 
 func (s *Server) handleListClassrooms(w http.ResponseWriter, r *http.Request) {
 	u, _ := auth.UserFromContext(r.Context())
-	if u.Role == "instructor" || u.Role == "admin" {
-		rows, err := s.q.ListClassroomsForInstructor(r.Context(), u.ID)
-		if err != nil {
-			writeErr(w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		writeJSON(w, http.StatusOK, rows)
-		return
+	type clsDTO struct {
+		ID           string `json:"id"`
+		Name         string `json:"name"`
+		Term         string `json:"term"`
+		InviteCode   string `json:"inviteCode"`
+		InstructorID string `json:"instructorId"`
 	}
-	rows, err := s.q.ListClassroomsForStudent(r.Context(), u.ID)
+	var rows []db.Classroom
+	var err error
+	switch u.Role {
+	case "admin":
+		rows, err = s.q.ListAllClassrooms(r.Context())
+	case "instructor":
+		rows, err = s.q.ListClassroomsForInstructor(r.Context(), u.ID)
+	default:
+		rows, err = s.q.ListClassroomsForStudent(r.Context(), u.ID)
+	}
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, rows)
+	out := make([]clsDTO, 0, len(rows))
+	for _, row := range rows {
+		code := ""
+		if canManageClassroom(u, row.InstructorID) {
+			code = row.InviteCode
+		}
+		out = append(out, clsDTO{
+			ID:           row.ID,
+			Name:         row.Name,
+			Term:         row.Term,
+			InviteCode:   code,
+			InstructorID: row.InstructorID,
+		})
+	}
+	writeJSON(w, http.StatusOK, out)
 }
 
 func (s *Server) handleCreateClassroom(w http.ResponseWriter, r *http.Request) {

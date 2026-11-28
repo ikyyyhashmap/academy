@@ -152,6 +152,39 @@ func (q *Queries) GetClassroomByInviteCode(ctx context.Context, upper interface{
 	return i, err
 }
 
+const listAllClassrooms = `-- name: ListAllClassrooms :many
+SELECT id, name, term, invite_code, instructor_id, created_at
+FROM classrooms
+ORDER BY created_at DESC
+`
+
+func (q *Queries) ListAllClassrooms(ctx context.Context) ([]Classroom, error) {
+	rows, err := q.db.Query(ctx, listAllClassrooms)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []Classroom{}
+	for rows.Next() {
+		var i Classroom
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Term,
+			&i.InviteCode,
+			&i.InstructorID,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listClassroomAssignments = `-- name: ListClassroomAssignments :many
 SELECT id, classroom_id, title, target_type, target_slug, due_date, max_points
 FROM classroom_assignments

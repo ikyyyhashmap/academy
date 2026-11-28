@@ -1,0 +1,20 @@
+nodes:
+  - id: r1
+    label: R1-Branch
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.2.1/24
+  - id: r2
+    label: R2-Core
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.2.2/24
+links:
+  - id: l1
+    a: r1:eth1
+    b: r2:eth1
+    subnet: 172.30.2.0/30
+objectives:
+  - id: obj-ospf-neighbor
+    description: R1-Branch dan R2-Core mencapai OSPF FULL tanpa MTU/firewall mismatch
+    weight: 100

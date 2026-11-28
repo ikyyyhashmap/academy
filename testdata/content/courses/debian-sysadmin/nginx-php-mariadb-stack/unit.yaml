@@ -1,0 +1,7 @@
+slug: nginx-php-mariadb-stack
+title: Nginx, PHP-FPM & MariaDB Web Stack
+mode: ctf
+category: Systems Administration
+difficulty: medium
+points: 120
+tags: [debian, nginx, php-fpm, mariadb, tls]

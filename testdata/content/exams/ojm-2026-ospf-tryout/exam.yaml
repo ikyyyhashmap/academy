@@ -1,0 +1,10 @@
+slug: ojm-2026-ospf-tryout
+title: Tryout Seleksi OJM 2026 — Routing & OSPF
+description: Simulasi ujian OJM 2026 menggabungkan static/recursive failover dan OSPF neighbor troubleshooting.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: routeros-static-recursive-routing
+    points: 40
+  - unit_slug: ospf-neighbor-troubleshooting
+    points: 60

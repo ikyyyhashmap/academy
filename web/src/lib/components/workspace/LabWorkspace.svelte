@@ -13,11 +13,14 @@
   const session = $derived(store.getSession(unit));
   let tabs = $state<TerminalTabSpec[]>([]);
   let activeTabId = $state('');
+  let lastUnitSlug = '';
   let flagInput = $state('');
   let flagFeedback = $state<{ ok: boolean; message: string } | null>(null);
   let copiedIp = $state(false);
 
   $effect(() => {
+    if (unit.slug === lastUnitSlug) return;
+    lastUnitSlug = unit.slug;
     const initial = unit.ctf?.initialTerminalTabs ?? [
       { id: 'ws-1', label: 'WebShell', deviceKind: 'linux-webshell', prompt: 'student@webshell:~$ ' }
     ];

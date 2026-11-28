@@ -1,0 +1,9 @@
+slug: ospf-neighbor-troubleshooting
+title: OSPF Neighbor & Adjacency Troubleshooting
+mode: network
+category: Routing
+difficulty: medium
+points: 150
+tags: [mikrotik, ospf, troubleshooting, ojm]
+topology: topology.yaml
+grader: grade.sh

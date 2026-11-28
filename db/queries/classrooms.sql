@@ -28,6 +28,11 @@ FROM classrooms
 WHERE instructor_id = $1
 ORDER BY created_at DESC;
 
+-- name: ListAllClassrooms :many
+SELECT id, name, term, invite_code, instructor_id, created_at
+FROM classrooms
+ORDER BY created_at DESC;
+
 -- name: AddClassroomMember :exec
 INSERT INTO classroom_members (classroom_id, user_id)
 VALUES ($1, $2)

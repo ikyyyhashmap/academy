@@ -1785,6 +1785,55 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
           existing.title = apiRm.title;
           existing.track = apiRm.track;
           existing.description = apiRm.description;
+        } else {
+          const rawNodes = apiRm.spec?.nodes ?? [];
+          const depthMap = new Map<string, number>();
+          const getDepth = (id: string, seen = new Set<string>()): number => {
+            if (depthMap.has(id)) return depthMap.get(id)!;
+            if (seen.has(id)) return 0;
+            seen.add(id);
+            const n = rawNodes.find((x) => x.id === id);
+            const d = n?.prereq_ids?.length
+              ? Math.max(...n.prereq_ids.map((pid) => getDepth(pid, seen) + 1))
+              : 0;
+            depthMap.set(id, d);
+            return d;
+          };
+          const rowCountByDepth = new Map<number, number>();
+          const nodes = rawNodes.map((n) => {
+            const d = getDepth(n.id);
+            const row = rowCountByDepth.get(d) ?? 0;
+            rowCountByDepth.set(d, row + 1);
+            return {
+              id: n.id,
+              title: n.title,
+              summary: n.summary ?? `${n.title} module`,
+              x: 40 + d * 280,
+              y: 60 + row * 170,
+              prereqIds: n.prereq_ids ?? [],
+              unitSlugs: n.unit_slugs ?? [],
+              resources: (n.resources ?? []).map((r) => ({
+                title: r.title,
+                url: r.url,
+                kind: (r.kind as 'doc' | 'rfc' | 'guide' | 'video') ?? 'doc'
+              })),
+              bestPractices: []
+            };
+          });
+          const edges = nodes.flatMap((n) =>
+            n.prereqIds.map((pid) => ({ id: `${apiRm.slug}-${pid}-${n.id}`, source: pid, target: n.id }))
+          );
+          this.roadmaps = [
+            ...this.roadmaps,
+            {
+              slug: apiRm.slug,
+              title: apiRm.title,
+              track: apiRm.track,
+              description: apiRm.description,
+              nodes,
+              edges
+            }
+          ];
         }
       }
     }
@@ -1838,7 +1887,78 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
           existing.commitSha = ex.commitSha;
           existing.durationMinutes = ex.durationMinutes;
           if (ex.instructionsMarkdown) existing.instructionsMarkdown = ex.instructionsMarkdown;
+        } else {
+          this.exams = [
+            ...this.exams,
+            {
+              id: ex.id,
+              title: ex.title,
+              description: ex.description,
+              commitSha: ex.commitSha,
+              durationMinutes: ex.durationMinutes,
+              remainingSeconds: ex.durationMinutes * 60,
+              started: false,
+              submitted: false,
+              score: null,
+              instructionsMarkdown: ex.instructionsMarkdown,
+              tasks: (ex.tasks ?? []).map((t) => ({
+                unitSlug: t.unitSlug ?? t.unit_slug ?? '',
+                points: t.points
+              })),
+              reportDraft: ''
+            }
+          ];
         }
+      }
+    }
+
+    const courseMeta: Record<string, { title: string; track: string; summary: string }> = {
+      'mikrotik-ojm': {
+        title: 'MikroTik OJM 2026 & Service Provider',
+        track: 'Networking & Routing',
+        summary: 'Materi persiapan Olimpiade Jaringan MikroTik (OJM 2026): static/recursive failover, OSPF troubleshooting, dan arsitektur cluster 224 router.'
+      },
+      'debian-sysadmin': {
+        title: 'Debian Linux System Administrator (TKJ / PKL)',
+        track: 'Systems Administration',
+        summary: 'Jobsheet lengkap administrasi server Debian: hardening SSH/UFW/Fail2Ban, Nginx+PHP+MariaDB, backup cron, dan incident troubleshooting.'
+      }
+    };
+    const unitsByCourse = new Map<string, Unit[]>();
+    for (const u of this.units) {
+      if (u.source === 'course' && u.courseName) {
+        const list = unitsByCourse.get(u.courseName) ?? [];
+        list.push(u);
+        unitsByCourse.set(u.courseName, list);
+      }
+    }
+    for (const [cName, cUnits] of unitsByCourse.entries()) {
+      if (!this.courses.some((c) => c.slug === cName) && courseMeta[cName]) {
+        const meta = courseMeta[cName];
+        this.courses = [
+          ...this.courses,
+          {
+            slug: cName,
+            title: meta.title,
+            track: meta.track,
+            difficulty: cUnits[0]?.difficulty ?? 'medium',
+            summary: meta.summary,
+            modules: [
+              {
+                id: `mod-${cName}`,
+                title: 'Core Competency Units',
+                description: meta.summary,
+                sections: cUnits.map((u) => ({
+                  id: `sec-${u.slug}`,
+                  title: u.title,
+                  kind: u.mode === 'code' ? 'lesson' : 'lab',
+                  unitSlug: u.slug,
+                  durationMin: 30
+                }))
+              }
+            ]
+          }
+        ];
       }
     }
 
