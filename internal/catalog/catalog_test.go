@@ -24,7 +24,7 @@ func TestLoadFixtureDirectory(t *testing.T) {
 		tests  int
 		hidden int
 	}{
-		"dijkstra-routing-table":    {tests: 1, hidden: 0},
+		"dijkstra-routing-table":    {tests: 2, hidden: 1},
 		"cidr-longest-prefix-match": {tests: 3, hidden: 2},
 		"bgp-best-path-selection":   {tests: 4, hidden: 3},
 		"mpls-label-stack-trace":    {tests: 4, hidden: 3},
@@ -57,8 +57,8 @@ func TestLoadFixtureDirectory(t *testing.T) {
 			if u.Templates["python"] == "" {
 				t.Fatal("expected python template to be loaded for dijkstra-routing-table")
 			}
-			if len(u.Tests) != 1 || u.Tests[0].Name != "sample1" {
-				t.Fatalf("expected 1 sample1 test for dijkstra-routing-table, got %+v", u.Tests)
+			if len(u.Tests) != 2 {
+				t.Fatalf("expected 2 tests for dijkstra-routing-table, got %+v", u.Tests)
 			}
 		}
 	}
