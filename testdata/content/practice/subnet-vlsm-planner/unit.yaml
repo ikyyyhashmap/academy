@@ -1,0 +1,7 @@
+slug: subnet-vlsm-planner
+title: VLSM Subnet Planner
+mode: code
+category: Networking
+difficulty: easy
+points: 80
+tags: [vlsm, cidr, subnetting, ipam]

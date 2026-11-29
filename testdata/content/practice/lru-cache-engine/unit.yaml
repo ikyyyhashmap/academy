@@ -1,0 +1,7 @@
+slug: lru-cache-engine
+title: O(1) LRU Cache Engine
+mode: code
+category: Data Structures
+difficulty: medium
+points: 100
+tags: [lru, cache, hashmap, doubly-linked-list]

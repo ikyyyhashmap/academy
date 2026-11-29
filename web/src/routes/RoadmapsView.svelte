@@ -7,15 +7,65 @@
   import Icon from '../lib/components/Icon.svelte';
   import type { NodeStatus } from '../lib/types/domain';
 
-  const activeSlug = $derived(router.current.param ?? store.roadmaps[0].slug);
+  const activeSlug = $derived(router.current.param ?? store.roadmaps[0]?.slug ?? 'network-engineering');
   const roadmap = $derived(store.getRoadmap(activeSlug));
 
   let selectedNodeId = $state<string | null>(null);
   let drawerEl = $state<HTMLDialogElement | null>(null);
+  let viewMode = $state<'graph' | 'outline'>('graph');
+  let searchQuery = $state('');
+  let selectedPhase = $state('all');
+  let onlyWithLab = $state(false);
 
   const nodeTypes = {
     skill: RoadmapSkillNode
   };
+
+  const uniquePhases = $derived.by(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const n of roadmap.nodes) {
+      if (n.phase && !seen.has(n.phase)) {
+        seen.add(n.phase);
+        list.push(n.phase);
+      }
+    }
+    return list;
+  });
+
+  const labNodeCount = $derived(
+    roadmap.nodes.filter((n) => n.unitSlugs.length > 0).length
+  );
+
+  const hasActiveFilter = $derived(
+    searchQuery.trim().length > 0 || selectedPhase !== 'all' || onlyWithLab
+  );
+
+  const matchingNodes = $derived.by(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return roadmap.nodes.filter((n) => {
+      if (selectedPhase !== 'all' && n.phase !== selectedPhase) return false;
+      if (onlyWithLab && n.unitSlugs.length === 0) return false;
+      if (q) {
+        const hay = `${n.title} ${n.summary} ${n.phase ?? ''} ${n.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  });
+
+  const matchingIds = $derived(new Set(matchingNodes.map((n) => n.id)));
+
+  const outlineSections = $derived.by(() => {
+    const groups = new Map<string, typeof matchingNodes>();
+    for (const n of matchingNodes) {
+      const key = n.phase ?? 'General';
+      const list = groups.get(key) ?? [];
+      list.push(n);
+      groups.set(key, list);
+    }
+    return [...groups.entries()].map(([phase, nodes]) => ({ phase, nodes }));
+  });
 
   const flowNodes = $derived<Node[]>(
     roadmap.nodes.map((n) => ({
@@ -24,20 +74,26 @@
       position: { x: n.x, y: n.y },
       data: {
         title: n.title,
+        phase: n.phase,
         status: store.getNodeStatus(roadmap, n.id),
         unitCount: n.unitSlugs.length,
-        selected: selectedNodeId === n.id
+        selected: selectedNodeId === n.id,
+        dimmed: hasActiveFilter && !matchingIds.has(n.id)
       }
     }))
   );
 
   const flowEdges = $derived<Edge[]>(
-    roadmap.edges.map((e) => ({
-      id: e.id,
-      source: e.source,
-      target: e.target,
-      type: 'smoothstep'
-    }))
+    roadmap.edges.map((e) => {
+      const dimmed = hasActiveFilter && (!matchingIds.has(e.source) || !matchingIds.has(e.target));
+      return {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        type: 'smoothstep',
+        style: dimmed ? 'opacity: 0.15;' : undefined
+      };
+    })
   );
 
   const selectedNode = $derived(
@@ -114,24 +170,119 @@
     </div>
   </div>
 
-  <div class="roadmap-canvas">
-    <div class="canvas-legend font-mono">
-      Click any skill node to open drawer, curated docs, and linked labs
+  <div class="roadmap-toolbar">
+    <div class="flex items-center gap-1" role="group" aria-label="View mode">
+      <button
+        type="button"
+        class="btn text-xs"
+        class:btn-primary={viewMode === 'graph'}
+        onclick={() => (viewMode = 'graph')}
+      >
+        Graph
+      </button>
+      <button
+        type="button"
+        class="btn text-xs"
+        class:btn-primary={viewMode === 'outline'}
+        onclick={() => (viewMode = 'outline')}
+      >
+        Outline
+      </button>
     </div>
-    <SvelteFlow
-      nodes={flowNodes}
-      edges={flowEdges}
-      {nodeTypes}
-      fitView
-      nodesConnectable={false}
-      forceColorMode={theme.effectiveTheme}
-      proOptions={{ hideAttribution: true }}
-      onnodeclick={({ node }) => openNodeDrawer(node.id)}
+
+    <input
+      type="search"
+      class="field-input font-mono text-xs toolbar-search"
+      placeholder="Filter nodes by title, summary, phase, or id..."
+      aria-label="Filter roadmap nodes"
+      bind:value={searchQuery}
+    />
+
+    <select
+      aria-label="Filter by phase"
+      class="field-input font-mono text-xs toolbar-select"
+      bind:value={selectedPhase}
     >
-      <Background />
-      <Controls showLock={false} />
-    </SvelteFlow>
+      <option value="all">All Phases</option>
+      {#each uniquePhases as ph (ph)}
+        <option value={ph}>{ph}</option>
+      {/each}
+    </select>
+
+    <button
+      type="button"
+      class="btn text-xs font-mono"
+      class:btn-primary={onlyWithLab}
+      aria-pressed={onlyWithLab}
+      onclick={() => (onlyWithLab = !onlyWithLab)}
+    >
+      Has Lab ({labNodeCount})
+    </button>
   </div>
+
+  {#if viewMode === 'graph'}
+    <div class="roadmap-canvas">
+      <div class="canvas-legend font-mono">
+        Click any skill node to open drawer, curated docs, and linked labs
+      </div>
+      <SvelteFlow
+        nodes={flowNodes}
+        edges={flowEdges}
+        {nodeTypes}
+        fitView
+        nodesConnectable={false}
+        forceColorMode={theme.effectiveTheme}
+        proOptions={{ hideAttribution: true }}
+        onnodeclick={({ node }) => openNodeDrawer(node.id)}
+      >
+        <Background />
+        <Controls showLock={false} />
+      </SvelteFlow>
+    </div>
+  {:else}
+    <div class="roadmap-outline scroller">
+      {#if outlineSections.length === 0}
+        <div class="text-xs text-[var(--text-muted)] font-mono p-4">
+          No roadmap nodes match the current filter.
+        </div>
+      {:else}
+        {#each outlineSections as sec (sec.phase)}
+          <section class="outline-section">
+            <div class="outline-phase-head font-mono">
+              <span>{sec.phase}</span>
+              <span class="text-[var(--text-muted)]">{sec.nodes.length}</span>
+            </div>
+            <div class="outline-grid">
+              {#each sec.nodes as n (n.id)}
+                {@const st = store.getNodeStatus(roadmap, n.id)}
+                <button
+                  type="button"
+                  class="outline-card"
+                  onclick={() => openNodeDrawer(n.id)}
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class="badge font-mono"
+                      class:badge-pass={st === 'done'}
+                      class:badge-warn={st === 'in_progress'}
+                      class:badge-info={st === 'available'}
+                    >
+                      {st === 'done' ? 'Done' : st === 'in_progress' ? 'Active' : st === 'available' ? 'Ready' : st === 'locked' ? 'Locked' : 'Skipped'}
+                    </span>
+                    {#if n.unitSlugs.length > 0}
+                      <span class="badge font-mono">{n.unitSlugs.length} {n.unitSlugs.length === 1 ? 'lab' : 'labs'}</span>
+                    {/if}
+                  </div>
+                  <div class="text-xs font-semibold text-left truncate">{n.title}</div>
+                  <div class="text-[11px] text-[var(--text-muted)] text-left truncate">{n.summary}</div>
+                </button>
+              {/each}
+            </div>
+          </section>
+        {/each}
+      {/if}
+    </div>
+  {/if}
 </div>
 
 <dialog
@@ -143,7 +294,9 @@
   {#if selectedNode}
     <div class="drawer-head">
       <div class="min-w-0">
-        <div class="font-mono text-[11px] text-[var(--text-muted)]">{roadmap.track}</div>
+        <div class="font-mono text-[11px] text-[var(--text-muted)]">
+          {roadmap.track}{selectedNode.phase ? ' · ' + selectedNode.phase : ''}
+        </div>
         <h2 id="node-drawer-title" class="text-base font-semibold m-0 mt-0.5">{selectedNode.title}</h2>
       </div>
       <button type="button" class="btn btn-ghost" onclick={closeNodeDrawer} aria-label="Close node drawer">
@@ -293,6 +446,74 @@
     position: relative;
     flex: 1;
     min-block-size: 0;
+  }
+
+  .roadmap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.875rem;
+    border-block-end: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .toolbar-search {
+    flex: 1;
+    min-inline-size: 180px;
+    max-inline-size: 320px;
+  }
+
+  .toolbar-select {
+    inline-size: auto;
+    min-inline-size: 140px;
+  }
+
+  .roadmap-outline {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    padding: 0.875rem;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .outline-section {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .outline-phase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    padding-block-end: 0.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .outline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .outline-card {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+    min-inline-size: 0;
+  }
+
+  .outline-card:hover {
+    border-color: var(--accent);
   }
 
   .canvas-legend {

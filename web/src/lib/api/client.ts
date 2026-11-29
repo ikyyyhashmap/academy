@@ -68,6 +68,7 @@ export interface ApiRoadmap {
     nodes?: Array<{
       id: string;
       title: string;
+      phase?: string;
       summary?: string;
       prereq_ids?: string[];
       prereqIds?: string[];

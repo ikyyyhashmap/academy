@@ -18,6 +18,7 @@ type ResourceLink struct {
 type RoadmapNode struct {
 	ID            string         `yaml:"id" json:"id"`
 	Title         string         `yaml:"title" json:"title"`
+	Phase         string         `yaml:"phase,omitempty" json:"phase,omitempty"`
 	Summary       string         `yaml:"summary,omitempty" json:"summary,omitempty"`
 	PrereqIDs     []string       `yaml:"prereq_ids" json:"prereq_ids"`
 	UnitSlugs     []string       `yaml:"unit_slugs" json:"unit_slugs"`

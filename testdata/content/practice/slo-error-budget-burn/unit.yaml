@@ -1,0 +1,7 @@
+slug: slo-error-budget-burn
+title: SLO Multi-Window Error Budget Burn Alerting
+mode: code
+category: SRE
+difficulty: easy
+points: 80
+tags: [slo, sre, error-budget, alerting]

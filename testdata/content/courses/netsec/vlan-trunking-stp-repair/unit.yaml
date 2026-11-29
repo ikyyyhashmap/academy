@@ -1,0 +1,9 @@
+slug: vlan-trunking-stp-repair
+title: VLAN Trunking & RSTP Root Repair
+mode: network
+category: Switching
+difficulty: medium
+points: 100
+tags: [vlan, 802.1q, rstp, ovs, netacad]
+topology: topology.yaml
+grader: grade.sh

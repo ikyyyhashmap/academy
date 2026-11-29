@@ -1,0 +1,39 @@
+nodes:
+  - id: sw1
+    label: SW1-Core
+    kind: switch
+    image: forgejo.lan/academy/ovs-lab:3.3
+    mgmt_ip: 10.20.1.11/24
+  - id: sw2
+    label: SW2-Dist
+    kind: switch
+    image: forgejo.lan/academy/ovs-lab:3.3
+    mgmt_ip: 10.20.1.12/24
+  - id: sw3
+    label: SW3-Access
+    kind: switch
+    image: forgejo.lan/academy/ovs-lab:3.3
+    mgmt_ip: 10.20.1.13/24
+links:
+  - id: l1
+    a: sw1:eth1
+    b: sw2:eth1
+    subnet: 172.30.1.0/30
+  - id: l2
+    a: sw2:eth2
+    b: sw3:eth1
+    subnet: 172.30.1.4/30
+  - id: l3
+    a: sw1:eth2
+    b: sw3:eth2
+    subnet: 172.30.1.8/30
+objectives:
+  - id: obj-rstp-root
+    description: SW1-Core is elected RSTP Root Bridge with priority 4096
+    weight: 40
+  - id: obj-native-vlan
+    description: All trunk ports use native VLAN 99 without mismatch
+    weight: 30
+  - id: obj-vlan-trunks
+    description: VLANs 10, 20, and 99 are permitted on all inter-switch trunks
+    weight: 30

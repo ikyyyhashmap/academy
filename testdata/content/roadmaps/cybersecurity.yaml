@@ -1,1419 +1,2347 @@
-# Cybersecurity roadmap: one root (sec-orientation), acyclic prerequisite DAG.
 slug: cybersecurity
 title: Cybersecurity (Zero to Advanced)
 track: Security
-description: A complete defensive and offensive cybersecurity path, from ethics and lab setup through operating systems, networking, cryptography, identity, network and endpoint defense, application security, data privacy, cloud, governance, SOC detection, incident response and forensics, authorized offensive testing, architecture, leadership, and capstone work.
+description: A complete defensive and offensive cybersecurity path, from ethics and lab setup through operating systems, networking,
+  cryptography, identity, network and endpoint defense, application security, data privacy, cloud, governance, SOC detection,
+  incident response and forensics, authorized offensive testing, architecture, leadership, and capstone work.
 nodes:
-  - id: sec-orientation
-    title: Cybersecurity Roles, Disciplines & Study Map
-    summary: Map defensive, offensive, governance, and engineering roles, then set a study cadence that alternates reading, hands-on labs, and written analysis.
-    prereq_ids: []
-    resources:
-      - title: NIST NICE Workforce Framework
-        url: https://www.nist.gov/nice
-        kind: doc
-      - title: CyberSeek Career Pathway
-        url: https://www.cyberseek.org/pathway.html
-        kind: guide
-  - id: sec-ethics-legal
-    title: Ethics, Law & Authorized Testing Boundaries
-    summary: Separate ethical duty from legal permission by comparing authorization scope and computer-misuse law across jurisdictions, then practice responsible disclosure before touching any system.
-    prereq_ids: [sec-orientation]
-    resources:
-      - title: ISC2 Code of Ethics
-        url: https://www.isc2.org/ethics
-        kind: doc
-      - title: 'US DOJ: Computer Fraud and Abuse Act'
-        url: https://www.justice.gov/jm/jm-9-48000-computer-fraud
-        kind: doc
-    best_practices:
-      - Get written authorization that names hosts, dates, techniques, and data-handling rules.
-      - Stop and ask when a target, credential, or dataset is not clearly inside the agreed scope.
-      - Treat client data and evidence as confidential by default, including in lab writeups.
-  - id: sec-lab-setup
-    title: 'Isolated Lab: VMs, Containers & Segmented Networks'
-    summary: Build a reproducible lab with hypervisor snapshots, container targets, a host-only segment, and no bridge from test traffic into production or the public internet.
-    prereq_ids: [sec-orientation]
-    resources:
-      - title: 'NIST SP 800-115: Technical Security Testing'
-        url: https://csrc.nist.gov/publications/detail/sp/800-115/final
-        kind: guide
-      - title: Proxmox VE Documentation
-        url: https://pve.proxmox.com/pve-docs/
-        kind: doc
-    best_practices:
-      - Snapshot a clean baseline before every experiment and revert instead of hand-cleaning.
-      - Keep attack traffic on an isolated virtual network with explicit egress deny rules.
-  - id: sec-notes-reporting
-    title: Notes, Evidence Handling & Report Writing
-    summary: Keep timestamped notes, reproducible command logs, and hashed evidence so lab work becomes auditable reporting rather than lost terminal history.
-    prereq_ids: [sec-orientation]
-    resources:
-      - title: FIRST Traffic Light Protocol
-        url: https://www.first.org/tlp/
-        kind: doc
-      - title: 'SANS: Evidence and Reporting for Investigators'
-        url: https://www.sans.org/white-papers/33901/
-        kind: guide
-  - id: sec-os-linux
-    title: 'Linux Fundamentals: Filesystem, Permissions & Services'
-    summary: Operate users, groups, permissions, systemd units, logs, packages, and the process model well enough to harden and investigate a Linux host.
-    prereq_ids: [sec-orientation, sec-lab-setup]
-    resources:
-      - title: Linux man-pages Project
-        url: https://man7.org/linux/man-pages/
-        kind: doc
-      - title: Linux Kernel Documentation
-        url: https://www.kernel.org/doc/html/latest/
-        kind: doc
-  - id: sec-os-windows
-    title: 'Windows Fundamentals: Registry, Services & Events'
-    summary: Navigate NTFS permissions, services, the registry, event logs, Group Policy, and local accounts, the surfaces most Windows attacks and defenses touch.
-    prereq_ids: [sec-orientation, sec-lab-setup]
-    resources:
-      - title: Microsoft Windows Security Documentation
-        url: https://learn.microsoft.com/en-us/windows/security/
-        kind: doc
-      - title: Windows Server Documentation
-        url: https://learn.microsoft.com/en-us/windows-server/
-        kind: doc
-  - id: sec-networking
-    title: TCP/IP, Subnetting & Packet Flow
-    summary: Read addressing, routing, ARP and neighbor discovery, TCP state, DNS, and NAT from a capture, and explain where a packet is filtered, translated, or dropped.
-    prereq_ids: [sec-orientation]
-    resources:
-      - title: 'RFC 1122: Host Requirements'
-        url: https://datatracker.ietf.org/doc/html/rfc1122
-        kind: rfc
-      - title: Cloudflare Learning Center
-        url: https://www.cloudflare.com/learning/
-        kind: doc
-    unit_slugs: [cidr-longest-prefix-match]
-  - id: sec-programming
-    title: Programming & Scripting for Security Work
-    summary: Write readable Python and shell for parsing logs, automating checks, and building small tools, with input validation and error handling from the first version.
-    prereq_ids: [sec-orientation]
-    resources:
-      - title: Python 3 Documentation
-        url: https://docs.python.org/3/
-        kind: doc
-      - title: OWASP Secure Coding Practices
-        url: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-        kind: guide
-  - id: sec-web-http
-    title: Web Architecture, HTTP & the Request Path
-    summary: Trace a browser request through DNS, TLS, reverse proxies, application code, and a database, and identify each point where input crosses a trust boundary.
-    prereq_ids: [sec-networking]
-    resources:
-      - title: 'RFC 9110: HTTP Semantics'
-        url: https://datatracker.ietf.org/doc/html/rfc9110
-        kind: rfc
-      - title: 'MDN: HTTP Documentation'
-        url: https://developer.mozilla.org/en-US/docs/Web/HTTP
-        kind: doc
-    unit_slugs: [nginx-php-mariadb-stack]
-  - id: sec-databases
-    title: Databases, SQL & Data Access Patterns
-    summary: Model relational data, write joins and indexes, and recognize how query construction, privileges, and network exposure decide whether an injection becomes a breach.
-    prereq_ids: [sec-programming, sec-web-http]
-    resources:
-      - title: PostgreSQL Documentation
-        url: https://www.postgresql.org/docs/
-        kind: doc
-      - title: 'OWASP: SQL Injection'
-        url: https://owasp.org/www-community/attacks/SQL_Injection
-        kind: doc
-  - id: sec-cloud-basics
-    title: Cloud Computing & Service Models
-    summary: Distinguish IaaS, PaaS, and SaaS, read a virtual network and identity boundary, and know which controls remain yours in each model.
-    prereq_ids: [sec-networking, sec-os-linux]
-    resources:
-      - title: 'NIST SP 800-145: Cloud Computing Definition'
-        url: https://csrc.nist.gov/publications/detail/sp/800-145/final
-        kind: doc
-      - title: AWS Well-Architected Framework
-        url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
-        kind: guide
-  - id: sec-identity-basics
-    title: Identity, Accounts & Directory Services
-    summary: Explain authentication versus authorization, account lifecycle, directory structure, and groups, and why identity is now the primary control plane.
-    prereq_ids: [sec-os-windows, sec-networking]
-    resources:
-      - title: Microsoft Entra Identity Documentation
-        url: https://learn.microsoft.com/en-us/entra/identity/
-        kind: doc
-      - title: 'NIST SP 800-63-4: Digital Identity Guidelines'
-        url: https://pages.nist.gov/800-63-4/
-        kind: guide
-  - id: sec-cia-risk
-    title: CIA Triad, Risk & Security Objectives
-    summary: Express security goals as confidentiality, integrity, and availability trade-offs, then quantify likelihood and impact instead of arguing from fear.
-    prereq_ids: [sec-orientation, sec-networking]
-    resources:
-      - title: 'NIST SP 800-30: Risk Assessment Guide'
-        url: https://csrc.nist.gov/publications/detail/sp/800-30/rev-1/final
-        kind: guide
-      - title: 'FAIR Institute: Risk Quantification'
-        url: https://www.fairinstitute.org/
-        kind: doc
-  - id: sec-threat-modeling
-    title: 'Threat Modeling: Assets, Boundaries & STRIDE'
-    summary: Draw data-flow diagrams, mark trust boundaries, enumerate threats with STRIDE, and turn each one into a mitigation, a test, or an accepted risk.
-    prereq_ids: [sec-cia-risk, sec-web-http]
-    resources:
-      - title: OWASP Threat Modeling
-        url: https://owasp.org/www-community/Threat_Modeling
-        kind: guide
-      - title: Microsoft Threat Modeling
-        url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool
-        kind: doc
-  - id: sec-asset-management
-    title: "Asset Inventory, CMDB & Configuration Baselines"
-    summary: "Discover and classify hosts, identities, applications, and data; keep an authoritative inventory; and define hardened baselines with an owner for every asset."
-    prereq_ids: [sec-security-controls, sec-os-linux]
-    resources:
-      - title: "NIST SP 800-128: Security-Focused Configuration Management"
-        url: https://csrc.nist.gov/pubs/sp/800/128/final
-        kind: guide
-      - title: "Snipe-IT Documentation"
-        url: https://snipeitapp.com/docs
-        kind: doc
-
-  - id: sec-vuln-management
-    title: "Vulnerability Management & Exposure Prioritization"
-    summary: "Run discovery and authenticated scanning, prioritize with CVSS, EPSS, and CISA KEV plus business context, and drive remediation SLAs and exceptions to closure."
-    prereq_ids: [sec-attack-surface, sec-endpoint-hardening, sec-security-controls]
-    resources:
-      - title: "CISA Known Exploited Vulnerabilities Catalog"
-        url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-        kind: doc
-      - title: "EPSS: Exploit Prediction Scoring System"
-        url: https://www.first.org/epss/
-        kind: doc
-
-  - id: sec-change-management
-    title: "Change & Configuration Management"
-    summary: "Run normal, standard, and emergency changes with risk assessment, testing, rollback, and post-change verification, and keep configuration records aligned with reality."
-    prereq_ids: [sec-asset-management, sec-security-controls]
-    resources:
-      - title: "Atlassian: Change Management"
-        url: https://www.atlassian.com/itsm/change-management
-        kind: guide
-      - title: "NIST SP 800-128: Configuration Management"
-        url: https://csrc.nist.gov/pubs/sp/800/128/final
-        kind: guide
-
-  - id: sec-attack-surface
-    title: Attack Surface, Adversaries & Kill Chains
-    summary: Inventory exposed services, identities, and supply paths, then map how an adversary chains initial access, execution, persistence, and lateral movement.
-    prereq_ids: [sec-cia-risk, sec-networking]
-    resources:
-      - title: MITRE ATT&CK
-        url: https://attack.mitre.org/
-        kind: doc
-      - title: CISA Known Exploited Vulnerabilities Catalog
-        url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-        kind: doc
-  - id: sec-security-controls
-    title: Security Controls & Defense in Depth
-    summary: Classify preventive, detective, and corrective controls, layer them so no single failure is fatal, and verify that each control actually operates.
-    prereq_ids: [sec-cia-risk]
-    resources:
-      - title: 'NIST SP 800-53: Security and Privacy Controls'
-        url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
-        kind: guide
-      - title: CIS Benchmarks
-        url: https://www.cisecurity.org/cis-benchmarks
-        kind: doc
-    best_practices:
-      - Prefer controls that produce evidence automatically over controls that require a screenshot.
-      - Test the control after deployment; an unverified control is a hypothesis.
-  - id: sec-frameworks-overview
-    title: Security Frameworks & Maturity Models
-    summary: Compare NIST CSF, CIS Controls, ISO 27001, and SOC 2 by audience and purpose, and choose the smallest set that satisfies the real obligation.
-    prereq_ids: [sec-security-controls]
-    resources:
-      - title: NIST Cybersecurity Framework
-        url: https://www.nist.gov/cyberframework
-        kind: guide
-      - title: CIS Critical Security Controls
-        url: https://www.cisecurity.org/controls
-        kind: guide
-  - id: sec-crypto-symmetric
-    title: 'Symmetric Cryptography: AES, Modes & AEAD'
-    summary: Choose block and stream ciphers, understand nonce and IV reuse failures, and prefer authenticated encryption over hand-built encrypt-then-MAC schemes.
-    prereq_ids: [sec-programming, sec-cia-risk]
-    resources:
-      - title: 'FIPS 197: Advanced Encryption Standard'
-        url: https://csrc.nist.gov/pubs/fips/197/final
-        kind: doc
-      - title: Crypto 101
-        url: https://www.crypto101.io/
-        kind: guide
-  - id: sec-crypto-asymmetric
-    title: 'Asymmetric Cryptography: RSA, ECC & Key Exchange'
-    summary: Explain trapdoor functions, Diffie-Hellman, ECDH and ECDSA, key sizes, and why asymmetric cryptography usually protects keys rather than bulk data.
-    prereq_ids: [sec-crypto-symmetric]
-    resources:
-      - title: 'FIPS 186-5: Digital Signature Standard'
-        url: https://csrc.nist.gov/pubs/fips/186-5/final
-        kind: doc
-      - title: 'RFC 8017: PKCS #1'
-        url: https://datatracker.ietf.org/doc/html/rfc8017
-        kind: rfc
-  - id: sec-crypto-hash-mac
-    title: Hashes, MACs & Integrity Verification
-    summary: Use SHA-2 and SHA-3 for integrity, HMAC for authenticated integrity, and purpose-built password KDFs instead of fast hashes for credentials.
-    prereq_ids: [sec-crypto-symmetric]
-    resources:
-      - title: 'FIPS 180-4: Secure Hash Standard'
-        url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
-        kind: doc
-      - title: 'RFC 2104: HMAC'
-        url: https://datatracker.ietf.org/doc/html/rfc2104
-        kind: rfc
-  - id: sec-pki-tls
-    title: PKI, Certificates & TLS Configuration
-    summary: Build and validate a certificate chain, handle revocation and name constraints, and configure TLS 1.3 with correct hostname verification, HSTS, and cipher policy.
-    prereq_ids: [sec-crypto-asymmetric, sec-crypto-hash-mac, sec-web-http]
-    resources:
-      - title: 'RFC 8446: TLS 1.3'
-        url: https://datatracker.ietf.org/doc/html/rfc8446
-        kind: rfc
-      - title: 'RFC 5280: X.509 Certificate Profile'
-        url: https://datatracker.ietf.org/doc/html/rfc5280
-        kind: rfc
-    best_practices:
-      - Disable obsolete protocol versions and anonymous or export cipher suites.
-      - Automate certificate inventory and expiry monitoring; expired certificates are outages.
-      - Pin or constrain trust deliberately and document the recovery path if a CA is distrusted.
-  - id: sec-key-management
-    title: Key Management, HSMs & Secrets Hygiene
-    summary: Separate data keys from wrapping keys, rotate and destroy them on schedule, and keep secrets out of Git, images, environment dumps, and logs.
-    prereq_ids: [sec-pki-tls, sec-crypto-asymmetric]
-    resources:
-      - title: 'NIST SP 800-57 Part 1: Key Management'
-        url: https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final
-        kind: guide
-      - title: HashiCorp Vault Documentation
-        url: https://developer.hashicorp.com/vault/docs
-        kind: doc
-  - id: sec-post-quantum
-    title: Post-Quantum Cryptography Awareness
-    summary: Understand harvest-now-decrypt-later risk, the NIST ML-KEM, ML-DSA, and SLH-DSA standards, and how hybrid key exchange enters TLS and VPN roadmaps.
-    prereq_ids: [sec-crypto-asymmetric]
-    resources:
-      - title: NIST Post-Quantum Cryptography Project
-        url: https://csrc.nist.gov/projects/post-quantum-cryptography
-        kind: doc
-      - title: 'NIST IR 8547: Transition to Post-Quantum Cryptography'
-        url: https://csrc.nist.gov/pubs/ir/8547/ipd
-        kind: doc
-  - id: sec-aaa-radius
-    title: AAA, RADIUS/TACACS+ & 802.1X NAC
-    summary: Centralize authentication and accounting for users and network devices, then enforce port-based access with 802.1X, MAB, and dynamic VLAN or quarantine policy.
-    prereq_ids: [sec-identity-basics, sec-networking]
-    resources:
-      - title: 'RFC 2865: RADIUS'
-        url: https://datatracker.ietf.org/doc/html/rfc2865
-        kind: rfc
-      - title: 'RFC 8907: TACACS+'
-        url: https://datatracker.ietf.org/doc/html/rfc8907
-        kind: rfc
-  - id: sec-sso-oidc-saml
-    title: SSO, OIDC & SAML
-    summary: Trace an authorization-code flow and a SAML assertion, validate issuer, audience, signature, and redirect URI, and avoid token passthrough and open redirects.
-    prereq_ids: [sec-identity-basics, sec-web-http]
-    resources:
-      - title: OpenID Connect Core 1.0
-        url: https://openid.net/specs/openid-connect-core-1_0.html
-        kind: doc
-      - title: OASIS SAML 2.0 Core
-        url: https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf
-        kind: doc
-  - id: sec-mfa-pam
-    title: MFA, Passwordless & Privileged Access Management
-    summary: Deploy phishing-resistant factors, vault and broker administrative sessions, and remove standing privilege instead of adding another prompt.
-    prereq_ids: [sec-aaa-radius, sec-identity-basics]
-    resources:
-      - title: 'NIST SP 800-63B-4: Authentication and Lifecycle'
-        url: https://pages.nist.gov/800-63-4/sp800-63b.html
-        kind: guide
-      - title: 'CISA: More Than a Password'
-        url: https://www.cisa.gov/mfa
-        kind: doc
-  - id: sec-zero-trust
-    title: Zero Trust Architecture
-    summary: Replace implicit network trust with per-request policy evaluation over identity, device posture, and context, and migrate in stages that keep a working fallback.
-    prereq_ids: [sec-security-controls, sec-sso-oidc-saml, sec-mfa-pam]
-    resources:
-      - title: 'NIST SP 800-207: Zero Trust Architecture'
-        url: https://csrc.nist.gov/publications/detail/sp/800-207/final
-        kind: guide
-      - title: CISA Zero Trust Maturity Model
-        url: https://www.cisa.gov/zero-trust-maturity-model
-        kind: guide
-    best_practices:
-      - Start with a high-value application and a single policy engine, not a vendor-wide rollout.
-      - Log every policy decision with the identity, device, and context used to make it.
-  - id: sec-ad-entra
-    title: Active Directory & Entra ID Security
-    summary: Understand Kerberos, LDAP, Group Policy, tiered administration, and hybrid identity sync, including the paths attackers use from a workstation to domain dominance.
-    prereq_ids: [sec-identity-basics, sec-os-windows]
-    resources:
-      - title: 'Microsoft: Securing Active Directory Best Practices'
-        url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
-        kind: doc
-      - title: Microsoft Entra Documentation
-        url: https://learn.microsoft.com/en-us/entra/
-        kind: doc
-  - id: sec-fw-acl
-    title: Firewalls, ACLs & Zone Policy
-    summary: Write least-privilege rules with explicit logging, reason about state and asymmetric routing, and design inside, DMZ, and guest zones with documented flows.
-    prereq_ids: [sec-routing-basics, sec-security-controls]
-    resources:
-      - title: 'NIST SP 800-41: Firewalls and Firewall Policy'
-        url: https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final
-        kind: guide
-      - title: nftables Wiki
-        url: https://wiki.nftables.org/
-        kind: doc
-    best_practices:
-      - Default deny with an explicit rule for every permitted flow, owner, and expiry.
-      - Log denies at the zone boundary and review the noise as part of change control.
-  - id: sec-segmentation
-    title: Network Segmentation & Microsegmentation
-    summary: Bound blast radius with VLANs, VRFs, security groups, and workload identity policy, then verify that east-west traffic actually obeys the design.
-    prereq_ids: [sec-fw-acl, sec-identity-basics]
-    resources:
-      - title: 'NIST SP 800-125B: Secure Virtual Network Configuration'
-        url: https://csrc.nist.gov/publications/detail/sp/800-125b/final
-        kind: guide
-      - title: 'NSA: Network Infrastructure Security Guide'
-        url: https://media.defense.gov/2022/Jun/15/2003018261/-1/-1/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF
-        kind: guide
-  - id: sec-ids-ips
-    title: IDS/IPS, Flow Analysis & NDR
-    summary: Place sensors where they see meaningful traffic, tune signatures against a known baseline, and use flow and metadata analytics to catch what signatures miss.
-    prereq_ids: [sec-networking, sec-attack-surface]
-    resources:
-      - title: Snort Documentation
-        url: https://www.snort.org/documents
-        kind: doc
-      - title: Zeek Documentation
-        url: https://docs.zeek.org/
-        kind: doc
-  - id: sec-vpn-ipsec
-    title: VPNs, IPsec & Remote Access Security
-    summary: Design IKEv2/IPsec and TLS-based remote access with strong algorithms, perfect forward secrecy, certificate or key authentication, and split-tunnel policy that cannot bypass inspection.
-    prereq_ids: [sec-pki-tls, sec-networking]
-    resources:
-      - title: 'RFC 7296: IKEv2'
-        url: https://datatracker.ietf.org/doc/html/rfc7296
-        kind: rfc
-      - title: WireGuard Protocol
-        url: https://www.wireguard.com/papers/wireguard.pdf
-        kind: doc
-  - id: sec-dns-dhcp-security
-    title: 'DNS & DHCP Security: Spoofing, Tunneling & DNSSEC'
-    summary: Harden the resolution and lease path with DNSSEC validation, encrypted DNS policy, DHCP snooping, and egress filtering that breaks DNS tunneling.
-    prereq_ids: [sec-routing-basics, sec-security-controls]
-    resources:
-      - title: 'NIST SP 800-81-2: Secure DNS Deployment'
-        url: https://csrc.nist.gov/publications/detail/sp/800-81/2/final
-        kind: guide
-      - title: 'RFC 4033: DNSSEC Introduction'
-        url: https://datatracker.ietf.org/doc/html/rfc4033
-        kind: rfc
-  - id: sec-wireless-security
-    title: 'Wireless Security: WPA3, EAP & Rogue APs'
-    summary: Configure WPA3-Enterprise with EAP-TLS, server certificate validation, and protected management frames, then hunt rogue APs, evil twins, and misconfigured guest networks.
-    prereq_ids: [sec-networking, sec-aaa-radius, sec-pki-tls]
-    resources:
-      - title: 'Wi-Fi Alliance: Security'
-        url: https://www.wi-fi.org/discover-wi-fi/security
-        kind: doc
-      - title: 'RFC 5216: EAP-TLS'
-        url: https://datatracker.ietf.org/doc/html/rfc5216
-        kind: rfc
-  - id: sec-email-security
-    title: "Email & Collaboration Security"
-    summary: "Deploy SPF, DKIM, and DMARC with alignment and reporting, filter phishing and business-email compromise, and govern OAuth consent and external sharing."
-    prereq_ids: [sec-dns-dhcp-security, sec-social-engineering]
-    resources:
-      - title: "DMARC.org: Deployment Guide"
-        url: https://dmarc.org/
-        kind: guide
-      - title: "CISA: Phishing Guidance"
-        url: https://www.cisa.gov/phishing
-        kind: guide
-
-  - id: sec-ddos
-    title: DDoS Defense & Resilience
-    summary: Distinguish volumetric, protocol, and application-layer attacks, then combine anycast absorption, rate limits, SYN cookies, and a tested escalation runbook.
-    prereq_ids: [sec-networking, sec-fw-acl]
-    resources:
-      - title: 'Cloudflare: What Is a DDoS Attack?'
-        url: https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/
-        kind: doc
-      - title: 'RFC 5635: Remote Triggered Black Hole Filtering'
-        url: https://datatracker.ietf.org/doc/html/rfc5635
-        kind: rfc
-  - id: sec-routing-basics
-    title: "Routing Protocol Foundations: OSPF & BGP"
-    summary: "Compare static, link-state, and path-vector routing; explain OSPF areas and BGP attributes; and read a routing table before securing or debugging it."
-    prereq_ids: [sec-networking]
-    resources:
-      - title: "RFC 2328: OSPF Version 2"
-        url: https://datatracker.ietf.org/doc/html/rfc2328
-        kind: rfc
-      - title: "RFC 4271: BGP-4"
-        url: https://datatracker.ietf.org/doc/html/rfc4271
-        kind: rfc
-    unit_slugs: [bgp-best-path-selection, ospf-neighbor-troubleshooting, ospf-area0-repair]
-
-  - id: sec-secure-routing
-    title: 'Secure Routing: BGP Hijacks, RPKI & Protocol Auth'
-    summary: Protect the control plane with prefix filters, maximum-prefix limits, RPKI ROA validation, and routing-protocol authentication and adjacency hygiene.
-    prereq_ids: [sec-routing-basics, sec-pki-tls]
-    resources:
-      - title: 'RFC 7454: BGP Operations and Security'
-        url: https://datatracker.ietf.org/doc/html/rfc7454
-        kind: rfc
-      - title: 'MANRS: Routing Security Norms'
-        url: https://manrs.org/
-        kind: guide
-  - id: sec-network-resilience
-    title: Routing Resilience & High Availability
-    summary: Design redundant paths, fast failure detection, and controlled failover so availability survives link loss, route flaps, and device maintenance.
-    prereq_ids: [sec-routing-basics, sec-security-controls]
-    resources:
-      - title: 'RFC 5880: Bidirectional Forwarding Detection'
-        url: https://datatracker.ietf.org/doc/html/rfc5880
-        kind: rfc
-      - title: 'RFC 5798: VRRP v3'
-        url: https://datatracker.ietf.org/doc/html/rfc5798
-        kind: rfc
-  - id: sec-endpoint-hardening
-    title: Endpoint Hardening & Patch Management
-    summary: Apply CIS baselines, remove unnecessary services, enforce application control, and run a risk-based patch cycle with rollback and verification.
-    prereq_ids: [sec-os-linux, sec-os-windows, sec-security-controls]
-    resources:
-      - title: CIS Benchmarks
-        url: https://www.cisecurity.org/cis-benchmarks
-        kind: doc
-      - title: 'NIST SP 800-40 Rev 4: Patch Management'
-        url: https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final
-        kind: guide
-      - title: OpenSSH Server Manual
-        url: https://man.openbsd.org/sshd_config
-        kind: doc
-      - title: UFW Documentation
-        url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
-        kind: doc
-    unit_slugs: [ssh-ufw-fail2ban-hardening]
-    best_practices:
-      - Baseline a golden image, then prove drift detection works on a real host.
-      - Patch internet-facing and exploited-in-the-wild issues first, and track overdue exceptions by owner.
-  - id: sec-edr-av
-    title: EDR, Antivirus & Detection Telemetry
-    summary: Understand signature, behavioral, and memory scanning, tune prevention against detection, and use EDR telemetry for response rather than alert noise.
-    prereq_ids: [sec-endpoint-hardening]
-    resources:
-      - title: 'MITRE ATT&CK: Enterprise Tactics'
-        url: https://attack.mitre.org/tactics/enterprise/
-        kind: doc
-      - title: Microsoft Defender for Endpoint Documentation
-        url: https://learn.microsoft.com/en-us/defender-endpoint/
-        kind: doc
-  - id: sec-win-internals
-    title: Windows Internals & Attack Surface
-    summary: Follow processes, tokens, handles, services, WMI, and the registry to see how privilege, persistence, and credential access actually work.
-    prereq_ids: [sec-os-windows]
-    resources:
-      - title: Windows Internals
-        url: https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals
-        kind: doc
-      - title: Sysinternals Documentation
-        url: https://learn.microsoft.com/en-us/sysinternals/
-        kind: doc
-  - id: sec-linux-internals
-    title: Linux Internals & Privilege Boundaries
-    summary: Reason about UIDs, capabilities, SUID and SGID bits, sudo policy, namespaces, and mount options, and audit for the misconfigurations that yield root.
-    prereq_ids: [sec-os-linux]
-    resources:
-      - title: capabilities(7)
-        url: https://man7.org/linux/man-pages/man7/capabilities.7.html
-        kind: doc
-      - title: Linux Kernel Security Documentation
-        url: https://www.kernel.org/doc/html/latest/security/
-        kind: doc
-    unit_slugs: [linux-privesc-suid]
-  - id: sec-container-security
-    title: Container & Image Security
-    summary: Harden images, drop capabilities, avoid privileged mode, isolate runtimes, and sign and scan artifacts before they reach a cluster.
-    prereq_ids: [sec-os-linux, sec-cloud-basics]
-    resources:
-      - title: 'NIST SP 800-190: Container Security'
-        url: https://csrc.nist.gov/publications/detail/sp/800-190/final
-        kind: guide
-      - title: OWASP Docker Top 10
-        url: https://www.cisecurity.org/benchmark/docker
-        kind: guide
-  - id: sec-mobile-security
-    title: Mobile & BYOD Security
-    summary: Apply MDM and MAM policy, app vetting, OS update guarantees, and data-loss controls to phones and tablets that live outside the perimeter.
-    prereq_ids: [sec-endpoint-hardening, sec-identity-basics]
-    resources:
-      - title: OWASP Mobile Application Security Verification Standard
-        url: https://mas.owasp.org/MASVS/
-        kind: guide
-      - title: Android Security Documentation
-        url: https://source.android.com/docs/security
-        kind: doc
-  - id: sec-owasp-top10
-    title: OWASP Top 10 & Web Vulnerability Classes
-    summary: Work through broken access control, injection, misconfiguration, and the rest with lab reproductions, then explain root cause and the precise fix.
-    prereq_ids: [sec-web-http, sec-databases, sec-attack-surface]
-    resources:
-      - title: OWASP Top 10
-        url: https://owasp.org/www-project-top-ten/
-        kind: guide
-      - title: PortSwigger Web Security Academy
-        url: https://portswigger.net/web-security
-        kind: guide
-    best_practices:
-      - Fix the class of bug, not the single payload that was reported.
-      - Prefer server-side authorization checks on every object, not only hidden UI controls.
-  - id: sec-secure-sdlc
-    title: Secure SDLC, Security Requirements & Design Review
-    summary: Embed abuse-case requirements, design review, and security gates into each phase, with threat modeling performed before code rather than after launch.
-    prereq_ids: [sec-owasp-top10, sec-programming, sec-threat-modeling]
-    resources:
-      - title: 'NIST SP 800-218: Secure Software Development Framework'
-        url: https://csrc.nist.gov/publications/detail/sp/800-218/final
-        kind: guide
-      - title: OWASP SAMM
-        url: https://owaspsamm.org/
-        kind: guide
-  - id: sec-sast-dast-sca
-    title: SAST, DAST, SCA & Security Testing in CI
-    summary: Combine static analysis, dynamic scanning, dependency and secret scanning, and triage findings by exploitability instead of raw finding counts.
-    prereq_ids: [sec-secure-sdlc, sec-programming]
-    resources:
-      - title: OWASP Source Code Analysis Tools
-        url: https://owasp.org/www-community/Source_Code_Analysis_Tools
-        kind: doc
-      - title: OWASP Dependency-Check
-        url: https://owasp.org/www-project-dependency-check/
-        kind: doc
-  - id: sec-api-security
-    title: API Security & Schema Governance
-    summary: Enforce object-level authorization, schema validation, rate limits, and safe error handling across REST, GraphQL, and gRPC interfaces.
-    prereq_ids: [sec-owasp-top10, sec-web-http]
-    resources:
-      - title: OWASP API Security Top 10
-        url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
-        kind: guide
-      - title: OWASP Application Security Verification Standard
-        url: https://owasp.org/www-project-application-security-verification-standard/
-        kind: guide
-  - id: sec-auth-session-security
-    title: Authentication, Session & Token Security
-    summary: Implement password policy, MFA, secure cookie flags, rotation, revocation, and OAuth/OIDC token validation without trusting client-supplied claims.
-    prereq_ids: [sec-owasp-top10, sec-sso-oidc-saml]
-    resources:
-      - title: OWASP Session Management Cheat Sheet
-        url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-        kind: guide
-      - title: OWASP Authentication Cheat Sheet
-        url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
-        kind: guide
-  - id: sec-file-upload-deserialization
-    title: File Upload, Deserialization & Parser Risks
-    summary: Constrain content type, storage location, and execution, avoid native deserialization of untrusted data, and treat every parser as an attack surface.
-    prereq_ids: [sec-owasp-top10, sec-programming]
-    resources:
-      - title: OWASP File Upload Cheat Sheet
-        url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
-        kind: guide
-      - title: OWASP Deserialization Cheat Sheet
-        url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
-        kind: guide
-  - id: sec-cloud-native-appsec
-    title: Cloud-Native Application Security
-    summary: Secure service identity, secrets, admission policy, and runtime behavior in containerized and serverless applications.
-    prereq_ids: [sec-api-security, sec-container-security]
-    resources:
-      - title: 'NIST SP 800-204: Microservices Security'
-        url: https://csrc.nist.gov/pubs/sp/800/204/final
-        kind: guide
-      - title: OWASP Kubernetes Top 10
-        url: https://owasp.org/www-project-kubernetes-top-ten/
-        kind: guide
-  - id: sec-data-classification
-    title: Data Classification & DLP
-    summary: Classify data by sensitivity and regulatory scope, label it, and enforce handling rules with data-loss prevention at endpoints, email, and cloud egress.
-    prereq_ids: [sec-cia-risk, sec-databases]
-    resources:
-      - title: 'NIST SP 800-60 Vol 1: Information Types'
-        url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
-        kind: guide
-      - title: 'Microsoft Purview: Data Loss Prevention'
-        url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
-        kind: doc
-  - id: sec-encryption-at-rest-transit
-    title: Encryption at Rest & in Transit
-    summary: Choose full-disk, database, object, and field-level encryption deliberately, and prove that keys, backups, and replicas are protected too.
-    prereq_ids: [sec-data-classification, sec-pki-tls]
-    resources:
-      - title: 'NIST SP 800-111: Storage Encryption'
-        url: https://csrc.nist.gov/publications/detail/sp/800-111/final
-        kind: guide
-      - title: 'NIST SP 800-52 Rev 2: TLS Guidelines'
-        url: https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final
-        kind: guide
-  - id: sec-backup-resilience
-    title: Backup, Immutability & Ransomware Resilience
-    summary: Design 3-2-1-1-0 backups with offline or immutable copies, test restores on a schedule, and treat backup credentials as tier-0 secrets.
-    prereq_ids: [sec-data-classification, sec-os-linux]
-    resources:
-      - title: 'NIST SP 800-34 Rev 1: Contingency Planning'
-        url: https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final
-        kind: guide
-      - title: CISA StopRansomware Guide
-        url: https://www.cisa.gov/stopransomware
-        kind: guide
-    unit_slugs: [linux-backup-monitoring-troubleshooting]
-  - id: sec-privacy-gdpr
-    title: Privacy Engineering, GDPR & Data Retention
-    summary: Apply data minimization, lawful basis, subject rights, retention schedules, and deletion propagation to systems that were not designed for them.
-    prereq_ids: [sec-data-classification, sec-ethics-legal]
-    resources:
-      - title: 'GDPR: Regulation 2016/679'
-        url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-        kind: doc
-      - title: 'ICO: UK GDPR Guidance'
-        url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/
-        kind: guide
-  - id: sec-ai-security
-    title: "AI/LLM Application Security & AI Governance"
-    summary: "Threat-model LLM applications against prompt injection, data leakage, tool abuse, and model supply-chain risk, and apply NIST AI RMF and OWASP LLM guidance."
-    prereq_ids: [sec-api-security, sec-data-classification]
-    resources:
-      - title: "OWASP Top 10 for LLM Applications"
-        url: https://genai.owasp.org/llm-top-10/
-        kind: guide
-      - title: "NIST AI Risk Management Framework"
-        url: https://www.nist.gov/itl/ai-risk-management-framework
-        kind: guide
-
-  - id: sec-cloud-shared-responsibility
-    title: Cloud Shared Responsibility & Governance
-    summary: Draw the responsibility line for each service model, then map which identity, network, logging, and patching duties stay with you.
-    prereq_ids: [sec-cloud-basics, sec-security-controls]
-    resources:
-      - title: AWS Shared Responsibility Model
-        url: https://aws.amazon.com/compliance/shared-responsibility-model/
-        kind: doc
-      - title: 'Microsoft: Shared Responsibility in the Cloud'
-        url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
-        kind: doc
-  - id: sec-cloud-iam
-    title: 'Cloud IAM: Roles, Policies & Federation'
-    summary: Design least-privilege roles, permission boundaries, workload identity, and federation, and hunt for wildcard and cross-account trust paths.
-    prereq_ids: [sec-cloud-shared-responsibility, sec-identity-basics]
-    resources:
-      - title: AWS IAM User Guide
-        url: https://docs.aws.amazon.com/IAM/latest/UserGuide/
-        kind: doc
-      - title: Azure Role-Based Access Control
-        url: https://learn.microsoft.com/en-us/azure/role-based-access-control/
-        kind: doc
-    best_practices:
-      - Eliminate long-lived access keys in favor of short-lived workload identity.
-      - Review trust policies and wildcard actions as attack paths, not as convenience.
-  - id: sec-cloud-network-controls
-    title: Cloud Network Security Controls
-    summary: Combine security groups, network ACLs, private endpoints, egress controls, and inspection VPCs so cloud traffic is segmented and observable.
-    prereq_ids: [sec-cloud-shared-responsibility, sec-segmentation]
-    resources:
-      - title: AWS VPC Security Groups
-        url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
-        kind: doc
-      - title: Azure Network Security Overview
-        url: https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview
-        kind: doc
-  - id: sec-cspm-cnapp
-    title: CSPM, CNAPP & Cloud Posture Management
-    summary: Continuously inventory cloud assets, detect misconfiguration and drift, prioritize by reachable risk, and close findings through owned remediation workflows.
-    prereq_ids: [sec-cloud-iam, sec-cloud-network-controls]
-    resources:
-      - title: CISA Cloud Security Technical Reference Architecture
-        url: https://www.cisa.gov/resources-tools/resources/cloud-security-technical-reference-architecture
-        kind: guide
-      - title: CSA Cloud Controls Matrix v4
-        url: https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4
-        kind: guide
-  - id: sec-kubernetes-security
-    title: 'Kubernetes Security: RBAC, Admission & Runtime'
-    summary: Lock down API access with RBAC, admission control, network policy, and pod security standards, then detect runtime escapes and cryptomining.
-    prereq_ids: [sec-container-security, sec-cloud-network-controls]
-    resources:
-      - title: Kubernetes Security Documentation
-        url: https://kubernetes.io/docs/concepts/security/
-        kind: doc
-      - title: NSA/CISA Kubernetes Hardening Guide
-        url: https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF
-        kind: guide
-    best_practices:
-      - Disable anonymous API access and bind every service account to the minimum verbs and resources.
-      - Apply default-deny network policy per namespace before onboarding production workloads.
-  - id: sec-cicd-supply-chain
-    title: CI/CD & Software Supply Chain Security
-    summary: Protect build systems, pin and verify dependencies, sign artifacts and provenance, and gate deployment on policy rather than trust.
-    prereq_ids: [sec-sast-dast-sca, sec-container-security]
-    resources:
-      - title: 'SLSA: Supply-chain Levels for Software Artifacts'
-        url: https://slsa.dev/
-        kind: doc
-      - title: 'CISA: Software Bill of Materials'
-        url: https://www.cisa.gov/sbom
-        kind: doc
-  - id: sec-hybrid-multicloud
-    title: Hybrid & Multi-Cloud Security
-    summary: Keep identity, logging, policy, and key management consistent across on-premises and several providers without pretending they are one network.
-    prereq_ids: [sec-cloud-network-controls, sec-cspm-cnapp]
-    resources:
-      - title: 'NIST SP 800-146: Cloud Computing Synopsis'
-        url: https://csrc.nist.gov/publications/detail/sp/800-146/final
-        kind: guide
-      - title: AWS Hybrid Cloud Whitepaper
-        url: https://docs.aws.amazon.com/whitepapers/latest/hybrid-cloud-with-aws/hybrid-cloud-with-aws.html
-        kind: guide
-  - id: sec-risk-assessment
-    title: Risk Assessment & Treatment
-    summary: Run qualitative and quantitative assessments, build a register with owners and treatment plans, and re-score after controls change.
-    prereq_ids: [sec-cia-risk, sec-frameworks-overview]
-    resources:
-      - title: 'ISO 31000: Risk Management'
-        url: https://www.iso.org/standard/65694.html
-        kind: doc
-      - title: 'NIST SP 800-39: Risk Management Framework'
-        url: https://csrc.nist.gov/publications/detail/sp/800-39/final
-        kind: guide
-  - id: sec-nist-csf-800-53
-    title: NIST CSF & SP 800-53 Control Mapping
-    summary: Use CSF functions to organize outcomes and 800-53 controls to specify them, then assess with 800-53A and document inherited controls.
-    prereq_ids: [sec-risk-assessment, sec-security-controls]
-    resources:
-      - title: NIST Cybersecurity Framework
-        url: https://www.nist.gov/cyberframework
-        kind: guide
-      - title: 'NIST SP 800-53A: Control Assessment'
-        url: https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final
-        kind: guide
-  - id: sec-iso27001-soc2
-    title: ISO/IEC 27001 & SOC 2
-    summary: Build an ISMS with scope, risk treatment, and Annex A controls, and prepare SOC 2 evidence for security, availability, and confidentiality criteria.
-    prereq_ids: [sec-nist-csf-800-53]
-    resources:
-      - title: ISO/IEC 27001
-        url: https://www.iso.org/standard/27001
-        kind: doc
-      - title: 'AICPA: SOC 2 Trust Services Criteria'
-        url: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
-        kind: guide
-  - id: sec-pci-dss
-    title: PCI DSS v4.0.1 for Cardholder Data
-    summary: Scope the cardholder data environment, segment it, meet the twelve requirement families, and keep evidence for quarterly scans and the annual assessment.
-    prereq_ids: [sec-nist-csf-800-53, sec-data-classification]
-    resources:
-      - title: PCI Security Standards Council
-        url: https://www.pcisecuritystandards.org/
-        kind: doc
-      - title: PCI Standards and Documents
-        url: https://www.pcisecuritystandards.org/standards/pci-dss//
-        kind: doc
-  - id: sec-gdpr-compliance
-    title: GDPR Compliance Program
-    summary: Operate records of processing, data protection impact assessments, breach notification, processor agreements, and transfer mechanisms as an auditable program.
-    prereq_ids: [sec-privacy-gdpr, sec-risk-assessment]
-    resources:
-      - title: EDPB Guidelines and Recommendations
-        url: https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
-        kind: guide
-      - title: NIST Privacy Framework
-        url: https://www.nist.gov/privacy-framework
-        kind: guide
-  - id: sec-policies-audits
-    title: Security Policies, Standards & Audits
-    summary: Write policies that map to controls, collect evidence continuously, run internal audits, and manage findings and exceptions to closure.
-    prereq_ids: [sec-iso27001-soc2, sec-gdpr-compliance]
-    resources:
-      - title: 'NIST SP 800-12 Rev 1: Information Security Handbook'
-        url: https://csrc.nist.gov/publications/detail/sp/800-12/rev-1/final
-        kind: guide
-      - title: 'ISO 19011: Auditing Management Systems'
-        url: https://www.iso.org/standard/70017.html
-        kind: doc
-  - id: sec-vendor-risk
-    title: Third-Party & Vendor Risk Management
-    summary: Tier vendors by data and access, require minimum controls and breach terms, and monitor concentration and supply-chain dependencies.
-    prereq_ids: [sec-risk-assessment, sec-policies-audits]
-    resources:
-      - title: 'NIST SP 800-161 Rev 1: Supply Chain Risk'
-        url: https://csrc.nist.gov/publications/detail/sp/800-161/rev-1/final
-        kind: guide
-      - title: 'CISA: Supply Chain'
-        url: https://www.cisa.gov/supply-chain
-        kind: doc
-  - id: sec-business-continuity
-    title: Business Continuity & Disaster Recovery
-    summary: Set recovery time and recovery point objectives per service, build and test recovery plans, and exercise crisis communication with the same rigor as technical failover.
-    prereq_ids: [sec-risk-assessment]
-    resources:
-      - title: 'ISO 22301: Business Continuity Management'
-        url: https://www.iso.org/standard/75106.html
-        kind: doc
-      - title: 'Ready.gov: Business Continuity Planning Suite'
-        url: https://www.ready.gov/business-continuity-planning-suite
-        kind: guide
-  - id: sec-logging-telemetry
-    title: Logging, Telemetry & Time Synchronization
-    summary: Collect host, network, identity, and cloud logs with consistent timestamps, protect them from tampering, and retain what investigations actually need.
-    prereq_ids: [sec-networking, sec-os-linux, sec-security-controls]
-    resources:
-      - title: 'NIST SP 800-92: Log Management'
-        url: https://csrc.nist.gov/publications/detail/sp/800-92/final
-        kind: guide
-      - title: Sysmon Documentation
-        url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
-        kind: doc
-    best_practices:
-      - Synchronize clocks and record timezone and source offset in every event.
-      - Ship logs off-host promptly and restrict deletion rights on the log platform.
-  - id: sec-siem
-    title: SIEM, Correlation & Alert Triage
-    summary: Normalize and enrich sources, build correlation rules and dashboards, and run alert triage with clear severity, ownership, and escalation criteria.
-    prereq_ids: [sec-logging-telemetry]
-    resources:
-      - title: Elastic Security Documentation
-        url: https://www.elastic.co/guide/en/security/current/index.html
-        kind: doc
-      - title: Wazuh Documentation
-        url: https://documentation.wazuh.com/current/
-        kind: doc
-  - id: sec-mitre-attack
-    title: MITRE ATT&CK & Adversary Tradecraft
-    summary: Map real intrusions to tactics and techniques, use the Navigator to find coverage gaps, and translate techniques into detectable behaviors.
-    prereq_ids: [sec-attack-surface, sec-ids-ips]
-    resources:
-      - title: MITRE ATT&CK
-        url: https://attack.mitre.org/
-        kind: doc
-      - title: ATT&CK Navigator
-        url: https://mitre-attack.github.io/attack-navigator/
-        kind: doc
-  - id: sec-detection-engineering
-    title: Detection Engineering & Rule Lifecycle
-    summary: Write testable detections in Sigma or vendor query languages, version them, measure false positives, and retire rules that no longer earn their cost.
-    prereq_ids: [sec-siem, sec-mitre-attack]
-    resources:
-      - title: 'Sigma: Generic Detection Rules'
-        url: https://github.com/SigmaHQ/sigma
-        kind: doc
-      - title: MITRE Cyber Analytics Repository
-        url: https://car.mitre.org/
-        kind: doc
-  - id: sec-soar-automation
-    title: "Security Automation, SOAR & Case Management"
-    summary: "Automate enrichment, triage, containment, and evidence capture with playbooks and case management, while keeping human approval for destructive actions."
-    prereq_ids: [sec-siem, sec-detection-engineering]
-    resources:
-      - title: "CISA Playbooks"
-        url: https://www.cisa.gov/resources-tools/resources/playbooks
-        kind: guide
-      - title: "Shuffle SOAR Documentation"
-        url: https://shuffler.io/docs
-        kind: doc
-
-  - id: sec-threat-intel
-    title: Threat Intelligence & Indicator Management
-    summary: Collect, score, and operationalize intelligence at strategic, operational, and tactical levels, and avoid dumping stale indicators into blocklists.
-    prereq_ids: [sec-mitre-attack, sec-logging-telemetry]
-    resources:
-      - title: MISP Threat Intelligence Platform
-        url: https://www.misp-project.org/
-        kind: doc
-      - title: OpenCTI Documentation
-        url: https://docs.opencti.io/
-        kind: doc
-  - id: sec-threat-hunting
-    title: Hypothesis-Driven Threat Hunting
-    summary: Form hypotheses from ATT&CK gaps and intelligence, hunt with data rather than alerts, and convert confirmed findings into detections and controls.
-    prereq_ids: [sec-detection-engineering, sec-threat-intel]
-    resources:
-      - title: The ThreatHunting Project
-        url: https://www.threathunting.net/
-        kind: guide
-      - title: 'NIST SP 800-150: Threat Information Sharing'
-        url: https://csrc.nist.gov/publications/detail/sp/800-150/final
-        kind: guide
-  - id: sec-ir-preparation
-    title: Incident Response Preparation & Playbooks
-    summary: Define severity, roles, escalation, communications, and playbooks before an incident, then rehearse them so the first hour is not improvisation.
-    prereq_ids: [sec-security-controls, sec-logging-telemetry]
-    resources:
-      - title: 'NIST SP 800-61 Rev 3: Incident Response'
-        url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
-        kind: guide
-      - title: FIRST CSIRT Services Framework
-        url: https://www.first.org/standards/frameworks/csirts/
-        kind: doc
-    best_practices:
-      - Publish one page with who declares an incident, who speaks publicly, and who can isolate a system.
-      - Keep out-of-band contact details for the team; the identity provider may be the thing that is down.
-  - id: sec-ir-triage-containment
-    title: IR Triage, Scoping & Containment
-    summary: Confirm the incident, scope affected identities and hosts, preserve evidence, and contain without destroying the ability to investigate.
-    prereq_ids: [sec-ir-preparation, sec-mitre-attack, sec-chain-of-custody]
-    resources:
-      - title: CISA Incident and Vulnerability Response Playbooks
-        url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
-        kind: guide
-      - title: Microsoft Security Incident Response
-        url: https://learn.microsoft.com/en-us/security/operations/incident-response-overview
-        kind: doc
-  - id: sec-ir-eradication-recovery
-    title: Eradication, Recovery & Post-Incident Review
-    summary: Remove persistence and root cause, restore from a trusted state, validate monitoring, and run a blameless review that changes controls.
-    prereq_ids: [sec-ir-triage-containment, sec-backup-resilience]
-    resources:
-      - title: CISA StopRansomware Guide
-        url: https://www.cisa.gov/stopransomware/ransomware-guide
-        kind: guide
-      - title: Microsoft Ransomware Response
-        url: https://learn.microsoft.com/en-us/security/ransomware/
-        kind: doc
-  - id: sec-chain-of-custody
-    title: Evidence, Chain of Custody & Legal Admissibility
-    summary: Document collection, hashing, transfer, and storage so evidence survives scrutiny, and know when counsel or law enforcement must direct the process.
-    prereq_ids: [sec-ir-preparation, sec-ethics-legal, sec-notes-reporting]
-    resources:
-      - title: 'NIST SP 800-86: Forensic Techniques'
-        url: https://csrc.nist.gov/publications/detail/sp/800-86/final
-        kind: guide
-      - title: 'ISO/IEC 27037: Digital Evidence'
-        url: https://www.iso.org/standard/44381.html
-        kind: doc
-  - id: sec-disk-forensics
-    title: Disk & Filesystem Forensics
-    summary: Image drives, verify hashes, recover deleted files and artifacts, and build a timeline from filesystem metadata across Windows and Linux.
-    prereq_ids: [sec-chain-of-custody, sec-os-windows, sec-os-linux]
-    resources:
-      - title: The Sleuth Kit Documentation
-        url: https://www.sleuthkit.org/sleuthkit/docs.php
-        kind: doc
-      - title: Autopsy Digital Forensics
-        url: https://www.autopsy.com/
-        kind: doc
-  - id: sec-memory-forensics
-    title: Memory Forensics & Live Response
-    summary: Capture volatile memory safely, identify processes, injected code, network connections, and credentials, and correlate findings with disk artifacts.
-    prereq_ids: [sec-disk-forensics, sec-os-linux]
-    resources:
-      - title: Volatility 3
-        url: https://github.com/volatilityfoundation/volatility3
-        kind: doc
-      - title: 'LiME: Linux Memory Extractor'
-        url: https://github.com/504ensicsLabs/LiME
-        kind: doc
-  - id: sec-network-forensics
-    title: Network Forensics & PCAP Investigation
-    summary: Preserve captures, reconstruct sessions and files, and correlate packets with flow, DNS, proxy, and identity logs.
-    prereq_ids: [sec-chain-of-custody, sec-logging-telemetry, sec-ids-ips]
-    resources:
-      - title: Wireshark Documentation
-        url: https://www.wireshark.org/docs/
-        kind: doc
-      - title: NetworkMiner
-        url: https://www.netresec.com/?page=NetworkMiner
-        kind: doc
-  - id: sec-malware-analysis
-    title: Malware Analysis & Reverse Engineering Basics
-    summary: Triage legally sourced samples in a host-only, snapshot-backed lab, identify packing and persistence, and use disassembly and debugging to answer specific questions.
-    prereq_ids: [sec-win-internals, sec-programming, sec-lab-setup]
-    resources:
-      - title: Practical Malware Analysis
-        url: https://nostarch.com/malware
-        kind: doc
-      - title: Ghidra
-        url: https://ghidra-sre.org/
-        kind: doc
-  - id: sec-vuln-disclosure
-    title: "Vulnerability Disclosure & Bug Bounty Programs"
-    summary: "Publish a safe-harbor policy, run intake and triage with SLAs, handle duplicates and disputes, and coordinate disclosure without exposing users."
-    prereq_ids: [sec-ethics-legal, sec-vuln-management]
-    resources:
-      - title: "CISA Vulnerability Disclosure Policy Template"
-        url: https://www.cisa.gov/vulnerability-disclosure-policy-template
-        kind: guide
-      - title: "disclose.io: Safe Harbor"
-        url: https://disclose.io/
-        kind: guide
-
-  - id: sec-offensive-scoping
-    title: Scoping, Rules of Engagement & Legal Authorization
-    summary: Write scope, test windows, prohibited actions, emergency contacts, and data-handling terms, and obtain written authorization before the first packet.
-    prereq_ids: [sec-ethics-legal, sec-attack-surface]
-    resources:
-      - title: 'NCSC: Penetration Testing Guidance'
-        url: https://www.ncsc.gov.uk/guidance/penetration-testing
-        kind: guide
-      - title: 'CREST: Penetration Testing Guide'
-        url: https://www.crest-approved.org/wp-content/uploads/2023/04/A-Guide-to-Penetration-Testing-2022.pdf
-        kind: guide
-    best_practices:
-      - List out-of-scope hosts, third-party services, and destructive techniques explicitly.
-      - Define a stop condition and a direct contact who can authorize an exception in writing.
-  - id: sec-recon-osint
-    title: Reconnaissance & OSINT
-    summary: Map domains, certificates, employees, and exposed services from public sources while staying inside scope and privacy limits.
-    prereq_ids: [sec-offensive-scoping, sec-networking]
-    resources:
-      - title: OSINT Framework
-        url: https://osintframework.com/
-        kind: doc
-      - title: 'Exploit-DB: Google Hacking Database'
-        url: https://www.exploit-db.com/google-hacking-database
-        kind: doc
-  - id: sec-scanning-enumeration
-    title: Scanning & Service Enumeration
-    summary: Use host discovery, port scanning, and service and version probing to build an accurate target inventory, then verify every finding manually.
-    prereq_ids: [sec-recon-osint, sec-networking]
-    resources:
-      - title: Nmap Network Scanning
-        url: https://nmap.org/book/
-        kind: doc
-      - title: Nmap Documentation
-        url: https://nmap.org/docs.html
-        kind: doc
-  - id: sec-exploitation-fundamentals
-    title: Exploitation Fundamentals & Controlled Proof
-    summary: Understand memory corruption, injection, and logic flaws well enough to prove impact with the least intrusive payload in an authorized lab.
-    prereq_ids: [sec-scanning-enumeration, sec-os-linux]
-    resources:
-      - title: Metasploit Documentation
-        url: https://docs.metasploit.com/
-        kind: doc
-      - title: CWE Top 25
-        url: https://cwe.mitre.org/top25/
-        kind: doc
-  - id: sec-web-pentesting
-    title: Web Application Penetration Testing
-    summary: Test authentication, authorization, injection, and business logic against a lab application, and record reproducible requests, impact, and remediation.
-    prereq_ids: [sec-exploitation-fundamentals, sec-owasp-top10]
-    resources:
-      - title: OWASP Web Security Testing Guide
-        url: https://owasp.org/www-project-web-security-testing-guide/
-        kind: guide
-      - title: PortSwigger Web Security Academy
-        url: https://portswigger.net/web-security
-        kind: guide
-  - id: sec-api-pentesting
-    title: API Penetration Testing
-    summary: Probe object-level authorization, schema abuse, mass assignment, and rate-limit gaps across REST, GraphQL, and gRPC in a lab.
-    prereq_ids: [sec-web-pentesting, sec-api-security]
-    resources:
-      - title: OWASP API Security Project
-        url: https://owasp.org/www-project-api-security/
-        kind: guide
-      - title: 'PortSwigger: API Testing'
-        url: https://portswigger.net/web-security/api-testing
-        kind: guide
-  - id: sec-ad-attacks
-    title: Active Directory Attack Paths (Authorized Labs)
-    summary: Study Kerberoasting, delegation abuse, ACL paths, and certificate-services escalation in an isolated lab, then map the defenses that break each path.
-    prereq_ids: [sec-exploitation-fundamentals, sec-ad-entra, sec-win-internals]
-    resources:
-      - title: ADSecurity Research
-        url: https://adsecurity.org/
-        kind: doc
-      - title: 'Microsoft: Securing Privileged Access'
-        url: https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access
-        kind: doc
-  - id: sec-pivoting
-    title: Pivoting, Tunneling & Network Reach
-    summary: Move through segmented lab networks with port forwarding, SOCKS proxies, and tunnels, documenting every hop and cleaning up artifacts.
-    prereq_ids: [sec-exploitation-fundamentals, sec-segmentation]
-    resources:
-      - title: Ligolo-ng
-        url: https://github.com/nicocha30/ligolo-ng
-        kind: doc
-      - title: Chisel
-        url: https://github.com/jpillora/chisel
-        kind: doc
-  - id: sec-offensive-privesc
-    title: Linux & Windows Privilege Escalation
-    summary: Enumerate misconfigurations, unsafe permissions, SUID and capabilities, service paths, and token privileges, then escalate only within the authorized lab.
-    prereq_ids: [sec-exploitation-fundamentals, sec-linux-internals, sec-win-internals]
-    resources:
-      - title: GTFOBins
-        url: https://gtfobins.github.io/
-        kind: doc
-      - title: LOLBAS Project
-        url: https://lolbas-project.github.io/
-        kind: doc
-  - id: sec-pentest-reporting
-    title: Findings, Risk Rating & Remediation Reporting
-    summary: Write findings with evidence, CVSS severity plus business impact, affected assets, and verified fixes, and brief both engineers and executives.
-    prereq_ids: [sec-web-pentesting, sec-notes-reporting]
-    resources:
-      - title: 'OWASP WSTG: Reporting'
-        url: https://owasp.org/www-project-web-security-testing-guide/latest/5-Reporting/
-        kind: guide
-      - title: FIRST CVSS
-        url: https://www.first.org/cvss/
-        kind: doc
-    best_practices:
-      - Separate technical detail from the executive summary and keep both truthful.
-      - State what was not tested and what residual risk remains.
-  - id: sec-adversary-emulation
-    title: Adversary Emulation & Attack Simulation
-    summary: Replay documented adversary behaviors with Caldera or Atomic Red Team, staying within scope and cleaning up every artifact.
-    prereq_ids: [sec-mitre-attack, sec-exploitation-fundamentals]
-    resources:
-      - title: MITRE Caldera
-        url: https://github.com/mitre/caldera
-        kind: doc
-      - title: Atomic Red Team
-        url: https://github.com/redcanaryco/atomic-red-team
-        kind: doc
-  - id: sec-detection-validation
-    title: Detection Validation & Purple-Team Feedback
-    summary: Execute controlled techniques, confirm each detection fires with the right context, and feed gaps back into engineering and prevention.
-    prereq_ids: [sec-detection-engineering, sec-adversary-emulation]
-    resources:
-      - title: 'VECTR: Purple Team Tracking'
-        url: https://vectr.io/
-        kind: doc
-      - title: Stratus Red Team
-        url: https://stratus-red-team.cloud/
-        kind: doc
-  - id: sec-tabletop-exercises
-    title: Tabletop Exercises & Crisis Decision-Making
-    summary: Run scenario-based discussions with legal, communications, and engineering, and capture decisions, gaps, and owners in an after-action report.
-    prereq_ids: [sec-ir-triage-containment, sec-business-continuity]
-    resources:
-      - title: CISA Tabletop Exercise Packages
-        url: https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages
-        kind: guide
-      - title: FEMA HSEEP
-        url: https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep
-        kind: guide
-  - id: sec-supply-chain-security
-    title: Software & Hardware Supply Chain Security
-    summary: Assess suppliers, verify provenance and SBOMs, and plan for compromised updates, build systems, and third-party components.
-    prereq_ids: [sec-vendor-risk, sec-cicd-supply-chain]
-    resources:
-      - title: 'OpenSSF: Open Source Security Foundation'
-        url: https://openssf.org/
-        kind: guide
-      - title: 'NIST SP 800-161 Rev 1: Supply Chain Risk'
-        url: https://csrc.nist.gov/publications/detail/sp/800-161/rev-1/final
-        kind: guide
-  - id: sec-ot-ics-security
-    title: OT/ICS Security & the Purdue Model
-    summary: Segment industrial networks into zones and conduits, monitor protocols passively, and schedule changes around physical-process safety.
-    prereq_ids: [sec-segmentation, sec-fw-acl]
-    resources:
-      - title: 'NIST SP 800-82 Rev 3: OT Security'
-        url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
-        kind: guide
-      - title: 'CISA: Industrial Control Systems'
-        url: https://www.cisa.gov/topics/industrial-control-systems
-        kind: doc
-  - id: sec-iot-security
-    title: IoT & Embedded Device Security
-    summary: Inventory devices, change defaults, isolate them on dedicated segments, and plan for unpatchable firmware and weak supply chains.
-    prereq_ids: [sec-segmentation, sec-endpoint-hardening]
-    resources:
-      - title: OWASP Internet of Things Project
-        url: https://owasp.org/www-project-internet-of-things/
-        kind: guide
-      - title: NCSC Device Security Guidance
-        url: https://www.ncsc.gov.uk/collection/device-security-guidance
-        kind: guide
-  - id: sec-hardware-physical
-    title: Hardware & Physical Security
-    summary: Cover secure boot, TPM, debug interfaces, media sanitization, and physical access controls on equipment you own or are explicitly authorized to test.
-    prereq_ids: [sec-endpoint-hardening, sec-lab-setup]
-    resources:
-      - title: 'NIST SP 800-88 Rev 1: Media Sanitization'
-        url: https://csrc.nist.gov/publications/detail/sp/800-88/rev-1/final
-        kind: guide
-      - title: 'NIST SP 800-147: BIOS Protection Guidelines'
-        url: https://csrc.nist.gov/publications/detail/sp/800-147/final
-        kind: doc
-  - id: sec-social-engineering
-    title: Social Engineering & Security Awareness
-    summary: Recognize phishing, vishing, pretexting, and deepfake fraud, and run awareness programs that change behavior without blaming victims.
-    prereq_ids: [sec-security-controls, sec-ethics-legal]
-    resources:
-      - title: 'CISA: Phishing Guidance'
-        url: https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing
-        kind: guide
-      - title: 'NCSC: Phishing Scams'
-        url: https://www.ncsc.gov.uk/collection/phishing-scams
-        kind: guide
-  - id: sec-secure-architecture
-    title: Secure Architecture & Reference Designs
-    summary: Design with trust boundaries, least privilege, fail-safe defaults, and recoverability, and document reference patterns teams can actually adopt.
-    prereq_ids: [sec-zero-trust, sec-segmentation, sec-pki-tls]
-    resources:
-      - title: 'NIST SP 800-160 Vol 1: Systems Security Engineering'
-        url: https://csrc.nist.gov/publications/detail/sp/800-160/vol-1-rev-1/final
-        kind: guide
-      - title: 'AWS Well-Architected: Security Pillar'
-        url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
-        kind: guide
-  - id: sec-security-engineering
-    title: "Security Engineering & Infrastructure Operations"
-    summary: "Build and operate PKI, SIEM, EDR, and IaC guardrails as production services, with capacity, failure modes, runbooks, and measured service levels."
-    prereq_ids: [sec-pki-tls, sec-siem, sec-endpoint-hardening]
-    resources:
-      - title: "NIST SP 800-160: Systems Security Engineering"
-        url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
-        kind: guide
-      - title: "CIS Benchmarks"
-        url: https://www.cisecurity.org/cis-benchmarks
-        kind: guide
-
-  - id: sec-security-metrics
-    title: Security Metrics, KPIs & Board Reporting
-    summary: Track a small set of outcome metrics such as MTTD, MTTR, patch latency, control coverage, and risk burn-down, and present them with trend, context, and asks.
-    prereq_ids: [sec-detection-engineering, sec-risk-assessment]
-    resources:
-      - title: 'NIST SP 800-55: Performance Measurement'
-        url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
-        kind: guide
-      - title: 'SEC: Cybersecurity Risk Disclosure'
-        url: https://www.sec.gov/cybersecurity
-        kind: doc
-  - id: sec-security-strategy
-    title: Security Strategy, Budget & Roadmap
-    summary: Turn risk and business goals into a multi-year roadmap with funding, dependencies, and measurable milestones that survive leadership change.
-    prereq_ids: [sec-security-metrics, sec-risk-assessment]
-    resources:
-      - title: WEF Global Cybersecurity Outlook
-        url: https://www.verizon.com/business/resources/reports/dbir/
-        kind: doc
-      - title: NIST Cybersecurity Framework
-        url: https://www.nist.gov/cyberframework
-        kind: guide
-  - id: sec-home-lab-portfolio
-    title: Home Lab, CTF Writeups & Portfolio
-    summary: Publish reproducible lab builds, solved challenges, and incident writeups that show reasoning and evidence handling, not just screenshots.
-    prereq_ids: [sec-lab-setup, sec-notes-reporting]
-    resources:
-      - title: OverTheWire Wargames
-        url: https://overthewire.org/wargames/
-        kind: guide
-      - title: picoCTF
-        url: https://picoctf.org/
-        kind: guide
-  - id: sec-grc-capstone
-    title: 'GRC Capstone: ISMS for a Small Company'
-    summary: Scope an ISMS, assess risk, select controls, write policy, and produce an audit-ready evidence pack against ISO 27001 and SOC 2, including all five trust-services criteria.
-    prereq_ids: [sec-policies-audits, sec-vendor-risk, sec-business-continuity]
-    resources:
-      - title: OpenSCAP
-        url: https://www.nist.gov/cyberframework
-        kind: doc
-      - title: 'NIST SP 800-53A: Control Assessment'
-        url: https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final
-        kind: guide
-  - id: sec-soc-ir-capstone
-    title: 'SOC & IR Capstone: Detect and Respond'
-    summary: Stand up log pipelines and detections, run a simulated intrusion, and execute triage through recovery with a written timeline and lessons learned.
-    prereq_ids: [sec-threat-hunting, sec-ir-eradication-recovery, sec-network-forensics, sec-disk-forensics, sec-edr-av, sec-detection-validation]
-    resources:
-      - title: The DFIR Report
-        url: https://thedfirreport.com/
-        kind: guide
-      - title: 'NIST SP 800-61 Rev 3: Incident Response'
-        url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
-        kind: guide
-  - id: sec-offensive-capstone
-    title: 'Offensive Capstone: Full-Scope Lab Engagement'
-    summary: Run an authorized end-to-end engagement from a signed ROE and scoping through reconnaissance, exploitation, escalation, and a client-ready report.
-    prereq_ids: [sec-api-pentesting, sec-ad-attacks, sec-pivoting, sec-pentest-reporting]
-    resources:
-      - title: Hack The Box Academy
-        url: https://academy.hackthebox.com/
-        kind: guide
-      - title: OWASP Web Security Testing Guide
-        url: https://owasp.org/www-project-web-security-testing-guide/
-        kind: guide
-  - id: sec-cloud-security-capstone
-    title: 'Cloud Security Capstone: Landing Zone & Defense'
-    summary: Build a governed cloud landing zone with guardrails, detection, and tested response, then attack and defend it in a lab.
-    prereq_ids: [sec-kubernetes-security, sec-cspm-cnapp, sec-cicd-supply-chain]
-    resources:
-      - title: AWS Security Hub
-        url: https://docs.aws.amazon.com/securityhub/latest/userguide/
-        kind: doc
-      - title: CIS Kubernetes Benchmark
-        url: https://www.cisecurity.org/benchmark/kubernetes
-        kind: guide
-  - id: sec-exit-grc
-    title: "Role Exit: GRC & Security Compliance"
-    summary: "Finish the GRC capstone and portfolio with an audit-ready ISMS, risk register, and control evidence pack."
-    prereq_ids: [sec-grc-capstone, sec-home-lab-portfolio]
-    resources:
-      - title: "NIST Cybersecurity Framework"
-        url: https://www.nist.gov/cyberframework
-        kind: guide
-
-  - id: sec-exit-soc
-    title: "Role Exit: SOC Analyst / Incident Responder"
-    summary: "Finish the SOC/IR capstone and portfolio with detection content, an incident timeline, and forensic evidence handling."
-    prereq_ids: [sec-soc-ir-capstone, sec-home-lab-portfolio]
-    resources:
-      - title: "The DFIR Report"
-        url: https://thedfirreport.com/
-        kind: guide
-
-  - id: sec-exit-offensive
-    title: "Role Exit: Penetration Tester / Red Team"
-    summary: "Finish the authorized offensive capstone and portfolio with a signed ROE, reproducible findings, and client-ready reporting."
-    prereq_ids: [sec-offensive-capstone, sec-home-lab-portfolio, sec-ethics-legal]
-    resources:
-      - title: "OWASP Web Security Testing Guide"
-        url: https://owasp.org/www-project-web-security-testing-guide/
-        kind: guide
-
-  - id: sec-exit-cloud
-    title: "Role Exit: Cloud Security Engineer"
-    summary: "Finish the cloud-security capstone and portfolio with a governed landing zone, guardrails, and tested detection and response."
-    prereq_ids: [sec-cloud-security-capstone, sec-home-lab-portfolio]
-    resources:
-      - title: "AWS Security Documentation"
-        url: https://docs.aws.amazon.com/security/
-        kind: doc
-
-  - id: sec-final-defense
-    title: Final Defense & Certification Map
-    summary: Defend a portfolio and architecture decisions before a review panel, then map the next certification, such as Security+, CySA+, PenTest+, CISSP, OSCP, or a cloud security credential, to the role you want.
-    prereq_ids: [sec-grc-capstone, sec-soc-ir-capstone, sec-offensive-capstone, sec-cloud-security-capstone, sec-security-strategy, sec-home-lab-portfolio]
-    resources:
-      - title: CompTIA Security+
-        url: https://www.comptia.org/certifications/security
-        kind: guide
-      - title: ISC2 CISSP
-        url: https://www.isc2.org/certifications/cissp
-        kind: doc
-    best_practices:
-      - Explain trade-offs and residual risk, not just the controls you selected.
-      - Keep the portfolio current; a defended project beats a certificate with no evidence behind it.
+- id: sec-orientation
+  title: Cybersecurity Roles, Disciplines & Study Map
+  summary: Map defensive, offensive, governance, and engineering roles, then set a study cadence that alternates reading,
+    hands-on labs, and written analysis.
+  prereq_ids: []
+  resources:
+  - title: NIST NICE Workforce Framework
+    url: https://www.nist.gov/nice
+    kind: doc
+  - title: CyberSeek Career Pathway
+    url: https://www.cyberseek.org/pathway.html
+    kind: guide
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain Cybersecurity Roles, Disciplines & Study Map in your own words and trace how it interacts with adjacent layers.
+  - Verify Cybersecurity Roles, Disciplines & Study Map hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-ethics-legal
+  title: Ethics, Law & Authorized Testing Boundaries
+  summary: Separate ethical duty from legal permission by comparing authorization scope and computer-misuse law across jurisdictions,
+    then practice responsible disclosure before touching any system.
+  prereq_ids:
+  - sec-orientation
+  resources:
+  - title: ISC2 Code of Ethics
+    url: https://www.isc2.org/ethics
+    kind: doc
+  - title: 'US DOJ: Computer Fraud and Abuse Act'
+    url: https://www.justice.gov/jm/jm-9-48000-computer-fraud
+    kind: doc
+  best_practices:
+  - Get written authorization that names hosts, dates, techniques, and data-handling rules.
+  - Stop and ask when a target, credential, or dataset is not clearly inside the agreed scope.
+  - Treat client data and evidence as confidential by default, including in lab writeups.
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+- id: sec-lab-setup
+  title: 'Isolated Lab: VMs, Containers & Segmented Networks'
+  summary: Build a reproducible lab with hypervisor snapshots, container targets, a host-only segment, and no bridge from
+    test traffic into production or the public internet.
+  prereq_ids:
+  - sec-orientation
+  resources:
+  - title: 'NIST SP 800-115: Technical Security Testing'
+    url: https://csrc.nist.gov/publications/detail/sp/800-115/final
+    kind: guide
+  - title: Proxmox VE Documentation
+    url: https://pve.proxmox.com/pve-docs/
+    kind: doc
+  best_practices:
+  - Snapshot a clean baseline before every experiment and revert instead of hand-cleaning.
+  - Keep attack traffic on an isolated virtual network with explicit egress deny rules.
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+- id: sec-notes-reporting
+  title: Notes, Evidence Handling & Report Writing
+  summary: Keep timestamped notes, reproducible command logs, and hashed evidence so lab work becomes auditable reporting
+    rather than lost terminal history.
+  prereq_ids:
+  - sec-orientation
+  resources:
+  - title: FIRST Traffic Light Protocol
+    url: https://www.first.org/tlp/
+    kind: doc
+  - title: 'SANS: Evidence and Reporting for Investigators'
+    url: https://www.sans.org/white-papers/33901/
+    kind: guide
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain Notes, Evidence Handling & Report Writing in your own words and trace how it interacts with adjacent layers.
+  - Verify Notes, Evidence Handling & Report Writing hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-os-linux
+  title: 'Linux Fundamentals: Filesystem, Permissions & Services'
+  summary: Operate users, groups, permissions, systemd units, logs, packages, and the process model well enough to harden
+    and investigate a Linux host.
+  prereq_ids:
+  - sec-orientation
+  - sec-lab-setup
+  resources:
+  - title: Linux man-pages Project
+    url: https://man7.org/linux/man-pages/
+    kind: doc
+  - title: Linux Kernel Documentation
+    url: https://www.kernel.org/doc/html/latest/
+    kind: doc
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - 'Explain Linux Fundamentals: Filesystem, Permissions & Services in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify Linux Fundamentals: Filesystem, Permissions & Services hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+  unit_slugs:
+  - systemd-service-recovery
+- id: sec-os-windows
+  title: 'Windows Fundamentals: Registry, Services & Events'
+  summary: Navigate NTFS permissions, services, the registry, event logs, Group Policy, and local accounts, the surfaces most
+    Windows attacks and defenses touch.
+  prereq_ids:
+  - sec-orientation
+  - sec-lab-setup
+  resources:
+  - title: Microsoft Windows Security Documentation
+    url: https://learn.microsoft.com/en-us/windows/security/
+    kind: doc
+  - title: Windows Server Documentation
+    url: https://learn.microsoft.com/en-us/windows-server/
+    kind: doc
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - 'Explain Windows Fundamentals: Registry, Services & Events in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify Windows Fundamentals: Registry, Services & Events hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+- id: sec-networking
+  title: TCP/IP, Subnetting & Packet Flow
+  summary: Read addressing, routing, ARP and neighbor discovery, TCP state, DNS, and NAT from a capture, and explain where
+    a packet is filtered, translated, or dropped.
+  prereq_ids:
+  - sec-orientation
+  resources:
+  - title: 'RFC 1122: Host Requirements'
+    url: https://datatracker.ietf.org/doc/html/rfc1122
+    kind: rfc
+  - title: Cloudflare Learning Center
+    url: https://www.cloudflare.com/learning/
+    kind: doc
+  unit_slugs:
+  - cidr-longest-prefix-match
+  - subnet-vlsm-planner
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain TCP/IP, Subnetting & Packet Flow in your own words and trace how it interacts with adjacent layers.
+  - Verify TCP/IP, Subnetting & Packet Flow hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-programming
+  title: Programming & Scripting for Security Work
+  summary: Write readable Python and shell for parsing logs, automating checks, and building small tools, with input validation
+    and error handling from the first version.
+  prereq_ids:
+  - sec-orientation
+  resources:
+  - title: Python 3 Documentation
+    url: https://docs.python.org/3/
+    kind: doc
+  - title: OWASP Secure Coding Practices
+    url: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
+    kind: guide
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain Programming & Scripting for Security Work in your own words and trace how it interacts with adjacent layers.
+  - Verify Programming & Scripting for Security Work hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-web-http
+  title: Web Architecture, HTTP & the Request Path
+  summary: Trace a browser request through DNS, TLS, reverse proxies, application code, and a database, and identify each
+    point where input crosses a trust boundary.
+  prereq_ids:
+  - sec-networking
+  resources:
+  - title: 'RFC 9110: HTTP Semantics'
+    url: https://datatracker.ietf.org/doc/html/rfc9110
+    kind: rfc
+  - title: 'MDN: HTTP Documentation'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP
+    kind: doc
+  unit_slugs:
+  - nginx-php-mariadb-stack
+  - web-sqli-auth-bypass
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain Web Architecture, HTTP & the Request Path in your own words and trace how it interacts with adjacent layers.
+  - Verify Web Architecture, HTTP & the Request Path hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-databases
+  title: Databases, SQL & Data Access Patterns
+  summary: Model relational data, write joins and indexes, and recognize how query construction, privileges, and network exposure
+    decide whether an injection becomes a breach.
+  prereq_ids:
+  - sec-programming
+  - sec-web-http
+  resources:
+  - title: PostgreSQL Documentation
+    url: https://www.postgresql.org/docs/
+    kind: doc
+  - title: 'OWASP: SQL Injection'
+    url: https://owasp.org/www-community/attacks/SQL_Injection
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Databases, SQL & Data Access Patterns in your own words and trace how it interacts with adjacent layers.
+  - Verify Databases, SQL & Data Access Patterns hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-cloud-basics
+  title: Cloud Computing & Service Models
+  summary: Distinguish IaaS, PaaS, and SaaS, read a virtual network and identity boundary, and know which controls remain
+    yours in each model.
+  prereq_ids:
+  - sec-networking
+  - sec-os-linux
+  resources:
+  - title: 'NIST SP 800-145: Cloud Computing Definition'
+    url: https://csrc.nist.gov/publications/detail/sp/800-145/final
+    kind: doc
+  - title: AWS Well-Architected Framework
+    url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Cloud Computing & Service Models in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud Computing & Service Models hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-identity-basics
+  title: Identity, Accounts & Directory Services
+  summary: Explain authentication versus authorization, account lifecycle, directory structure, and groups, and why identity
+    is now the primary control plane.
+  prereq_ids:
+  - sec-os-windows
+  - sec-networking
+  resources:
+  - title: Microsoft Entra Identity Documentation
+    url: https://learn.microsoft.com/en-us/entra/identity/
+    kind: doc
+  - title: 'NIST SP 800-63-4: Digital Identity Guidelines'
+    url: https://pages.nist.gov/800-63-4/
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Identity, Accounts & Directory Services in your own words and trace how it interacts with adjacent layers.
+  - Verify Identity, Accounts & Directory Services hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-cia-risk
+  title: CIA Triad, Risk & Security Objectives
+  summary: Express security goals as confidentiality, integrity, and availability trade-offs, then quantify likelihood and
+    impact instead of arguing from fear.
+  prereq_ids:
+  - sec-orientation
+  - sec-networking
+  resources:
+  - title: 'NIST SP 800-30: Risk Assessment Guide'
+    url: https://csrc.nist.gov/publications/detail/sp/800-30/rev-1/final
+    kind: guide
+  - title: 'FAIR Institute: Risk Quantification'
+    url: https://www.fairinstitute.org/
+    kind: doc
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain CIA Triad, Risk & Security Objectives in your own words and trace how it interacts with adjacent layers.
+  - Verify CIA Triad, Risk & Security Objectives hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-threat-modeling
+  title: 'Threat Modeling: Assets, Boundaries & STRIDE'
+  summary: Draw data-flow diagrams, mark trust boundaries, enumerate threats with STRIDE, and turn each one into a mitigation,
+    a test, or an accepted risk.
+  prereq_ids:
+  - sec-cia-risk
+  - sec-web-http
+  resources:
+  - title: OWASP Threat Modeling
+    url: https://owasp.org/www-community/Threat_Modeling
+    kind: guide
+  - title: Microsoft Threat Modeling
+    url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - 'Explain Threat Modeling: Assets, Boundaries & STRIDE in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Threat Modeling: Assets, Boundaries & STRIDE hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: sec-asset-management
+  title: Asset Inventory, CMDB & Configuration Baselines
+  summary: Discover and classify hosts, identities, applications, and data; keep an authoritative inventory; and define hardened
+    baselines with an owner for every asset.
+  prereq_ids:
+  - sec-security-controls
+  - sec-os-linux
+  resources:
+  - title: 'NIST SP 800-128: Security-Focused Configuration Management'
+    url: https://csrc.nist.gov/pubs/sp/800/128/final
+    kind: guide
+  - title: Snipe-IT Documentation
+    url: https://snipeitapp.com/docs
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Asset Inventory, CMDB & Configuration Baselines in your own words and trace how it interacts with adjacent layers.
+  - Verify Asset Inventory, CMDB & Configuration Baselines hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-vuln-management
+  title: Vulnerability Management & Exposure Prioritization
+  summary: Run discovery and authenticated scanning, prioritize with CVSS, EPSS, and CISA KEV plus business context, and drive
+    remediation SLAs and exceptions to closure.
+  prereq_ids:
+  - sec-attack-surface
+  - sec-endpoint-hardening
+  - sec-security-controls
+  resources:
+  - title: CISA Known Exploited Vulnerabilities Catalog
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    kind: doc
+  - title: 'EPSS: Exploit Prediction Scoring System'
+    url: https://www.first.org/epss/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Vulnerability Management & Exposure Prioritization in your own words and trace how it interacts with adjacent
+    layers.
+  - Verify Vulnerability Management & Exposure Prioritization hands-on in a lab or minimal reproducible example and record
+    one common failure mode.
+- id: sec-change-management
+  title: Change & Configuration Management
+  summary: Run normal, standard, and emergency changes with risk assessment, testing, rollback, and post-change verification,
+    and keep configuration records aligned with reality.
+  prereq_ids:
+  - sec-asset-management
+  - sec-security-controls
+  resources:
+  - title: 'Atlassian: Change Management'
+    url: https://www.atlassian.com/itsm/change-management
+    kind: guide
+  - title: 'NIST SP 800-128: Configuration Management'
+    url: https://csrc.nist.gov/pubs/sp/800/128/final
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Change & Configuration Management in your own words and trace how it interacts with adjacent layers.
+  - Verify Change & Configuration Management hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-attack-surface
+  title: Attack Surface, Adversaries & Kill Chains
+  summary: Inventory exposed services, identities, and supply paths, then map how an adversary chains initial access, execution,
+    persistence, and lateral movement.
+  prereq_ids:
+  - sec-cia-risk
+  - sec-networking
+  resources:
+  - title: MITRE ATT&CK
+    url: https://attack.mitre.org/
+    kind: doc
+  - title: CISA Known Exploited Vulnerabilities Catalog
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Attack Surface, Adversaries & Kill Chains in your own words and trace how it interacts with adjacent layers.
+  - Verify Attack Surface, Adversaries & Kill Chains hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-security-controls
+  title: Security Controls & Defense in Depth
+  summary: Classify preventive, detective, and corrective controls, layer them so no single failure is fatal, and verify that
+    each control actually operates.
+  prereq_ids:
+  - sec-cia-risk
+  resources:
+  - title: 'NIST SP 800-53: Security and Privacy Controls'
+    url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+    kind: guide
+  - title: CIS Benchmarks
+    url: https://www.cisecurity.org/cis-benchmarks
+    kind: doc
+  best_practices:
+  - Prefer controls that produce evidence automatically over controls that require a screenshot.
+  - Test the control after deployment; an unverified control is a hypothesis.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+- id: sec-frameworks-overview
+  title: Security Frameworks & Maturity Models
+  summary: Compare NIST CSF, CIS Controls, ISO 27001, and SOC 2 by audience and purpose, and choose the smallest set that
+    satisfies the real obligation.
+  prereq_ids:
+  - sec-security-controls
+  resources:
+  - title: NIST Cybersecurity Framework
+    url: https://www.nist.gov/cyberframework
+    kind: guide
+  - title: CIS Critical Security Controls
+    url: https://www.cisecurity.org/controls
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Security Frameworks & Maturity Models in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Frameworks & Maturity Models hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-crypto-symmetric
+  title: 'Symmetric Cryptography: AES, Modes & AEAD'
+  summary: Choose block and stream ciphers, understand nonce and IV reuse failures, and prefer authenticated encryption over
+    hand-built encrypt-then-MAC schemes.
+  prereq_ids:
+  - sec-programming
+  - sec-cia-risk
+  resources:
+  - title: 'FIPS 197: Advanced Encryption Standard'
+    url: https://csrc.nist.gov/pubs/fips/197/final
+    kind: doc
+  - title: Crypto 101
+    url: https://www.crypto101.io/
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - 'Explain Symmetric Cryptography: AES, Modes & AEAD in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Symmetric Cryptography: AES, Modes & AEAD hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-crypto-asymmetric
+  title: 'Asymmetric Cryptography: RSA, ECC & Key Exchange'
+  summary: Explain trapdoor functions, Diffie-Hellman, ECDH and ECDSA, key sizes, and why asymmetric cryptography usually
+    protects keys rather than bulk data.
+  prereq_ids:
+  - sec-crypto-symmetric
+  resources:
+  - title: 'FIPS 186-5: Digital Signature Standard'
+    url: https://csrc.nist.gov/pubs/fips/186-5/final
+    kind: doc
+  - title: 'RFC 8017: PKCS #1'
+    url: https://datatracker.ietf.org/doc/html/rfc8017
+    kind: rfc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - 'Explain Asymmetric Cryptography: RSA, ECC & Key Exchange in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Asymmetric Cryptography: RSA, ECC & Key Exchange hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+- id: sec-crypto-hash-mac
+  title: Hashes, MACs & Integrity Verification
+  summary: Use SHA-2 and SHA-3 for integrity, HMAC for authenticated integrity, and purpose-built password KDFs instead of
+    fast hashes for credentials.
+  prereq_ids:
+  - sec-crypto-symmetric
+  resources:
+  - title: 'FIPS 180-4: Secure Hash Standard'
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    kind: doc
+  - title: 'RFC 2104: HMAC'
+    url: https://datatracker.ietf.org/doc/html/rfc2104
+    kind: rfc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Hashes, MACs & Integrity Verification in your own words and trace how it interacts with adjacent layers.
+  - Verify Hashes, MACs & Integrity Verification hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-pki-tls
+  title: PKI, Certificates & TLS Configuration
+  summary: Build and validate a certificate chain, handle revocation and name constraints, and configure TLS 1.3 with correct
+    hostname verification, HSTS, and cipher policy.
+  prereq_ids:
+  - sec-crypto-asymmetric
+  - sec-crypto-hash-mac
+  - sec-web-http
+  resources:
+  - title: 'RFC 8446: TLS 1.3'
+    url: https://datatracker.ietf.org/doc/html/rfc8446
+    kind: rfc
+  - title: 'RFC 5280: X.509 Certificate Profile'
+    url: https://datatracker.ietf.org/doc/html/rfc5280
+    kind: rfc
+  best_practices:
+  - Disable obsolete protocol versions and anonymous or export cipher suites.
+  - Automate certificate inventory and expiry monitoring; expired certificates are outages.
+  - Pin or constrain trust deliberately and document the recovery path if a CA is distrusted.
+  phase: 'Phase 3: Network, Web & Cloud Security'
+- id: sec-key-management
+  title: Key Management, HSMs & Secrets Hygiene
+  summary: Separate data keys from wrapping keys, rotate and destroy them on schedule, and keep secrets out of Git, images,
+    environment dumps, and logs.
+  prereq_ids:
+  - sec-pki-tls
+  - sec-crypto-asymmetric
+  resources:
+  - title: 'NIST SP 800-57 Part 1: Key Management'
+    url: https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final
+    kind: guide
+  - title: HashiCorp Vault Documentation
+    url: https://developer.hashicorp.com/vault/docs
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Key Management, HSMs & Secrets Hygiene in your own words and trace how it interacts with adjacent layers.
+  - Verify Key Management, HSMs & Secrets Hygiene hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-post-quantum
+  title: Post-Quantum Cryptography Awareness
+  summary: Understand harvest-now-decrypt-later risk, the NIST ML-KEM, ML-DSA, and SLH-DSA standards, and how hybrid key exchange
+    enters TLS and VPN roadmaps.
+  prereq_ids:
+  - sec-crypto-asymmetric
+  resources:
+  - title: NIST Post-Quantum Cryptography Project
+    url: https://csrc.nist.gov/projects/post-quantum-cryptography
+    kind: doc
+  - title: 'NIST IR 8547: Transition to Post-Quantum Cryptography'
+    url: https://csrc.nist.gov/pubs/ir/8547/ipd
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Post-Quantum Cryptography Awareness in your own words and trace how it interacts with adjacent layers.
+  - Verify Post-Quantum Cryptography Awareness hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-aaa-radius
+  title: AAA, RADIUS/TACACS+ & 802.1X NAC
+  summary: Centralize authentication and accounting for users and network devices, then enforce port-based access with 802.1X,
+    MAB, and dynamic VLAN or quarantine policy.
+  prereq_ids:
+  - sec-identity-basics
+  - sec-networking
+  resources:
+  - title: 'RFC 2865: RADIUS'
+    url: https://datatracker.ietf.org/doc/html/rfc2865
+    kind: rfc
+  - title: 'RFC 8907: TACACS+'
+    url: https://datatracker.ietf.org/doc/html/rfc8907
+    kind: rfc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain AAA, RADIUS/TACACS+ & 802.1X NAC in your own words and trace how it interacts with adjacent layers.
+  - Verify AAA, RADIUS/TACACS+ & 802.1X NAC hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-sso-oidc-saml
+  title: SSO, OIDC & SAML
+  summary: Trace an authorization-code flow and a SAML assertion, validate issuer, audience, signature, and redirect URI,
+    and avoid token passthrough and open redirects.
+  prereq_ids:
+  - sec-identity-basics
+  - sec-web-http
+  resources:
+  - title: OpenID Connect Core 1.0
+    url: https://openid.net/specs/openid-connect-core-1_0.html
+    kind: doc
+  - title: OASIS SAML 2.0 Core
+    url: https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain SSO, OIDC & SAML in your own words and trace how it interacts with adjacent layers.
+  - Verify SSO, OIDC & SAML hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-mfa-pam
+  title: MFA, Passwordless & Privileged Access Management
+  summary: Deploy phishing-resistant factors, vault and broker administrative sessions, and remove standing privilege instead
+    of adding another prompt.
+  prereq_ids:
+  - sec-aaa-radius
+  - sec-identity-basics
+  resources:
+  - title: 'NIST SP 800-63B-4: Authentication and Lifecycle'
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
+    kind: guide
+  - title: 'CISA: More Than a Password'
+    url: https://www.cisa.gov/mfa
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain MFA, Passwordless & Privileged Access Management in your own words and trace how it interacts with adjacent layers.
+  - Verify MFA, Passwordless & Privileged Access Management hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-zero-trust
+  title: Zero Trust Architecture
+  summary: Replace implicit network trust with per-request policy evaluation over identity, device posture, and context, and
+    migrate in stages that keep a working fallback.
+  prereq_ids:
+  - sec-security-controls
+  - sec-sso-oidc-saml
+  - sec-mfa-pam
+  resources:
+  - title: 'NIST SP 800-207: Zero Trust Architecture'
+    url: https://csrc.nist.gov/publications/detail/sp/800-207/final
+    kind: guide
+  - title: CISA Zero Trust Maturity Model
+    url: https://www.cisa.gov/zero-trust-maturity-model
+    kind: guide
+  best_practices:
+  - Start with a high-value application and a single policy engine, not a vendor-wide rollout.
+  - Log every policy decision with the identity, device, and context used to make it.
+  phase: 'Phase 3: Network, Web & Cloud Security'
+- id: sec-ad-entra
+  title: Active Directory & Entra ID Security
+  summary: Understand Kerberos, LDAP, Group Policy, tiered administration, and hybrid identity sync, including the paths attackers
+    use from a workstation to domain dominance.
+  prereq_ids:
+  - sec-identity-basics
+  - sec-os-windows
+  resources:
+  - title: 'Microsoft: Securing Active Directory Best Practices'
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
+    kind: doc
+  - title: Microsoft Entra Documentation
+    url: https://learn.microsoft.com/en-us/entra/
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Active Directory & Entra ID Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Active Directory & Entra ID Security hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-fw-acl
+  title: Firewalls, ACLs & Zone Policy
+  summary: Write least-privilege rules with explicit logging, reason about state and asymmetric routing, and design inside,
+    DMZ, and guest zones with documented flows.
+  prereq_ids:
+  - sec-routing-basics
+  - sec-security-controls
+  resources:
+  - title: 'NIST SP 800-41: Firewalls and Firewall Policy'
+    url: https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final
+    kind: guide
+  - title: nftables Wiki
+    url: https://wiki.nftables.org/
+    kind: doc
+  best_practices:
+  - Default deny with an explicit rule for every permitted flow, owner, and expiry.
+  - Log denies at the zone boundary and review the noise as part of change control.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+- id: sec-segmentation
+  title: Network Segmentation & Microsegmentation
+  summary: Bound blast radius with VLANs, VRFs, security groups, and workload identity policy, then verify that east-west
+    traffic actually obeys the design.
+  prereq_ids:
+  - sec-fw-acl
+  - sec-identity-basics
+  resources:
+  - title: 'NIST SP 800-125B: Secure Virtual Network Configuration'
+    url: https://csrc.nist.gov/publications/detail/sp/800-125b/final
+    kind: guide
+  - title: 'NSA: Network Infrastructure Security Guide'
+    url: https://media.defense.gov/2022/Jun/15/2003018261/-1/-1/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Network Segmentation & Microsegmentation in your own words and trace how it interacts with adjacent layers.
+  - Verify Network Segmentation & Microsegmentation hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-ids-ips
+  title: IDS/IPS, Flow Analysis & NDR
+  summary: Place sensors where they see meaningful traffic, tune signatures against a known baseline, and use flow and metadata
+    analytics to catch what signatures miss.
+  prereq_ids:
+  - sec-networking
+  - sec-attack-surface
+  resources:
+  - title: Snort Documentation
+    url: https://www.snort.org/documents
+    kind: doc
+  - title: Zeek Documentation
+    url: https://docs.zeek.org/
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain IDS/IPS, Flow Analysis & NDR in your own words and trace how it interacts with adjacent layers.
+  - Verify IDS/IPS, Flow Analysis & NDR hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-vpn-ipsec
+  title: VPNs, IPsec & Remote Access Security
+  summary: Design IKEv2/IPsec and TLS-based remote access with strong algorithms, perfect forward secrecy, certificate or
+    key authentication, and split-tunnel policy that cannot bypass inspection.
+  prereq_ids:
+  - sec-pki-tls
+  - sec-networking
+  resources:
+  - title: 'RFC 7296: IKEv2'
+    url: https://datatracker.ietf.org/doc/html/rfc7296
+    kind: rfc
+  - title: WireGuard Protocol
+    url: https://www.wireguard.com/papers/wireguard.pdf
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain VPNs, IPsec & Remote Access Security in your own words and trace how it interacts with adjacent layers.
+  - Verify VPNs, IPsec & Remote Access Security hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-dns-dhcp-security
+  title: 'DNS & DHCP Security: Spoofing, Tunneling & DNSSEC'
+  summary: Harden the resolution and lease path with DNSSEC validation, encrypted DNS policy, DHCP snooping, and egress filtering
+    that breaks DNS tunneling.
+  prereq_ids:
+  - sec-routing-basics
+  - sec-security-controls
+  resources:
+  - title: 'NIST SP 800-81-2: Secure DNS Deployment'
+    url: https://csrc.nist.gov/publications/detail/sp/800-81/2/final
+    kind: guide
+  - title: 'RFC 4033: DNSSEC Introduction'
+    url: https://datatracker.ietf.org/doc/html/rfc4033
+    kind: rfc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - 'Explain DNS & DHCP Security: Spoofing, Tunneling & DNSSEC in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify DNS & DHCP Security: Spoofing, Tunneling & DNSSEC hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+- id: sec-wireless-security
+  title: 'Wireless Security: WPA3, EAP & Rogue APs'
+  summary: Configure WPA3-Enterprise with EAP-TLS, server certificate validation, and protected management frames, then hunt
+    rogue APs, evil twins, and misconfigured guest networks.
+  prereq_ids:
+  - sec-networking
+  - sec-aaa-radius
+  - sec-pki-tls
+  resources:
+  - title: 'Wi-Fi Alliance: Security'
+    url: https://www.wi-fi.org/discover-wi-fi/security
+    kind: doc
+  - title: 'RFC 5216: EAP-TLS'
+    url: https://datatracker.ietf.org/doc/html/rfc5216
+    kind: rfc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - 'Explain Wireless Security: WPA3, EAP & Rogue APs in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Wireless Security: WPA3, EAP & Rogue APs hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-email-security
+  title: Email & Collaboration Security
+  summary: Deploy SPF, DKIM, and DMARC with alignment and reporting, filter phishing and business-email compromise, and govern
+    OAuth consent and external sharing.
+  prereq_ids:
+  - sec-dns-dhcp-security
+  - sec-social-engineering
+  resources:
+  - title: 'DMARC.org: Deployment Guide'
+    url: https://dmarc.org/
+    kind: guide
+  - title: 'CISA: Phishing Guidance'
+    url: https://www.cisa.gov/phishing
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Email & Collaboration Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Email & Collaboration Security hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-ddos
+  title: DDoS Defense & Resilience
+  summary: Distinguish volumetric, protocol, and application-layer attacks, then combine anycast absorption, rate limits,
+    SYN cookies, and a tested escalation runbook.
+  prereq_ids:
+  - sec-networking
+  - sec-fw-acl
+  resources:
+  - title: 'Cloudflare: What Is a DDoS Attack?'
+    url: https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/
+    kind: doc
+  - title: 'RFC 5635: Remote Triggered Black Hole Filtering'
+    url: https://datatracker.ietf.org/doc/html/rfc5635
+    kind: rfc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain DDoS Defense & Resilience in your own words and trace how it interacts with adjacent layers.
+  - Verify DDoS Defense & Resilience hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-routing-basics
+  title: 'Routing Protocol Foundations: OSPF & BGP'
+  summary: Compare static, link-state, and path-vector routing; explain OSPF areas and BGP attributes; and read a routing
+    table before securing or debugging it.
+  prereq_ids:
+  - sec-networking
+  resources:
+  - title: 'RFC 2328: OSPF Version 2'
+    url: https://datatracker.ietf.org/doc/html/rfc2328
+    kind: rfc
+  - title: 'RFC 4271: BGP-4'
+    url: https://datatracker.ietf.org/doc/html/rfc4271
+    kind: rfc
+  unit_slugs:
+  - bgp-best-path-selection
+  - ospf-neighbor-troubleshooting
+  - ospf-area0-repair
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - 'Explain Routing Protocol Foundations: OSPF & BGP in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Routing Protocol Foundations: OSPF & BGP hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-secure-routing
+  title: 'Secure Routing: BGP Hijacks, RPKI & Protocol Auth'
+  summary: Protect the control plane with prefix filters, maximum-prefix limits, RPKI ROA validation, and routing-protocol
+    authentication and adjacency hygiene.
+  prereq_ids:
+  - sec-routing-basics
+  - sec-pki-tls
+  resources:
+  - title: 'RFC 7454: BGP Operations and Security'
+    url: https://datatracker.ietf.org/doc/html/rfc7454
+    kind: rfc
+  - title: 'MANRS: Routing Security Norms'
+    url: https://manrs.org/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - 'Explain Secure Routing: BGP Hijacks, RPKI & Protocol Auth in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify Secure Routing: BGP Hijacks, RPKI & Protocol Auth hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+- id: sec-network-resilience
+  title: Routing Resilience & High Availability
+  summary: Design redundant paths, fast failure detection, and controlled failover so availability survives link loss, route
+    flaps, and device maintenance.
+  prereq_ids:
+  - sec-routing-basics
+  - sec-security-controls
+  resources:
+  - title: 'RFC 5880: Bidirectional Forwarding Detection'
+    url: https://datatracker.ietf.org/doc/html/rfc5880
+    kind: rfc
+  - title: 'RFC 5798: VRRP v3'
+    url: https://datatracker.ietf.org/doc/html/rfc5798
+    kind: rfc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Routing Resilience & High Availability in your own words and trace how it interacts with adjacent layers.
+  - Verify Routing Resilience & High Availability hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-endpoint-hardening
+  title: Endpoint Hardening & Patch Management
+  summary: Apply CIS baselines, remove unnecessary services, enforce application control, and run a risk-based patch cycle
+    with rollback and verification.
+  prereq_ids:
+  - sec-os-linux
+  - sec-os-windows
+  - sec-security-controls
+  resources:
+  - title: CIS Benchmarks
+    url: https://www.cisecurity.org/cis-benchmarks
+    kind: doc
+  - title: 'NIST SP 800-40 Rev 4: Patch Management'
+    url: https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final
+    kind: guide
+  - title: OpenSSH Server Manual
+    url: https://man.openbsd.org/sshd_config
+    kind: doc
+  - title: UFW Documentation
+    url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
+    kind: doc
+  unit_slugs:
+  - ssh-ufw-fail2ban-hardening
+  best_practices:
+  - Baseline a golden image, then prove drift detection works on a real host.
+  - Patch internet-facing and exploited-in-the-wild issues first, and track overdue exceptions by owner.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+- id: sec-edr-av
+  title: EDR, Antivirus & Detection Telemetry
+  summary: Understand signature, behavioral, and memory scanning, tune prevention against detection, and use EDR telemetry
+    for response rather than alert noise.
+  prereq_ids:
+  - sec-endpoint-hardening
+  resources:
+  - title: 'MITRE ATT&CK: Enterprise Tactics'
+    url: https://attack.mitre.org/tactics/enterprise/
+    kind: doc
+  - title: Microsoft Defender for Endpoint Documentation
+    url: https://learn.microsoft.com/en-us/defender-endpoint/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain EDR, Antivirus & Detection Telemetry in your own words and trace how it interacts with adjacent layers.
+  - Verify EDR, Antivirus & Detection Telemetry hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-win-internals
+  title: Windows Internals & Attack Surface
+  summary: Follow processes, tokens, handles, services, WMI, and the registry to see how privilege, persistence, and credential
+    access actually work.
+  prereq_ids:
+  - sec-os-windows
+  resources:
+  - title: Windows Internals
+    url: https://learn.microsoft.com/en-us/sysinternals/resources/windows-internals
+    kind: doc
+  - title: Sysinternals Documentation
+    url: https://learn.microsoft.com/en-us/sysinternals/
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Windows Internals & Attack Surface in your own words and trace how it interacts with adjacent layers.
+  - Verify Windows Internals & Attack Surface hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-linux-internals
+  title: Linux Internals & Privilege Boundaries
+  summary: Reason about UIDs, capabilities, SUID and SGID bits, sudo policy, namespaces, and mount options, and audit for
+    the misconfigurations that yield root.
+  prereq_ids:
+  - sec-os-linux
+  resources:
+  - title: capabilities(7)
+    url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+    kind: doc
+  - title: Linux Kernel Security Documentation
+    url: https://www.kernel.org/doc/html/latest/security/
+    kind: doc
+  unit_slugs:
+  - linux-privesc-suid
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Linux Internals & Privilege Boundaries in your own words and trace how it interacts with adjacent layers.
+  - Verify Linux Internals & Privilege Boundaries hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-container-security
+  title: Container & Image Security
+  summary: Harden images, drop capabilities, avoid privileged mode, isolate runtimes, and sign and scan artifacts before they
+    reach a cluster.
+  prereq_ids:
+  - sec-os-linux
+  - sec-cloud-basics
+  resources:
+  - title: 'NIST SP 800-190: Container Security'
+    url: https://csrc.nist.gov/publications/detail/sp/800-190/final
+    kind: guide
+  - title: OWASP Docker Top 10
+    url: https://www.cisecurity.org/benchmark/docker
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Container & Image Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Container & Image Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-mobile-security
+  title: Mobile & BYOD Security
+  summary: Apply MDM and MAM policy, app vetting, OS update guarantees, and data-loss controls to phones and tablets that
+    live outside the perimeter.
+  prereq_ids:
+  - sec-endpoint-hardening
+  - sec-identity-basics
+  resources:
+  - title: OWASP Mobile Application Security Verification Standard
+    url: https://mas.owasp.org/MASVS/
+    kind: guide
+  - title: Android Security Documentation
+    url: https://source.android.com/docs/security
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Mobile & BYOD Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Mobile & BYOD Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-owasp-top10
+  title: OWASP Top 10 & Web Vulnerability Classes
+  summary: Work through broken access control, injection, misconfiguration, and the rest with lab reproductions, then explain
+    root cause and the precise fix.
+  prereq_ids:
+  - sec-web-http
+  - sec-databases
+  - sec-attack-surface
+  resources:
+  - title: OWASP Top 10
+    url: https://owasp.org/www-project-top-ten/
+    kind: guide
+  - title: PortSwigger Web Security Academy
+    url: https://portswigger.net/web-security
+    kind: guide
+  best_practices:
+  - Fix the class of bug, not the single payload that was reported.
+  - Prefer server-side authorization checks on every object, not only hidden UI controls.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  unit_slugs:
+  - web-sqli-auth-bypass
+- id: sec-secure-sdlc
+  title: Secure SDLC, Security Requirements & Design Review
+  summary: Embed abuse-case requirements, design review, and security gates into each phase, with threat modeling performed
+    before code rather than after launch.
+  prereq_ids:
+  - sec-owasp-top10
+  - sec-programming
+  - sec-threat-modeling
+  resources:
+  - title: 'NIST SP 800-218: Secure Software Development Framework'
+    url: https://csrc.nist.gov/publications/detail/sp/800-218/final
+    kind: guide
+  - title: OWASP SAMM
+    url: https://owaspsamm.org/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Secure SDLC, Security Requirements & Design Review in your own words and trace how it interacts with adjacent
+    layers.
+  - Verify Secure SDLC, Security Requirements & Design Review hands-on in a lab or minimal reproducible example and record
+    one common failure mode.
+- id: sec-sast-dast-sca
+  title: SAST, DAST, SCA & Security Testing in CI
+  summary: Combine static analysis, dynamic scanning, dependency and secret scanning, and triage findings by exploitability
+    instead of raw finding counts.
+  prereq_ids:
+  - sec-secure-sdlc
+  - sec-programming
+  resources:
+  - title: OWASP Source Code Analysis Tools
+    url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    kind: doc
+  - title: OWASP Dependency-Check
+    url: https://owasp.org/www-project-dependency-check/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain SAST, DAST, SCA & Security Testing in CI in your own words and trace how it interacts with adjacent layers.
+  - Verify SAST, DAST, SCA & Security Testing in CI hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-api-security
+  title: API Security & Schema Governance
+  summary: Enforce object-level authorization, schema validation, rate limits, and safe error handling across REST, GraphQL,
+    and gRPC interfaces.
+  prereq_ids:
+  - sec-owasp-top10
+  - sec-web-http
+  resources:
+  - title: OWASP API Security Top 10
+    url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+    kind: guide
+  - title: OWASP Application Security Verification Standard
+    url: https://owasp.org/www-project-application-security-verification-standard/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain API Security & Schema Governance in your own words and trace how it interacts with adjacent layers.
+  - Verify API Security & Schema Governance hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-auth-session-security
+  title: Authentication, Session & Token Security
+  summary: Implement password policy, MFA, secure cookie flags, rotation, revocation, and OAuth/OIDC token validation without
+    trusting client-supplied claims.
+  prereq_ids:
+  - sec-owasp-top10
+  - sec-sso-oidc-saml
+  resources:
+  - title: OWASP Session Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+    kind: guide
+  - title: OWASP Authentication Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Authentication, Session & Token Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Authentication, Session & Token Security hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-file-upload-deserialization
+  title: File Upload, Deserialization & Parser Risks
+  summary: Constrain content type, storage location, and execution, avoid native deserialization of untrusted data, and treat
+    every parser as an attack surface.
+  prereq_ids:
+  - sec-owasp-top10
+  - sec-programming
+  resources:
+  - title: OWASP File Upload Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+    kind: guide
+  - title: OWASP Deserialization Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain File Upload, Deserialization & Parser Risks in your own words and trace how it interacts with adjacent layers.
+  - Verify File Upload, Deserialization & Parser Risks hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-cloud-native-appsec
+  title: Cloud-Native Application Security
+  summary: Secure service identity, secrets, admission policy, and runtime behavior in containerized and serverless applications.
+  prereq_ids:
+  - sec-api-security
+  - sec-container-security
+  resources:
+  - title: 'NIST SP 800-204: Microservices Security'
+    url: https://csrc.nist.gov/pubs/sp/800/204/final
+    kind: guide
+  - title: OWASP Kubernetes Top 10
+    url: https://owasp.org/www-project-kubernetes-top-ten/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Cloud-Native Application Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud-Native Application Security hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-data-classification
+  title: Data Classification & DLP
+  summary: Classify data by sensitivity and regulatory scope, label it, and enforce handling rules with data-loss prevention
+    at endpoints, email, and cloud egress.
+  prereq_ids:
+  - sec-cia-risk
+  - sec-databases
+  resources:
+  - title: 'NIST SP 800-60 Vol 1: Information Types'
+    url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
+    kind: guide
+  - title: 'Microsoft Purview: Data Loss Prevention'
+    url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Data Classification & DLP in your own words and trace how it interacts with adjacent layers.
+  - Verify Data Classification & DLP hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-encryption-at-rest-transit
+  title: Encryption at Rest & in Transit
+  summary: Choose full-disk, database, object, and field-level encryption deliberately, and prove that keys, backups, and
+    replicas are protected too.
+  prereq_ids:
+  - sec-data-classification
+  - sec-pki-tls
+  resources:
+  - title: 'NIST SP 800-111: Storage Encryption'
+    url: https://csrc.nist.gov/publications/detail/sp/800-111/final
+    kind: guide
+  - title: 'NIST SP 800-52 Rev 2: TLS Guidelines'
+    url: https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Encryption at Rest & in Transit in your own words and trace how it interacts with adjacent layers.
+  - Verify Encryption at Rest & in Transit hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-backup-resilience
+  title: Backup, Immutability & Ransomware Resilience
+  summary: Design 3-2-1-1-0 backups with offline or immutable copies, test restores on a schedule, and treat backup credentials
+    as tier-0 secrets.
+  prereq_ids:
+  - sec-data-classification
+  - sec-os-linux
+  resources:
+  - title: 'NIST SP 800-34 Rev 1: Contingency Planning'
+    url: https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final
+    kind: guide
+  - title: CISA StopRansomware Guide
+    url: https://www.cisa.gov/stopransomware
+    kind: guide
+  unit_slugs:
+  - linux-backup-monitoring-troubleshooting
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Backup, Immutability & Ransomware Resilience in your own words and trace how it interacts with adjacent layers.
+  - Verify Backup, Immutability & Ransomware Resilience hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-privacy-gdpr
+  title: Privacy Engineering, GDPR & Data Retention
+  summary: Apply data minimization, lawful basis, subject rights, retention schedules, and deletion propagation to systems
+    that were not designed for them.
+  prereq_ids:
+  - sec-data-classification
+  - sec-ethics-legal
+  resources:
+  - title: 'GDPR: Regulation 2016/679'
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    kind: doc
+  - title: 'ICO: UK GDPR Guidance'
+    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Privacy Engineering, GDPR & Data Retention in your own words and trace how it interacts with adjacent layers.
+  - Verify Privacy Engineering, GDPR & Data Retention hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-ai-security
+  title: AI/LLM Application Security & AI Governance
+  summary: Threat-model LLM applications against prompt injection, data leakage, tool abuse, and model supply-chain risk,
+    and apply NIST AI RMF and OWASP LLM guidance.
+  prereq_ids:
+  - sec-api-security
+  - sec-data-classification
+  resources:
+  - title: OWASP Top 10 for LLM Applications
+    url: https://genai.owasp.org/llm-top-10/
+    kind: guide
+  - title: NIST AI Risk Management Framework
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain AI/LLM Application Security & AI Governance in your own words and trace how it interacts with adjacent layers.
+  - Verify AI/LLM Application Security & AI Governance hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-cloud-shared-responsibility
+  title: Cloud Shared Responsibility & Governance
+  summary: Draw the responsibility line for each service model, then map which identity, network, logging, and patching duties
+    stay with you.
+  prereq_ids:
+  - sec-cloud-basics
+  - sec-security-controls
+  resources:
+  - title: AWS Shared Responsibility Model
+    url: https://aws.amazon.com/compliance/shared-responsibility-model/
+    kind: doc
+  - title: 'Microsoft: Shared Responsibility in the Cloud'
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Cloud Shared Responsibility & Governance in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud Shared Responsibility & Governance hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-cloud-iam
+  title: 'Cloud IAM: Roles, Policies & Federation'
+  summary: Design least-privilege roles, permission boundaries, workload identity, and federation, and hunt for wildcard and
+    cross-account trust paths.
+  prereq_ids:
+  - sec-cloud-shared-responsibility
+  - sec-identity-basics
+  resources:
+  - title: AWS IAM User Guide
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/
+    kind: doc
+  - title: Azure Role-Based Access Control
+    url: https://learn.microsoft.com/en-us/azure/role-based-access-control/
+    kind: doc
+  best_practices:
+  - Eliminate long-lived access keys in favor of short-lived workload identity.
+  - Review trust policies and wildcard actions as attack paths, not as convenience.
+  phase: 'Phase 3: Network, Web & Cloud Security'
+- id: sec-cloud-network-controls
+  title: Cloud Network Security Controls
+  summary: Combine security groups, network ACLs, private endpoints, egress controls, and inspection VPCs so cloud traffic
+    is segmented and observable.
+  prereq_ids:
+  - sec-cloud-shared-responsibility
+  - sec-segmentation
+  resources:
+  - title: AWS VPC Security Groups
+    url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    kind: doc
+  - title: Azure Network Security Overview
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/network-overview
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Cloud Network Security Controls in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud Network Security Controls hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-cspm-cnapp
+  title: CSPM, CNAPP & Cloud Posture Management
+  summary: Continuously inventory cloud assets, detect misconfiguration and drift, prioritize by reachable risk, and close
+    findings through owned remediation workflows.
+  prereq_ids:
+  - sec-cloud-iam
+  - sec-cloud-network-controls
+  resources:
+  - title: CISA Cloud Security Technical Reference Architecture
+    url: https://www.cisa.gov/resources-tools/resources/cloud-security-technical-reference-architecture
+    kind: guide
+  - title: CSA Cloud Controls Matrix v4
+    url: https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain CSPM, CNAPP & Cloud Posture Management in your own words and trace how it interacts with adjacent layers.
+  - Verify CSPM, CNAPP & Cloud Posture Management hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-kubernetes-security
+  title: 'Kubernetes Security: RBAC, Admission & Runtime'
+  summary: Lock down API access with RBAC, admission control, network policy, and pod security standards, then detect runtime
+    escapes and cryptomining.
+  prereq_ids:
+  - sec-container-security
+  - sec-cloud-network-controls
+  resources:
+  - title: Kubernetes Security Documentation
+    url: https://kubernetes.io/docs/concepts/security/
+    kind: doc
+  - title: NSA/CISA Kubernetes Hardening Guide
+    url: https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF
+    kind: guide
+  best_practices:
+  - Disable anonymous API access and bind every service account to the minimum verbs and resources.
+  - Apply default-deny network policy per namespace before onboarding production workloads.
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+- id: sec-cicd-supply-chain
+  title: CI/CD & Software Supply Chain Security
+  summary: Protect build systems, pin and verify dependencies, sign artifacts and provenance, and gate deployment on policy
+    rather than trust.
+  prereq_ids:
+  - sec-sast-dast-sca
+  - sec-container-security
+  resources:
+  - title: 'SLSA: Supply-chain Levels for Software Artifacts'
+    url: https://slsa.dev/
+    kind: doc
+  - title: 'CISA: Software Bill of Materials'
+    url: https://www.cisa.gov/sbom
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain CI/CD & Software Supply Chain Security in your own words and trace how it interacts with adjacent layers.
+  - Verify CI/CD & Software Supply Chain Security hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-hybrid-multicloud
+  title: Hybrid & Multi-Cloud Security
+  summary: Keep identity, logging, policy, and key management consistent across on-premises and several providers without
+    pretending they are one network.
+  prereq_ids:
+  - sec-cloud-network-controls
+  - sec-cspm-cnapp
+  resources:
+  - title: 'NIST SP 800-146: Cloud Computing Synopsis'
+    url: https://csrc.nist.gov/publications/detail/sp/800-146/final
+    kind: guide
+  - title: AWS Hybrid Cloud Whitepaper
+    url: https://docs.aws.amazon.com/whitepapers/latest/hybrid-cloud-with-aws/hybrid-cloud-with-aws.html
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Hybrid & Multi-Cloud Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Hybrid & Multi-Cloud Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-risk-assessment
+  title: Risk Assessment & Treatment
+  summary: Run qualitative and quantitative assessments, build a register with owners and treatment plans, and re-score after
+    controls change.
+  prereq_ids:
+  - sec-cia-risk
+  - sec-frameworks-overview
+  resources:
+  - title: 'ISO 31000: Risk Management'
+    url: https://www.iso.org/standard/65694.html
+    kind: doc
+  - title: 'NIST SP 800-39: Risk Management Framework'
+    url: https://csrc.nist.gov/publications/detail/sp/800-39/final
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Risk Assessment & Treatment in your own words and trace how it interacts with adjacent layers.
+  - Verify Risk Assessment & Treatment hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-nist-csf-800-53
+  title: NIST CSF & SP 800-53 Control Mapping
+  summary: Use CSF functions to organize outcomes and 800-53 controls to specify them, then assess with 800-53A and document
+    inherited controls.
+  prereq_ids:
+  - sec-risk-assessment
+  - sec-security-controls
+  resources:
+  - title: NIST Cybersecurity Framework
+    url: https://www.nist.gov/cyberframework
+    kind: guide
+  - title: 'NIST SP 800-53A: Control Assessment'
+    url: https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain NIST CSF & SP 800-53 Control Mapping in your own words and trace how it interacts with adjacent layers.
+  - Verify NIST CSF & SP 800-53 Control Mapping hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-iso27001-soc2
+  title: ISO/IEC 27001 & SOC 2
+  summary: Build an ISMS with scope, risk treatment, and Annex A controls, and prepare SOC 2 evidence for security, availability,
+    and confidentiality criteria.
+  prereq_ids:
+  - sec-nist-csf-800-53
+  resources:
+  - title: ISO/IEC 27001
+    url: https://www.iso.org/standard/27001
+    kind: doc
+  - title: 'AICPA: SOC 2 Trust Services Criteria'
+    url: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain ISO/IEC 27001 & SOC 2 in your own words and trace how it interacts with adjacent layers.
+  - Verify ISO/IEC 27001 & SOC 2 hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-pci-dss
+  title: PCI DSS v4.0.1 for Cardholder Data
+  summary: Scope the cardholder data environment, segment it, meet the twelve requirement families, and keep evidence for
+    quarterly scans and the annual assessment.
+  prereq_ids:
+  - sec-nist-csf-800-53
+  - sec-data-classification
+  resources:
+  - title: PCI Security Standards Council
+    url: https://www.pcisecuritystandards.org/
+    kind: doc
+  - title: PCI Standards and Documents
+    url: https://www.pcisecuritystandards.org/standards/pci-dss//
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain PCI DSS v4.0.1 for Cardholder Data in your own words and trace how it interacts with adjacent layers.
+  - Verify PCI DSS v4.0.1 for Cardholder Data hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-gdpr-compliance
+  title: GDPR Compliance Program
+  summary: Operate records of processing, data protection impact assessments, breach notification, processor agreements, and
+    transfer mechanisms as an auditable program.
+  prereq_ids:
+  - sec-privacy-gdpr
+  - sec-risk-assessment
+  resources:
+  - title: EDPB Guidelines and Recommendations
+    url: https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+    kind: guide
+  - title: NIST Privacy Framework
+    url: https://www.nist.gov/privacy-framework
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain GDPR Compliance Program in your own words and trace how it interacts with adjacent layers.
+  - Verify GDPR Compliance Program hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-policies-audits
+  title: Security Policies, Standards & Audits
+  summary: Write policies that map to controls, collect evidence continuously, run internal audits, and manage findings and
+    exceptions to closure.
+  prereq_ids:
+  - sec-iso27001-soc2
+  - sec-gdpr-compliance
+  resources:
+  - title: 'NIST SP 800-12 Rev 1: Information Security Handbook'
+    url: https://csrc.nist.gov/publications/detail/sp/800-12/rev-1/final
+    kind: guide
+  - title: 'ISO 19011: Auditing Management Systems'
+    url: https://www.iso.org/standard/70017.html
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Security Policies, Standards & Audits in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Policies, Standards & Audits hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-vendor-risk
+  title: Third-Party & Vendor Risk Management
+  summary: Tier vendors by data and access, require minimum controls and breach terms, and monitor concentration and supply-chain
+    dependencies.
+  prereq_ids:
+  - sec-risk-assessment
+  - sec-policies-audits
+  resources:
+  - title: 'NIST SP 800-161 Rev 1: Supply Chain Risk'
+    url: https://csrc.nist.gov/publications/detail/sp/800-161/rev-1/final
+    kind: guide
+  - title: 'CISA: Supply Chain'
+    url: https://www.cisa.gov/supply-chain
+    kind: doc
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - Explain Third-Party & Vendor Risk Management in your own words and trace how it interacts with adjacent layers.
+  - Verify Third-Party & Vendor Risk Management hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-business-continuity
+  title: Business Continuity & Disaster Recovery
+  summary: Set recovery time and recovery point objectives per service, build and test recovery plans, and exercise crisis
+    communication with the same rigor as technical failover.
+  prereq_ids:
+  - sec-risk-assessment
+  resources:
+  - title: 'ISO 22301: Business Continuity Management'
+    url: https://www.iso.org/standard/75106.html
+    kind: doc
+  - title: 'Ready.gov: Business Continuity Planning Suite'
+    url: https://www.ready.gov/business-continuity-planning-suite
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Business Continuity & Disaster Recovery in your own words and trace how it interacts with adjacent layers.
+  - Verify Business Continuity & Disaster Recovery hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-logging-telemetry
+  title: Logging, Telemetry & Time Synchronization
+  summary: Collect host, network, identity, and cloud logs with consistent timestamps, protect them from tampering, and retain
+    what investigations actually need.
+  prereq_ids:
+  - sec-networking
+  - sec-os-linux
+  - sec-security-controls
+  resources:
+  - title: 'NIST SP 800-92: Log Management'
+    url: https://csrc.nist.gov/publications/detail/sp/800-92/final
+    kind: guide
+  - title: Sysmon Documentation
+    url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    kind: doc
+  best_practices:
+  - Synchronize clocks and record timezone and source offset in every event.
+  - Ship logs off-host promptly and restrict deletion rights on the log platform.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+- id: sec-siem
+  title: SIEM, Correlation & Alert Triage
+  summary: Normalize and enrich sources, build correlation rules and dashboards, and run alert triage with clear severity,
+    ownership, and escalation criteria.
+  prereq_ids:
+  - sec-logging-telemetry
+  resources:
+  - title: Elastic Security Documentation
+    url: https://www.elastic.co/guide/en/security/current/index.html
+    kind: doc
+  - title: Wazuh Documentation
+    url: https://documentation.wazuh.com/current/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain SIEM, Correlation & Alert Triage in your own words and trace how it interacts with adjacent layers.
+  - Verify SIEM, Correlation & Alert Triage hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+  unit_slugs:
+  - log-anomaly-detector
+- id: sec-mitre-attack
+  title: MITRE ATT&CK & Adversary Tradecraft
+  summary: Map real intrusions to tactics and techniques, use the Navigator to find coverage gaps, and translate techniques
+    into detectable behaviors.
+  prereq_ids:
+  - sec-attack-surface
+  - sec-ids-ips
+  resources:
+  - title: MITRE ATT&CK
+    url: https://attack.mitre.org/
+    kind: doc
+  - title: ATT&CK Navigator
+    url: https://mitre-attack.github.io/attack-navigator/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain MITRE ATT&CK & Adversary Tradecraft in your own words and trace how it interacts with adjacent layers.
+  - Verify MITRE ATT&CK & Adversary Tradecraft hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-detection-engineering
+  title: Detection Engineering & Rule Lifecycle
+  summary: Write testable detections in Sigma or vendor query languages, version them, measure false positives, and retire
+    rules that no longer earn their cost.
+  prereq_ids:
+  - sec-siem
+  - sec-mitre-attack
+  resources:
+  - title: 'Sigma: Generic Detection Rules'
+    url: https://github.com/SigmaHQ/sigma
+    kind: doc
+  - title: MITRE Cyber Analytics Repository
+    url: https://car.mitre.org/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Detection Engineering & Rule Lifecycle in your own words and trace how it interacts with adjacent layers.
+  - Verify Detection Engineering & Rule Lifecycle hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+  unit_slugs:
+  - log-anomaly-detector
+- id: sec-soar-automation
+  title: Security Automation, SOAR & Case Management
+  summary: Automate enrichment, triage, containment, and evidence capture with playbooks and case management, while keeping
+    human approval for destructive actions.
+  prereq_ids:
+  - sec-siem
+  - sec-detection-engineering
+  resources:
+  - title: CISA Playbooks
+    url: https://www.cisa.gov/resources-tools/resources/playbooks
+    kind: guide
+  - title: Shuffle SOAR Documentation
+    url: https://shuffler.io/docs
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Security Automation, SOAR & Case Management in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Automation, SOAR & Case Management hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-threat-intel
+  title: Threat Intelligence & Indicator Management
+  summary: Collect, score, and operationalize intelligence at strategic, operational, and tactical levels, and avoid dumping
+    stale indicators into blocklists.
+  prereq_ids:
+  - sec-mitre-attack
+  - sec-logging-telemetry
+  resources:
+  - title: MISP Threat Intelligence Platform
+    url: https://www.misp-project.org/
+    kind: doc
+  - title: OpenCTI Documentation
+    url: https://docs.opencti.io/
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Threat Intelligence & Indicator Management in your own words and trace how it interacts with adjacent layers.
+  - Verify Threat Intelligence & Indicator Management hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-threat-hunting
+  title: Hypothesis-Driven Threat Hunting
+  summary: Form hypotheses from ATT&CK gaps and intelligence, hunt with data rather than alerts, and convert confirmed findings
+    into detections and controls.
+  prereq_ids:
+  - sec-detection-engineering
+  - sec-threat-intel
+  resources:
+  - title: The ThreatHunting Project
+    url: https://www.threathunting.net/
+    kind: guide
+  - title: 'NIST SP 800-150: Threat Information Sharing'
+    url: https://csrc.nist.gov/publications/detail/sp/800-150/final
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Hypothesis-Driven Threat Hunting in your own words and trace how it interacts with adjacent layers.
+  - Verify Hypothesis-Driven Threat Hunting hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-ir-preparation
+  title: Incident Response Preparation & Playbooks
+  summary: Define severity, roles, escalation, communications, and playbooks before an incident, then rehearse them so the
+    first hour is not improvisation.
+  prereq_ids:
+  - sec-security-controls
+  - sec-logging-telemetry
+  resources:
+  - title: 'NIST SP 800-61 Rev 3: Incident Response'
+    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    kind: guide
+  - title: FIRST CSIRT Services Framework
+    url: https://www.first.org/standards/frameworks/csirts/
+    kind: doc
+  best_practices:
+  - Publish one page with who declares an incident, who speaks publicly, and who can isolate a system.
+  - Keep out-of-band contact details for the team; the identity provider may be the thing that is down.
+  phase: 'Phase 3: Network, Web & Cloud Security'
+- id: sec-ir-triage-containment
+  title: IR Triage, Scoping & Containment
+  summary: Confirm the incident, scope affected identities and hosts, preserve evidence, and contain without destroying the
+    ability to investigate.
+  prereq_ids:
+  - sec-ir-preparation
+  - sec-mitre-attack
+  - sec-chain-of-custody
+  resources:
+  - title: CISA Incident and Vulnerability Response Playbooks
+    url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+    kind: guide
+  - title: Microsoft Security Incident Response
+    url: https://learn.microsoft.com/en-us/security/operations/incident-response-overview
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain IR Triage, Scoping & Containment in your own words and trace how it interacts with adjacent layers.
+  - Verify IR Triage, Scoping & Containment hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-ir-eradication-recovery
+  title: Eradication, Recovery & Post-Incident Review
+  summary: Remove persistence and root cause, restore from a trusted state, validate monitoring, and run a blameless review
+    that changes controls.
+  prereq_ids:
+  - sec-ir-triage-containment
+  - sec-backup-resilience
+  resources:
+  - title: CISA StopRansomware Guide
+    url: https://www.cisa.gov/stopransomware/ransomware-guide
+    kind: guide
+  - title: Microsoft Ransomware Response
+    url: https://learn.microsoft.com/en-us/security/ransomware/
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Eradication, Recovery & Post-Incident Review in your own words and trace how it interacts with adjacent layers.
+  - Verify Eradication, Recovery & Post-Incident Review hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-chain-of-custody
+  title: Evidence, Chain of Custody & Legal Admissibility
+  summary: Document collection, hashing, transfer, and storage so evidence survives scrutiny, and know when counsel or law
+    enforcement must direct the process.
+  prereq_ids:
+  - sec-ir-preparation
+  - sec-ethics-legal
+  - sec-notes-reporting
+  resources:
+  - title: 'NIST SP 800-86: Forensic Techniques'
+    url: https://csrc.nist.gov/publications/detail/sp/800-86/final
+    kind: guide
+  - title: 'ISO/IEC 27037: Digital Evidence'
+    url: https://www.iso.org/standard/44381.html
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Evidence, Chain of Custody & Legal Admissibility in your own words and trace how it interacts with adjacent layers.
+  - Verify Evidence, Chain of Custody & Legal Admissibility hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-disk-forensics
+  title: Disk & Filesystem Forensics
+  summary: Image drives, verify hashes, recover deleted files and artifacts, and build a timeline from filesystem metadata
+    across Windows and Linux.
+  prereq_ids:
+  - sec-chain-of-custody
+  - sec-os-windows
+  - sec-os-linux
+  resources:
+  - title: The Sleuth Kit Documentation
+    url: https://www.sleuthkit.org/sleuthkit/docs.php
+    kind: doc
+  - title: Autopsy Digital Forensics
+    url: https://www.autopsy.com/
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Disk & Filesystem Forensics in your own words and trace how it interacts with adjacent layers.
+  - Verify Disk & Filesystem Forensics hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-memory-forensics
+  title: Memory Forensics & Live Response
+  summary: Capture volatile memory safely, identify processes, injected code, network connections, and credentials, and correlate
+    findings with disk artifacts.
+  prereq_ids:
+  - sec-disk-forensics
+  - sec-os-linux
+  resources:
+  - title: Volatility 3
+    url: https://github.com/volatilityfoundation/volatility3
+    kind: doc
+  - title: 'LiME: Linux Memory Extractor'
+    url: https://github.com/504ensicsLabs/LiME
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Memory Forensics & Live Response in your own words and trace how it interacts with adjacent layers.
+  - Verify Memory Forensics & Live Response hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-network-forensics
+  title: Network Forensics & PCAP Investigation
+  summary: Preserve captures, reconstruct sessions and files, and correlate packets with flow, DNS, proxy, and identity logs.
+  prereq_ids:
+  - sec-chain-of-custody
+  - sec-logging-telemetry
+  - sec-ids-ips
+  resources:
+  - title: Wireshark Documentation
+    url: https://www.wireshark.org/docs/
+    kind: doc
+  - title: NetworkMiner
+    url: https://www.netresec.com/?page=NetworkMiner
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Network Forensics & PCAP Investigation in your own words and trace how it interacts with adjacent layers.
+  - Verify Network Forensics & PCAP Investigation hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-malware-analysis
+  title: Malware Analysis & Reverse Engineering Basics
+  summary: Triage legally sourced samples in a host-only, snapshot-backed lab, identify packing and persistence, and use disassembly
+    and debugging to answer specific questions.
+  prereq_ids:
+  - sec-win-internals
+  - sec-programming
+  - sec-lab-setup
+  resources:
+  - title: Practical Malware Analysis
+    url: https://nostarch.com/malware
+    kind: doc
+  - title: Ghidra
+    url: https://ghidra-sre.org/
+    kind: doc
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Malware Analysis & Reverse Engineering Basics in your own words and trace how it interacts with adjacent layers.
+  - Verify Malware Analysis & Reverse Engineering Basics hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-vuln-disclosure
+  title: Vulnerability Disclosure & Bug Bounty Programs
+  summary: Publish a safe-harbor policy, run intake and triage with SLAs, handle duplicates and disputes, and coordinate disclosure
+    without exposing users.
+  prereq_ids:
+  - sec-ethics-legal
+  - sec-vuln-management
+  resources:
+  - title: CISA Vulnerability Disclosure Policy Template
+    url: https://www.cisa.gov/vulnerability-disclosure-policy-template
+    kind: guide
+  - title: 'disclose.io: Safe Harbor'
+    url: https://disclose.io/
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Vulnerability Disclosure & Bug Bounty Programs in your own words and trace how it interacts with adjacent layers.
+  - Verify Vulnerability Disclosure & Bug Bounty Programs hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-offensive-scoping
+  title: Scoping, Rules of Engagement & Legal Authorization
+  summary: Write scope, test windows, prohibited actions, emergency contacts, and data-handling terms, and obtain written
+    authorization before the first packet.
+  prereq_ids:
+  - sec-ethics-legal
+  - sec-attack-surface
+  resources:
+  - title: 'NCSC: Penetration Testing Guidance'
+    url: https://www.ncsc.gov.uk/guidance/penetration-testing
+    kind: guide
+  - title: 'CREST: Penetration Testing Guide'
+    url: https://www.crest-approved.org/wp-content/uploads/2023/04/A-Guide-to-Penetration-Testing-2022.pdf
+    kind: guide
+  best_practices:
+  - List out-of-scope hosts, third-party services, and destructive techniques explicitly.
+  - Define a stop condition and a direct contact who can authorize an exception in writing.
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+- id: sec-recon-osint
+  title: Reconnaissance & OSINT
+  summary: Map domains, certificates, employees, and exposed services from public sources while staying inside scope and privacy
+    limits.
+  prereq_ids:
+  - sec-offensive-scoping
+  - sec-networking
+  resources:
+  - title: OSINT Framework
+    url: https://osintframework.com/
+    kind: doc
+  - title: 'Exploit-DB: Google Hacking Database'
+    url: https://www.exploit-db.com/google-hacking-database
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Reconnaissance & OSINT in your own words and trace how it interacts with adjacent layers.
+  - Verify Reconnaissance & OSINT hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-scanning-enumeration
+  title: Scanning & Service Enumeration
+  summary: Use host discovery, port scanning, and service and version probing to build an accurate target inventory, then
+    verify every finding manually.
+  prereq_ids:
+  - sec-recon-osint
+  - sec-networking
+  resources:
+  - title: Nmap Network Scanning
+    url: https://nmap.org/book/
+    kind: doc
+  - title: Nmap Documentation
+    url: https://nmap.org/docs.html
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Scanning & Service Enumeration in your own words and trace how it interacts with adjacent layers.
+  - Verify Scanning & Service Enumeration hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-exploitation-fundamentals
+  title: Exploitation Fundamentals & Controlled Proof
+  summary: Understand memory corruption, injection, and logic flaws well enough to prove impact with the least intrusive payload
+    in an authorized lab.
+  prereq_ids:
+  - sec-scanning-enumeration
+  - sec-os-linux
+  resources:
+  - title: Metasploit Documentation
+    url: https://docs.metasploit.com/
+    kind: doc
+  - title: CWE Top 25
+    url: https://cwe.mitre.org/top25/
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Exploitation Fundamentals & Controlled Proof in your own words and trace how it interacts with adjacent layers.
+  - Verify Exploitation Fundamentals & Controlled Proof hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-web-pentesting
+  title: Web Application Penetration Testing
+  summary: Test authentication, authorization, injection, and business logic against a lab application, and record reproducible
+    requests, impact, and remediation.
+  prereq_ids:
+  - sec-exploitation-fundamentals
+  - sec-owasp-top10
+  resources:
+  - title: OWASP Web Security Testing Guide
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    kind: guide
+  - title: PortSwigger Web Security Academy
+    url: https://portswigger.net/web-security
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Web Application Penetration Testing in your own words and trace how it interacts with adjacent layers.
+  - Verify Web Application Penetration Testing hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-api-pentesting
+  title: API Penetration Testing
+  summary: Probe object-level authorization, schema abuse, mass assignment, and rate-limit gaps across REST, GraphQL, and
+    gRPC in a lab.
+  prereq_ids:
+  - sec-web-pentesting
+  - sec-api-security
+  resources:
+  - title: OWASP API Security Project
+    url: https://owasp.org/www-project-api-security/
+    kind: guide
+  - title: 'PortSwigger: API Testing'
+    url: https://portswigger.net/web-security/api-testing
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - Explain API Penetration Testing in your own words and trace how it interacts with adjacent layers.
+  - Verify API Penetration Testing hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-ad-attacks
+  title: Active Directory Attack Paths (Authorized Labs)
+  summary: Study Kerberoasting, delegation abuse, ACL paths, and certificate-services escalation in an isolated lab, then
+    map the defenses that break each path.
+  prereq_ids:
+  - sec-exploitation-fundamentals
+  - sec-ad-entra
+  - sec-win-internals
+  resources:
+  - title: ADSecurity Research
+    url: https://adsecurity.org/
+    kind: doc
+  - title: 'Microsoft: Securing Privileged Access'
+    url: https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Active Directory Attack Paths (Authorized Labs) in your own words and trace how it interacts with adjacent layers.
+  - Verify Active Directory Attack Paths (Authorized Labs) hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-pivoting
+  title: Pivoting, Tunneling & Network Reach
+  summary: Move through segmented lab networks with port forwarding, SOCKS proxies, and tunnels, documenting every hop and
+    cleaning up artifacts.
+  prereq_ids:
+  - sec-exploitation-fundamentals
+  - sec-segmentation
+  resources:
+  - title: Ligolo-ng
+    url: https://github.com/nicocha30/ligolo-ng
+    kind: doc
+  - title: Chisel
+    url: https://github.com/jpillora/chisel
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Pivoting, Tunneling & Network Reach in your own words and trace how it interacts with adjacent layers.
+  - Verify Pivoting, Tunneling & Network Reach hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-offensive-privesc
+  title: Linux & Windows Privilege Escalation
+  summary: Enumerate misconfigurations, unsafe permissions, SUID and capabilities, service paths, and token privileges, then
+    escalate only within the authorized lab.
+  prereq_ids:
+  - sec-exploitation-fundamentals
+  - sec-linux-internals
+  - sec-win-internals
+  resources:
+  - title: GTFOBins
+    url: https://gtfobins.github.io/
+    kind: doc
+  - title: LOLBAS Project
+    url: https://lolbas-project.github.io/
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Linux & Windows Privilege Escalation in your own words and trace how it interacts with adjacent layers.
+  - Verify Linux & Windows Privilege Escalation hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-pentest-reporting
+  title: Findings, Risk Rating & Remediation Reporting
+  summary: Write findings with evidence, CVSS severity plus business impact, affected assets, and verified fixes, and brief
+    both engineers and executives.
+  prereq_ids:
+  - sec-web-pentesting
+  - sec-notes-reporting
+  resources:
+  - title: 'OWASP WSTG: Reporting'
+    url: https://owasp.org/www-project-web-security-testing-guide/latest/5-Reporting/
+    kind: guide
+  - title: FIRST CVSS
+    url: https://www.first.org/cvss/
+    kind: doc
+  best_practices:
+  - Separate technical detail from the executive summary and keep both truthful.
+  - State what was not tested and what residual risk remains.
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+- id: sec-adversary-emulation
+  title: Adversary Emulation & Attack Simulation
+  summary: Replay documented adversary behaviors with Caldera or Atomic Red Team, staying within scope and cleaning up every
+    artifact.
+  prereq_ids:
+  - sec-mitre-attack
+  - sec-exploitation-fundamentals
+  resources:
+  - title: MITRE Caldera
+    url: https://github.com/mitre/caldera
+    kind: doc
+  - title: Atomic Red Team
+    url: https://github.com/redcanaryco/atomic-red-team
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Adversary Emulation & Attack Simulation in your own words and trace how it interacts with adjacent layers.
+  - Verify Adversary Emulation & Attack Simulation hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-detection-validation
+  title: Detection Validation & Purple-Team Feedback
+  summary: Execute controlled techniques, confirm each detection fires with the right context, and feed gaps back into engineering
+    and prevention.
+  prereq_ids:
+  - sec-detection-engineering
+  - sec-adversary-emulation
+  resources:
+  - title: 'VECTR: Purple Team Tracking'
+    url: https://vectr.io/
+    kind: doc
+  - title: Stratus Red Team
+    url: https://stratus-red-team.cloud/
+    kind: doc
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - Explain Detection Validation & Purple-Team Feedback in your own words and trace how it interacts with adjacent layers.
+  - Verify Detection Validation & Purple-Team Feedback hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-tabletop-exercises
+  title: Tabletop Exercises & Crisis Decision-Making
+  summary: Run scenario-based discussions with legal, communications, and engineering, and capture decisions, gaps, and owners
+    in an after-action report.
+  prereq_ids:
+  - sec-ir-triage-containment
+  - sec-business-continuity
+  resources:
+  - title: CISA Tabletop Exercise Packages
+    url: https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages
+    kind: guide
+  - title: FEMA HSEEP
+    url: https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Tabletop Exercises & Crisis Decision-Making in your own words and trace how it interacts with adjacent layers.
+  - Verify Tabletop Exercises & Crisis Decision-Making hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-supply-chain-security
+  title: Software & Hardware Supply Chain Security
+  summary: Assess suppliers, verify provenance and SBOMs, and plan for compromised updates, build systems, and third-party
+    components.
+  prereq_ids:
+  - sec-vendor-risk
+  - sec-cicd-supply-chain
+  resources:
+  - title: 'OpenSSF: Open Source Security Foundation'
+    url: https://openssf.org/
+    kind: guide
+  - title: 'NIST SP 800-161 Rev 1: Supply Chain Risk'
+    url: https://csrc.nist.gov/publications/detail/sp/800-161/rev-1/final
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - Explain Software & Hardware Supply Chain Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Software & Hardware Supply Chain Security hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-ot-ics-security
+  title: OT/ICS Security & the Purdue Model
+  summary: Segment industrial networks into zones and conduits, monitor protocols passively, and schedule changes around physical-process
+    safety.
+  prereq_ids:
+  - sec-segmentation
+  - sec-fw-acl
+  resources:
+  - title: 'NIST SP 800-82 Rev 3: OT Security'
+    url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    kind: guide
+  - title: 'CISA: Industrial Control Systems'
+    url: https://www.cisa.gov/topics/industrial-control-systems
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain OT/ICS Security & the Purdue Model in your own words and trace how it interacts with adjacent layers.
+  - Verify OT/ICS Security & the Purdue Model hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-iot-security
+  title: IoT & Embedded Device Security
+  summary: Inventory devices, change defaults, isolate them on dedicated segments, and plan for unpatchable firmware and weak
+    supply chains.
+  prereq_ids:
+  - sec-segmentation
+  - sec-endpoint-hardening
+  resources:
+  - title: OWASP Internet of Things Project
+    url: https://owasp.org/www-project-internet-of-things/
+    kind: guide
+  - title: NCSC Device Security Guidance
+    url: https://www.ncsc.gov.uk/collection/device-security-guidance
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain IoT & Embedded Device Security in your own words and trace how it interacts with adjacent layers.
+  - Verify IoT & Embedded Device Security hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-hardware-physical
+  title: Hardware & Physical Security
+  summary: Cover secure boot, TPM, debug interfaces, media sanitization, and physical access controls on equipment you own
+    or are explicitly authorized to test.
+  prereq_ids:
+  - sec-endpoint-hardening
+  - sec-lab-setup
+  resources:
+  - title: 'NIST SP 800-88 Rev 1: Media Sanitization'
+    url: https://csrc.nist.gov/publications/detail/sp/800-88/rev-1/final
+    kind: guide
+  - title: 'NIST SP 800-147: BIOS Protection Guidelines'
+    url: https://csrc.nist.gov/publications/detail/sp/800-147/final
+    kind: doc
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Hardware & Physical Security in your own words and trace how it interacts with adjacent layers.
+  - Verify Hardware & Physical Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: sec-social-engineering
+  title: Social Engineering & Security Awareness
+  summary: Recognize phishing, vishing, pretexting, and deepfake fraud, and run awareness programs that change behavior without
+    blaming victims.
+  prereq_ids:
+  - sec-security-controls
+  - sec-ethics-legal
+  resources:
+  - title: 'CISA: Phishing Guidance'
+    url: https://www.cisa.gov/secure-our-world/teach-employees-avoid-phishing
+    kind: guide
+  - title: 'NCSC: Phishing Scams'
+    url: https://www.ncsc.gov.uk/collection/phishing-scams
+    kind: guide
+  phase: 'Phase 2: Cryptography, Identity & Host Security'
+  best_practices:
+  - Explain Social Engineering & Security Awareness in your own words and trace how it interacts with adjacent layers.
+  - Verify Social Engineering & Security Awareness hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-secure-architecture
+  title: Secure Architecture & Reference Designs
+  summary: Design with trust boundaries, least privilege, fail-safe defaults, and recoverability, and document reference patterns
+    teams can actually adopt.
+  prereq_ids:
+  - sec-zero-trust
+  - sec-segmentation
+  - sec-pki-tls
+  resources:
+  - title: 'NIST SP 800-160 Vol 1: Systems Security Engineering'
+    url: https://csrc.nist.gov/publications/detail/sp/800-160/vol-1-rev-1/final
+    kind: guide
+  - title: 'AWS Well-Architected: Security Pillar'
+    url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Secure Architecture & Reference Designs in your own words and trace how it interacts with adjacent layers.
+  - Verify Secure Architecture & Reference Designs hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-security-engineering
+  title: Security Engineering & Infrastructure Operations
+  summary: Build and operate PKI, SIEM, EDR, and IaC guardrails as production services, with capacity, failure modes, runbooks,
+    and measured service levels.
+  prereq_ids:
+  - sec-pki-tls
+  - sec-siem
+  - sec-endpoint-hardening
+  resources:
+  - title: 'NIST SP 800-160: Systems Security Engineering'
+    url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    kind: guide
+  - title: CIS Benchmarks
+    url: https://www.cisecurity.org/cis-benchmarks
+    kind: guide
+  phase: 'Phase 3: Network, Web & Cloud Security'
+  best_practices:
+  - Explain Security Engineering & Infrastructure Operations in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Engineering & Infrastructure Operations hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: sec-security-metrics
+  title: Security Metrics, KPIs & Board Reporting
+  summary: Track a small set of outcome metrics such as MTTD, MTTR, patch latency, control coverage, and risk burn-down, and
+    present them with trend, context, and asks.
+  prereq_ids:
+  - sec-detection-engineering
+  - sec-risk-assessment
+  resources:
+  - title: 'NIST SP 800-55: Performance Measurement'
+    url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+    kind: guide
+  - title: 'SEC: Cybersecurity Risk Disclosure'
+    url: https://www.sec.gov/cybersecurity
+    kind: doc
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Security Metrics, KPIs & Board Reporting in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Metrics, KPIs & Board Reporting hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: sec-security-strategy
+  title: Security Strategy, Budget & Roadmap
+  summary: Turn risk and business goals into a multi-year roadmap with funding, dependencies, and measurable milestones that
+    survive leadership change.
+  prereq_ids:
+  - sec-security-metrics
+  - sec-risk-assessment
+  resources:
+  - title: WEF Global Cybersecurity Outlook
+    url: https://www.verizon.com/business/resources/reports/dbir/
+    kind: doc
+  - title: NIST Cybersecurity Framework
+    url: https://www.nist.gov/cyberframework
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - Explain Security Strategy, Budget & Roadmap in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Strategy, Budget & Roadmap hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-home-lab-portfolio
+  title: Home Lab, CTF Writeups & Portfolio
+  summary: Publish reproducible lab builds, solved challenges, and incident writeups that show reasoning and evidence handling,
+    not just screenshots.
+  prereq_ids:
+  - sec-lab-setup
+  - sec-notes-reporting
+  resources:
+  - title: OverTheWire Wargames
+    url: https://overthewire.org/wargames/
+    kind: guide
+  - title: picoCTF
+    url: https://picoctf.org/
+    kind: guide
+  phase: 'Phase 1: Foundations, Ethics & Core IT'
+  best_practices:
+  - Explain Home Lab, CTF Writeups & Portfolio in your own words and trace how it interacts with adjacent layers.
+  - Verify Home Lab, CTF Writeups & Portfolio hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: sec-grc-capstone
+  title: 'GRC Capstone: ISMS for a Small Company'
+  summary: Scope an ISMS, assess risk, select controls, write policy, and produce an audit-ready evidence pack against ISO
+    27001 and SOC 2, including all five trust-services criteria.
+  prereq_ids:
+  - sec-policies-audits
+  - sec-vendor-risk
+  - sec-business-continuity
+  resources:
+  - title: OpenSCAP
+    url: https://www.nist.gov/cyberframework
+    kind: doc
+  - title: 'NIST SP 800-53A: Control Assessment'
+    url: https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain GRC Capstone: ISMS for a Small Company in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify GRC Capstone: ISMS for a Small Company hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-soc-ir-capstone
+  title: 'SOC & IR Capstone: Detect and Respond'
+  summary: Stand up log pipelines and detections, run a simulated intrusion, and execute triage through recovery with a written
+    timeline and lessons learned.
+  prereq_ids:
+  - sec-threat-hunting
+  - sec-ir-eradication-recovery
+  - sec-network-forensics
+  - sec-disk-forensics
+  - sec-edr-av
+  - sec-detection-validation
+  resources:
+  - title: The DFIR Report
+    url: https://thedfirreport.com/
+    kind: guide
+  - title: 'NIST SP 800-61 Rev 3: Incident Response'
+    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain SOC & IR Capstone: Detect and Respond in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify SOC & IR Capstone: Detect and Respond hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-offensive-capstone
+  title: 'Offensive Capstone: Full-Scope Lab Engagement'
+  summary: Run an authorized end-to-end engagement from a signed ROE and scoping through reconnaissance, exploitation, escalation,
+    and a client-ready report.
+  prereq_ids:
+  - sec-api-pentesting
+  - sec-ad-attacks
+  - sec-pivoting
+  - sec-pentest-reporting
+  resources:
+  - title: Hack The Box Academy
+    url: https://academy.hackthebox.com/
+    kind: guide
+  - title: OWASP Web Security Testing Guide
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain Offensive Capstone: Full-Scope Lab Engagement in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Offensive Capstone: Full-Scope Lab Engagement hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: sec-cloud-security-capstone
+  title: 'Cloud Security Capstone: Landing Zone & Defense'
+  summary: Build a governed cloud landing zone with guardrails, detection, and tested response, then attack and defend it
+    in a lab.
+  prereq_ids:
+  - sec-kubernetes-security
+  - sec-cspm-cnapp
+  - sec-cicd-supply-chain
+  resources:
+  - title: AWS Security Hub
+    url: https://docs.aws.amazon.com/securityhub/latest/userguide/
+    kind: doc
+  - title: CIS Kubernetes Benchmark
+    url: https://www.cisecurity.org/benchmark/kubernetes
+    kind: guide
+  phase: 'Phase 4: SOC, Detection & Incident Response'
+  best_practices:
+  - 'Explain Cloud Security Capstone: Landing Zone & Defense in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Cloud Security Capstone: Landing Zone & Defense hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: sec-exit-grc
+  title: 'Role Exit: GRC & Security Compliance'
+  summary: Finish the GRC capstone and portfolio with an audit-ready ISMS, risk register, and control evidence pack.
+  prereq_ids:
+  - sec-grc-capstone
+  - sec-home-lab-portfolio
+  resources:
+  - title: NIST Cybersecurity Framework
+    url: https://www.nist.gov/cyberframework
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain Role Exit: GRC & Security Compliance in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Role Exit: GRC & Security Compliance hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: sec-exit-soc
+  title: 'Role Exit: SOC Analyst / Incident Responder'
+  summary: Finish the SOC/IR capstone and portfolio with detection content, an incident timeline, and forensic evidence handling.
+  prereq_ids:
+  - sec-soc-ir-capstone
+  - sec-home-lab-portfolio
+  resources:
+  - title: The DFIR Report
+    url: https://thedfirreport.com/
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain Role Exit: SOC Analyst / Incident Responder in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Role Exit: SOC Analyst / Incident Responder hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-exit-offensive
+  title: 'Role Exit: Penetration Tester / Red Team'
+  summary: Finish the authorized offensive capstone and portfolio with a signed ROE, reproducible findings, and client-ready
+    reporting.
+  prereq_ids:
+  - sec-offensive-capstone
+  - sec-home-lab-portfolio
+  - sec-ethics-legal
+  resources:
+  - title: OWASP Web Security Testing Guide
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    kind: guide
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain Role Exit: Penetration Tester / Red Team in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Role Exit: Penetration Tester / Red Team hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: sec-exit-cloud
+  title: 'Role Exit: Cloud Security Engineer'
+  summary: Finish the cloud-security capstone and portfolio with a governed landing zone, guardrails, and tested detection
+    and response.
+  prereq_ids:
+  - sec-cloud-security-capstone
+  - sec-home-lab-portfolio
+  resources:
+  - title: AWS Security Documentation
+    url: https://docs.aws.amazon.com/security/
+    kind: doc
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  best_practices:
+  - 'Explain Role Exit: Cloud Security Engineer in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Role Exit: Cloud Security Engineer hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: sec-final-defense
+  title: Final Defense & Certification Map
+  summary: Defend a portfolio and architecture decisions before a review panel, then map the next certification, such as Security+,
+    CySA+, PenTest+, CISSP, OSCP, or a cloud security credential, to the role you want.
+  prereq_ids:
+  - sec-grc-capstone
+  - sec-soc-ir-capstone
+  - sec-offensive-capstone
+  - sec-cloud-security-capstone
+  - sec-security-strategy
+  - sec-home-lab-portfolio
+  resources:
+  - title: CompTIA Security+
+    url: https://www.comptia.org/certifications/security
+    kind: guide
+  - title: ISC2 CISSP
+    url: https://www.isc2.org/certifications/cissp
+    kind: doc
+  best_practices:
+  - Explain trade-offs and residual risk, not just the controls you selected.
+  - Keep the portfolio current; a defended project beats a certificate with no evidence behind it.
+  phase: 'Phase 5: Offensive Testing, GRC & Capstones'

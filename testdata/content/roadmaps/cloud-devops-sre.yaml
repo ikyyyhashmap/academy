@@ -1,1254 +1,1893 @@
 slug: cloud-devops-sre
-title: "Cloud, DevOps & SRE"
+title: Cloud, DevOps & SRE
 track: Cloud & Platform
-description: "A complete path from Linux and networking fundamentals through containers, Kubernetes, cloud platforms, infrastructure as code, CI/CD, observability, reliability, platform engineering, security, and FinOps, ending in production-grade capstones and a certification map."
+description: A complete path from Linux and networking fundamentals through containers, Kubernetes, cloud platforms, infrastructure
+  as code, CI/CD, observability, reliability, platform engineering, security, and FinOps, ending in production-grade capstones
+  and a certification map.
 nodes:
-  - id: cds-orientation
-    title: "Cloud, DevOps & SRE Career Map"
-    summary: "Map the three overlapping disciplines, the roles that combine them, and a study cadence that moves from a single shell to operating a production platform."
-    prereq_ids: []
-    resources:
-      - title: "roadmap.sh: DevOps Roadmap"
-        url: https://roadmap.sh/devops
-        kind: doc
-      - title: "Google SRE Books"
-        url: https://sre.google/books/
-        kind: guide
-
-  - id: cds-lab-setup
-    title: "Lab: Virtual Machines, kind/k3d & Cloud Sandbox"
-    summary: "After Linux fundamentals, stand up local virtual machines, a kind or k3d cluster, and a budget-guarded cloud sandbox so later exercises run against real infrastructure."
-    prereq_ids: [cds-linux-fundamentals]
-    resources:
-      - title: "kind: Kubernetes in Docker"
-        url: https://kind.sigs.k8s.io/
-        kind: doc
-      - title: "AWS Free Tier"
-        url: https://aws.amazon.com/free/
-        kind: doc
-
-  - id: cds-linux-fundamentals
-    title: "Linux & Unix Fundamentals"
-    summary: "Work comfortably in the filesystem hierarchy, manage users and packages, read logs, and navigate a headless server without a GUI."
-    prereq_ids: [cds-orientation]
-    resources:
-      - title: "The Linux Command Line (Free Book)"
-        url: https://linuxcommand.org/tlcl.php
-        kind: guide
-      - title: "Linux Kernel Documentation"
-        url: https://www.kernel.org/doc/html/latest/
-        kind: doc
-
-  - id: cds-git-collaboration
-    title: "Git, Review & Collaboration"
-    summary: "Branch, rebase, review, and recover work in Git, then apply commit conventions and pull-request hygiene that keep shared history readable."
-    prereq_ids: [cds-orientation]
-    resources:
-      - title: "Pro Git Book"
-        url: https://git-scm.com/book/en/v2
-        kind: guide
-      - title: "Conventional Commits"
-        url: https://conventionalcommits.org/
-        kind: doc
-
-  - id: cds-networking-basics
-    title: "TCP/IP, Ports, DNS & HTTP"
-    summary: "Trace a request from name resolution through TCP handshake, TLS, and HTTP semantics, and explain what each layer assumes about the one below it."
-    prereq_ids: [cds-orientation]
-    resources:
-      - title: "Cloudflare Learning Center"
-        url: https://www.cloudflare.com/learning/
-        kind: doc
-      - title: "RFC 791: Internet Protocol"
-        url: https://datatracker.ietf.org/doc/html/rfc791
-        kind: rfc
-
-  - id: cds-shell-scripting
-    title: "Bash for Operators"
-    summary: "Write safe, idempotent shell scripts with strict mode, argument parsing, traps, and meaningful exit codes instead of one-off command chains."
-    prereq_ids: [cds-linux-fundamentals]
-    resources:
-      - title: "GNU Bash Reference Manual"
-        url: https://www.gnu.org/software/bash/manual/
-        kind: doc
-      - title: "Google Shell Style Guide"
-        url: https://google.github.io/styleguide/shellguide.html
-        kind: guide
-
-  - id: cds-linux-permissions
-    title: "Users, Permissions, ACLs & Capabilities"
-    summary: "Reason about ownership, modes, umask, ACLs, setuid bits, and Linux capabilities, then audit privilege escalation paths on a real host."
-    prereq_ids: [cds-linux-fundamentals]
-    unit_slugs: [linux-privesc-suid]
-    resources:
-      - title: "Linux Capabilities(7)"
-        url: https://man7.org/linux/man-pages/man7/capabilities.7.html
-        kind: doc
-      - title: "sudoers(5) Manual"
-        url: https://man7.org/linux/man-pages/man5/sudoers.5.html
-        kind: doc
-      - title: "Linux Permissions and umask"
-        url: https://man7.org/linux/man-pages/man1/umask.1p.html
-        kind: doc
-    best_practices:
-      - "Grant group membership or a narrow sudo rule instead of broad sudo ALL."
-      - "Audit setuid and file-capability binaries after every package change."
-      - "Prefer capabilities over setuid root for services that need one privilege."
-
-  - id: cds-processes-systemd
-    title: "Processes, Signals & systemd"
-    summary: "Inspect process trees, limits, and open files, then package long-running services as systemd units with restart policy and journal logging."
-    prereq_ids: [cds-linux-fundamentals]
-    resources:
-      - title: "systemd.service Manual"
-        url: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
-        kind: doc
-      - title: "ps(1) Manual"
-        url: https://man7.org/linux/man-pages/man1/ps.1.html
-        kind: doc
-
-  - id: cds-linux-storage-filesystems
-    title: "Disks, LVM, Filesystems & Mounts"
-    summary: "Partition and assemble storage with LVM, choose a filesystem, mount it persistently through fstab, and diagnose a full or read-only volume."
-    prereq_ids: [cds-linux-fundamentals]
-    resources:
-      - title: "lvm(8) Manual"
-        url: https://man7.org/linux/man-pages/man8/lvm.8.html
-        kind: doc
-      - title: "fstab(5) Manual"
-        url: https://man7.org/linux/man-pages/man5/fstab.5.html
-        kind: doc
-
-  - id: cds-linux-networking-tools
-    title: "Linux Networking, SSH & Host Firewall"
-    summary: "Use ip, ss, tcpdump, and conntrack to prove where traffic stops, then harden SSH, configure a host firewall, and add fail2ban before exposing a server."
-    prereq_ids: [cds-linux-fundamentals, cds-networking-basics]
-    unit_slugs: [ssh-ufw-fail2ban-hardening]
-    resources:
-      - title: "ip(8) Manual"
-        url: https://man7.org/linux/man-pages/man8/ip.8.html
-        kind: doc
-      - title: "Wireshark Documentation"
-        url: https://www.wireshark.org/docs/
-        kind: doc
-      - title: "OpenSSH Server Manual"
-        url: https://man.openbsd.org/sshd_config
-        kind: doc
-      - title: "UFW Documentation"
-        url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
-        kind: doc
-
-  - id: cds-routing-switching
-    title: "Routing, Switching & Route Selection"
-    summary: "Follow a packet across L2 and L3, apply longest-prefix match, and compare static, OSPF, and BGP behavior when a path changes."
-    prereq_ids: [cds-networking-basics]
-    unit_slugs: [cidr-longest-prefix-match, dijkstra-routing-table]
-    resources:
-      - title: "RFC 1812: Requirements for IPv4 Routers"
-        url: https://datatracker.ietf.org/doc/html/rfc1812
-        kind: rfc
-      - title: "RFC 4632: CIDR Address Assignment"
-        url: https://datatracker.ietf.org/doc/html/rfc4632
-        kind: rfc
-
-  - id: cds-tls-pki
-    title: "TLS, Certificates & PKI"
-    summary: "Explain the TLS handshake, build and validate a certificate chain, automate issuance and renewal, and decide when mutual TLS is worth the operational cost."
-    prereq_ids: [cds-networking-basics]
-    resources:
-      - title: "RFC 8446: TLS 1.3"
-        url: https://datatracker.ietf.org/doc/html/rfc8446
-        kind: rfc
-      - title: "Let's Encrypt Documentation"
-        url: https://letsencrypt.org/docs/
-        kind: doc
-
-  - id: cds-virtualization
-    title: "Virtualization, KVM & Cloud Instances"
-    summary: "Compare hypervisors and microVMs, launch and size a KVM guest, and connect the abstraction to the instance types and images a cloud provider sells."
-    prereq_ids: [cds-linux-fundamentals, cds-networking-basics]
-    resources:
-      - title: "KVM Documentation"
-        url: https://www.kernel.org/doc/html/latest/virt/kvm/index.html
-        kind: doc
-      - title: "libvirt Documentation"
-        url: https://libvirt.org/docs.html
-        kind: doc
-
-  - id: cds-python-operators
-    title: "Python for Operators"
-    summary: "Use the standard library, virtual environments, typed function signatures, and structured error handling to automate repetitive operational work."
-    prereq_ids: [cds-shell-scripting]
-    resources:
-      - title: "The Python Tutorial"
-        url: https://docs.python.org/3/tutorial/
-        kind: doc
-      - title: "PEP 8: Style Guide for Python Code"
-        url: https://peps.python.org/pep-0008/
-        kind: doc
-
-  - id: cds-container-fundamentals
-    title: "Namespaces, cgroups & Container Isolation"
-    summary: "Build a container by hand from namespaces, cgroups, pivot_root, and capabilities, then explain exactly what Docker and Podman add on top."
-    prereq_ids: [cds-virtualization, cds-linux-permissions, cds-processes-systemd]
-    resources:
-      - title: "namespaces(7) Manual"
-        url: https://man7.org/linux/man-pages/man7/namespaces.7.html
-        kind: doc
-      - title: "cgroups(7) Manual"
-        url: https://man7.org/linux/man-pages/man7/cgroups.7.html
-        kind: doc
-
-  - id: cds-go-operators
-    title: "Go Basics for Platform Tooling"
-    summary: "Read and extend small Go programs with modules, structs, interfaces, goroutines, and context cancellation, then ship a static CLI binary."
-    prereq_ids: [cds-python-operators]
-    resources:
-      - title: "A Tour of Go"
-        url: https://go.dev/tour/
-        kind: guide
-      - title: "Effective Go"
-        url: https://go.dev/doc/effective_go
-        kind: doc
-
-  - id: cds-apis-json-yaml
-    title: "REST APIs, JSON & YAML"
-    summary: "Consume and design HTTP APIs with correct methods, status codes, idempotency, and pagination, and validate JSON or YAML payloads against a schema."
-    prereq_ids: [cds-python-operators, cds-networking-basics]
-    resources:
-      - title: "RFC 9110: HTTP Semantics"
-        url: https://www.rfc-editor.org/rfc/rfc9110.html
-        kind: rfc
-      - title: "YAML 1.2.2 Specification"
-        url: https://yaml.org/spec/1.2.2/
-        kind: doc
-
-  - id: cds-testing-automation
-    title: "Testing & Automation Discipline"
-    summary: "Separate unit, integration, and end-to-end tests, use fixtures and fakes, and make a test suite fast and deterministic enough to gate every change."
-    prereq_ids: [cds-python-operators, cds-git-collaboration]
-    resources:
-      - title: "pytest Documentation"
-        url: https://docs.pytest.org/
-        kind: doc
-      - title: "The Practical Test Pyramid"
-        url: https://martinfowler.com/articles/practical-test-pyramid.html
-        kind: guide
-
-  - id: cds-vpc-subnets
-    title: "VPC/VNet Design, Subnets & Endpoints"
-    summary: "Plan a non-overlapping address space, split public and private subnets across availability zones, and reach managed services through private endpoints."
-    prereq_ids: [cds-routing-switching]
-    resources:
-      - title: "AWS VPC User Guide"
-        url: https://docs.aws.amazon.com/vpc/latest/userguide/
-        kind: doc
-      - title: "Google Cloud VPC Documentation"
-        url: https://cloud.google.com/vpc/docs
-        kind: doc
-    best_practices:
-      - "Allocate CIDRs from a documented IPAM plan with room for growth and peering."
-      - "Keep workloads in private subnets and expose only load balancers or gateways."
-      - "Spread subnets across at least three availability zones from day one."
-
-  - id: cds-cloud-routing-nat
-    title: "Cloud Route Tables, NAT & Private Egress"
-    summary: "Read route-table precedence, send private-subnet egress through NAT gateways or NAT instances, and recognize asymmetric routing before it breaks a firewall."
-    prereq_ids: [cds-vpc-subnets]
-    resources:
-      - title: "AWS VPC Route Tables"
-        url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
-        kind: doc
-      - title: "RFC 3022: Traditional NAT"
-        url: https://datatracker.ietf.org/doc/html/rfc3022
-        kind: rfc
-    best_practices:
-      - "Use one NAT gateway per AZ for production egress instead of a shared single point of failure."
-      - "Keep a explicit local route and document every propagated or static route."
-      - "Prefer VPC endpoints over NAT for high-volume traffic to managed services."
-
-  - id: cds-cloud-dns
-    title: "Cloud DNS, Zones & Split Horizon"
-    summary: "Delegate a domain, separate public and private hosted zones, and control resolution behavior with TTLs, routing policies, and DNSSEC."
-    prereq_ids: [cds-vpc-subnets, cds-networking-basics]
-    resources:
-      - title: "Amazon Route 53 Developer Guide"
-        url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/
-        kind: doc
-      - title: "RFC 1035: Domain Names"
-        url: https://datatracker.ietf.org/doc/html/rfc1035
-        kind: rfc
-
-  - id: cds-load-balancing
-    title: "Load Balancing, Health Checks & TLS Offload"
-    summary: "Choose L4 versus L7 load balancers, design health checks that detect real failure, and terminate or pass through TLS without breaking client identity."
-    prereq_ids: [cds-vpc-subnets, cds-tls-pki]
-    resources:
-      - title: "AWS Elastic Load Balancing User Guide"
-        url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/
-        kind: doc
-      - title: "NGINX HTTP Load Balancing"
-        url: https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/
-        kind: guide
-
-  - id: cds-cloud-firewalls
-    title: "Security Groups, NACLs & Default Deny"
-    summary: "Write stateful security-group rules and stateless subnet ACLs, log denied flows, and keep a default-deny posture that still lets operators debug."
-    prereq_ids: [cds-vpc-subnets, cds-linux-networking-tools]
-    resources:
-      - title: "AWS Security Groups"
-        url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
-        kind: doc
-      - title: "Azure Network Security Groups"
-        url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
-        kind: doc
-
-  - id: cds-hybrid-connectivity
-    title: "Hybrid Connectivity: VPN, Interconnect & BGP"
-    summary: "Connect on-premises networks to a cloud VPC with redundant IPsec VPN or dedicated circuits, exchange routes over BGP, and plan for MTU and failover."
-    prereq_ids: [cds-cloud-routing-nat, cds-tls-pki]
-    unit_slugs: [bgp-best-path-selection]
-    resources:
-      - title: "AWS VPC Connectivity Options"
-        url: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/
-        kind: guide
-      - title: "Azure ExpressRoute Documentation"
-        url: https://learn.microsoft.com/en-us/azure/expressroute/
-        kind: doc
-
-  - id: cds-docker-podman
-    title: "Docker & Podman in Practice"
-    summary: "Build, run, stop, and inspect containers, bind mounts and named volumes, user-defined networks, and rootless or daemonless execution."
-    prereq_ids: [cds-container-fundamentals]
-    resources:
-      - title: "Docker Get Started"
-        url: https://docs.docker.com/get-started/
-        kind: doc
-      - title: "Podman Documentation"
-        url: https://docs.podman.io/
-        kind: doc
-
-  - id: cds-container-images
-    title: "Dockerfiles & Image Security"
-    summary: "Write multi-stage, layer-cached Dockerfiles with non-root users, pinned bases, and a minimal runtime, and explain why image size is a security property."
-    prereq_ids: [cds-docker-podman]
-    resources:
-      - title: "Docker Build Best Practices"
-        url: https://docs.docker.com/build/building/best-practices/
-        kind: guide
-      - title: "OCI Image Format Specification"
-        url: https://github.com/opencontainers/image-spec
-        kind: doc
-    best_practices:
-      - "Pin base images by digest and rebuild on a schedule for patched bases."
-      - "Run as a non-root UID with a read-only root filesystem where possible."
-      - "Keep build tools out of the runtime stage and copy only the artifact."
-      - "Never bake secrets into layers; they remain recoverable from image history."
-
-  - id: cds-registries
-    title: "OCI Registries, Tagging & Retention"
-    summary: "Push and pull OCI artifacts, authenticate workloads without long-lived passwords, enforce immutable tags, and set retention that matches rollback needs."
-    prereq_ids: [cds-container-images]
-    resources:
-      - title: "CNCF Distribution Registry"
-        url: https://distribution.github.io/distribution/
-        kind: doc
-      - title: "Docker Registry Documentation"
-        url: https://distribution.github.io/distribution/
-        kind: doc
-
-  - id: cds-compose
-    title: "Compose & Multi-Service Local Stacks"
-    summary: "Model a web, database, and cache stack in Compose with health checks, named volumes, and an isolated network, then reproduce it on a clean machine."
-    prereq_ids: [cds-docker-podman, cds-container-images]
-    unit_slugs: [nginx-php-mariadb-stack]
-    resources:
-      - title: "Docker Compose Documentation"
-        url: https://docs.docker.com/compose/
-        kind: doc
-      - title: "Compose Specification"
-        url: https://compose-spec.io/
-        kind: doc
-      - title: "Nginx Documentation"
-        url: https://nginx.org/en/docs/
-        kind: doc
-      - title: "MariaDB Documentation"
-        url: https://mariadb.com/kb/en/documentation/
-        kind: doc
-
-  - id: cds-k8s-architecture
-    title: "Kubernetes Architecture & Reconciliation"
-    summary: "Follow a manifest from API server admission through etcd, controllers, scheduler, and kubelet, and explain the reconciliation loop that keeps desired state true."
-    prereq_ids: [cds-container-fundamentals, cds-docker-podman, cds-networking-basics, cds-apis-json-yaml]
-    resources:
-      - title: "Kubernetes Architecture"
-        url: https://kubernetes.io/docs/concepts/architecture/
-        kind: doc
-      - title: "Kubernetes Components"
-        url: https://kubernetes.io/docs/concepts/overview/components/
-        kind: doc
-
-  - id: cds-k8s-workloads
-    title: "Pods, Deployments, StatefulSets & Jobs"
-    summary: "Choose the right workload controller, configure probes and resource requests, and perform a rolling update that actually waits for readiness."
-    prereq_ids: [cds-k8s-architecture]
-    resources:
-      - title: "Kubernetes Workloads"
-        url: https://kubernetes.io/docs/concepts/workloads/
-        kind: doc
-      - title: "Deployments"
-        url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-        kind: doc
-    best_practices:
-      - "Set requests and limits from measured usage, not guesses."
-      - "Use readiness probes for traffic and liveness probes only for deadlock recovery."
-      - "Give multi-replica services a PodDisruptionBudget; never block all voluntary evictions for a single replica."
-
-  - id: cds-managed-kubernetes
-    title: "Managed Kubernetes: EKS, GKE & AKS"
-    summary: "Run a managed control plane with node pools, workload identity, autoscaling, and controlled upgrades, and know which operational burdens the provider owns."
-    prereq_ids: [cds-k8s-workloads, cds-cloud-identity, cds-vpc-subnets]
-    resources:
-      - title: "Amazon EKS User Guide"
-        url: https://docs.aws.amazon.com/eks/latest/userguide/
-        kind: doc
-      - title: "Google Kubernetes Engine Documentation"
-        url: https://cloud.google.com/kubernetes-engine/docs
-        kind: doc
-
-  - id: cds-k8s-services-ingress
-    title: "Services, Ingress & Gateway API"
-    summary: "Expose workloads with ClusterIP, NodePort, or LoadBalancer services, then route external traffic with Gateway API; use Ingress only for legacy compatibility and plan migration."
-    prereq_ids: [cds-k8s-workloads, cds-networking-basics]
-    resources:
-      - title: "Kubernetes Services"
-        url: https://kubernetes.io/docs/concepts/services-networking/service/
-        kind: doc
-      - title: "Kubernetes Gateway API"
-        url: https://gateway-api.sigs.k8s.io/
-        kind: doc
-
-  - id: cds-k8s-config-secrets
-    title: "ConfigMaps & Secrets"
-    summary: "Separate configuration from images with ConfigMaps and Secrets, mount them as files when hot reload matters, and avoid leaking values through env dumps or logs."
-    prereq_ids: [cds-k8s-workloads]
-    resources:
-      - title: "Kubernetes ConfigMaps"
-        url: https://kubernetes.io/docs/concepts/configuration/configmap/
-        kind: doc
-      - title: "Kubernetes Secrets"
-        url: https://kubernetes.io/docs/concepts/configuration/secret/
-        kind: doc
-    best_practices:
-      - "Enable encryption at rest for Secrets in etcd and restrict get/list/watch."
-      - "Prefer file mounts or an external secret operator over plain environment variables."
-      - "Treat a committed Secret manifest as compromised even after deletion."
-
-  - id: cds-k8s-storage
-    title: "Volumes, PV/PVC & CSI Drivers"
-    summary: "Distinguish ephemeral volumes from persistent claims, choose access modes, and use CSI storage classes and snapshots for stateful workloads."
-    prereq_ids: [cds-k8s-workloads, cds-linux-storage-filesystems]
-    resources:
-      - title: "Persistent Volumes"
-        url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
-        kind: doc
-      - title: "Storage Classes"
-        url: https://kubernetes.io/docs/concepts/storage/storage-classes/
-        kind: doc
-
-  - id: cds-k8s-scheduling
-    title: "Scheduling, Affinity & Disruption"
-    summary: "Steer pods with node selectors, affinity, taints, and topology spread, and protect availability with priority classes and disruption budgets."
-    prereq_ids: [cds-k8s-workloads]
-    resources:
-      - title: "Kubernetes Scheduler"
-        url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
-        kind: doc
-      - title: "Assigning Pods to Nodes"
-        url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
-        kind: doc
-
-  - id: cds-k8s-autoscaling
-    title: "HPA, VPA, Karpenter & Event-Driven Autoscaling"
-    summary: "Scale pods from real metrics with the HPA, right-size requests with the VPA, add nodes with Karpenter, and scale event-driven work with KEDA."
-    prereq_ids: [cds-k8s-scheduling]
-    resources:
-      - title: "Horizontal Pod Autoscaling"
-        url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
-        kind: doc
-      - title: "Karpenter Documentation"
-        url: https://karpenter.sh/docs/
-        kind: doc
-
-  - id: cds-k8s-rbac
-    title: "RBAC, Service Accounts & Authorization"
-    summary: "Model Roles, ClusterRoles, and bindings, scope service accounts per workload, and verify permissions with impersonation instead of granting broad access."
-    prereq_ids: [cds-k8s-architecture]
-    resources:
-      - title: "Kubernetes RBAC"
-        url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
-        kind: doc
-      - title: "Kubernetes Authorization Overview"
-        url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
-        kind: doc
-
-  - id: cds-k8s-network-policy
-    title: "NetworkPolicy & Workload Segmentation"
-    summary: "Apply default-deny ingress and egress per namespace, allow only labeled flows plus DNS, and confirm enforcement in the actual CNI dataplane."
-    prereq_ids: [cds-k8s-services-ingress, cds-linux-networking-tools]
-    resources:
-      - title: "Kubernetes Network Policies"
-        url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
-        kind: doc
-      - title: "Cilium Network Policy"
-        url: https://docs.cilium.io/en/stable/security/policy/
-        kind: doc
-
-  - id: cds-k8s-cluster-lifecycle
-    title: "kubeadm, etcd Backup, Upgrades & Certificate Rotation"
-    summary: "Build and upgrade a self-managed control plane, snapshot and restore etcd, rotate certificates, and respect version-skew limits during maintenance."
-    prereq_ids: [cds-k8s-architecture, cds-k8s-rbac, cds-backup-restore]
-    resources:
-      - title: "kubeadm Documentation"
-        url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/
-        kind: doc
-      - title: "Operating etcd for Kubernetes"
-        url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
-        kind: doc
-
-  - id: cds-k8s-troubleshooting
-    title: "Kubernetes Troubleshooting & Debugging"
-    summary: "Diagnose CrashLoopBackOff, pending pods, failed probes, DNS, and service routing with kubectl describe, events, logs, and ephemeral debug containers, then fix the manifest instead of patching a running pod."
-    prereq_ids: [cds-k8s-workloads, cds-k8s-services-ingress, cds-k8s-config-secrets, cds-k8s-storage]
-    resources:
-      - title: "Kubernetes Troubleshooting"
-        url: https://kubernetes.io/docs/tasks/debug/
-        kind: doc
-      - title: "Debugging Applications"
-        url: https://kubernetes.io/docs/tasks/debug/debug-application/
-        kind: doc
-
-  - id: cds-helm-kustomize
-    title: "Helm, Kustomize & Manifest Management"
-    summary: "Package reusable charts with Helm 4 values and schema validation, or compose environment overlays with Kustomize, and keep ownership clear between platform and app teams."
-    prereq_ids: [cds-k8s-workloads, cds-git-collaboration]
-    resources:
-      - title: "Helm Documentation"
-        url: https://helm.sh/docs/
-        kind: doc
-      - title: "Kustomize with kubectl"
-        url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
-        kind: doc
-
-  - id: cds-cloud-compute
-    title: "Cloud Compute: Instances, Images & Spot"
-    summary: "Pick instance families for CPU, memory, or I/O, bootstrap with user data and golden images, and use cloud Spot capacity for interruption-tolerant work."
-    prereq_ids: [cds-vpc-subnets, cds-virtualization, cds-cloud-identity]
-    resources:
-      - title: "Amazon EC2 Documentation"
-        url: https://docs.aws.amazon.com/ec2/
-        kind: doc
-      - title: "Google Compute Engine Documentation"
-        url: https://cloud.google.com/compute/docs
-        kind: doc
-
-  - id: cds-serverless-events
-    title: "Serverless, Queues & Event-Driven Design"
-    summary: "Choose functions, queues, topics, and event buses for asynchronous work, then handle retries, dead-letter queues, idempotency, and cold-start budgets."
-    prereq_ids: [cds-cloud-compute, cds-cloud-identity]
-    resources:
-      - title: "AWS Lambda Developer Guide"
-        url: https://docs.aws.amazon.com/lambda/latest/dg/
-        kind: doc
-      - title: "Amazon EventBridge User Guide"
-        url: https://docs.aws.amazon.com/eventbridge/latest/userguide/
-        kind: doc
-
-  - id: cds-cloud-storage
-    title: "Object, Block & File Storage"
-    summary: "Match object, block, and shared-file storage to access patterns, then apply versioning, lifecycle rules, and encryption to control durability and cost."
-    prereq_ids: [cds-cloud-compute]
-    resources:
-      - title: "Amazon S3 Documentation"
-        url: https://docs.aws.amazon.com/s3/
-        kind: doc
-      - title: "Google Cloud Storage Documentation"
-        url: https://cloud.google.com/storage/docs
-        kind: doc
-
-  - id: cds-cloud-identity
-    title: "Cloud Identity, Tenants & Federation"
-    summary: "Structure accounts, projects, and subscriptions, federate workforce login through OIDC or SAML, and give workloads short-lived identity instead of static keys."
-    prereq_ids: [cds-vpc-subnets]
-    resources:
-      - title: "AWS IAM User Guide"
-        url: https://docs.aws.amazon.com/IAM/latest/UserGuide/
-        kind: doc
-      - title: "Google Cloud IAM Documentation"
-        url: https://cloud.google.com/iam/docs
-        kind: doc
-
-  - id: cds-cloud-databases
-    title: "Managed Databases & Data Services"
-    summary: "Run a managed relational database with backups, read replicas, and failover, and know when a key-value, document, or queue service fits better than PostgreSQL."
-    prereq_ids: [cds-cloud-storage, cds-vpc-subnets]
-    resources:
-      - title: "Amazon RDS Documentation"
-        url: https://docs.aws.amazon.com/rds/
-        kind: doc
-      - title: "Cloud SQL Documentation"
-        url: https://cloud.google.com/sql/docs
-        kind: doc
-
-  - id: cds-iam-least-privilege
-    title: "IAM Least Privilege & Workload Identity"
-    summary: "Read policy evaluation logic, constrain permissions with boundaries and conditions, and bind Kubernetes service accounts to cloud roles without stored credentials."
-    prereq_ids: [cds-cloud-identity]
-    resources:
-      - title: "AWS IAM Best Practices"
-        url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
-        kind: guide
-      - title: "Using IAM Securely"
-        url: https://cloud.google.com/iam/docs/using-iam-securely
-        kind: guide
-    best_practices:
-      - "Start from deny and add the smallest action set on the narrowest resource ARN."
-      - "Use permission boundaries or organization policies to cap delegated admin."
-      - "Prefer workload identity federation over exported access keys."
-      - "Review unused permissions and last-accessed data on a fixed schedule."
-
-  - id: cds-cloud-governance
-    title: "Multi-Account Governance & Landing Zones"
-    summary: "Separate accounts or subscriptions by environment and ownership, enforce guardrails with organizations, SCPs, and policy, and centralize logs and billing."
-    prereq_ids: [cds-cloud-identity, cds-iam-least-privilege]
-    resources:
-      - title: "AWS Organizations User Guide"
-        url: https://docs.aws.amazon.com/organizations/latest/userguide/
-        kind: doc
-      - title: "Azure Landing Zones"
-        url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/
-        kind: guide
-
-  - id: cds-cloud-cost-awareness
-    title: "Cloud Pricing & Cost Awareness"
-    summary: "Read the pricing dimensions for compute, storage, and data transfer, tag every resource, and set budgets and alerts before the first surprise invoice."
-    prereq_ids: [cds-cloud-compute, cds-cloud-storage]
-    resources:
-      - title: "Well-Architected Cost Optimization Pillar"
-        url: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html
-        kind: guide
-      - title: "Google Cloud Cost Optimization"
-        url: https://cloud.google.com/architecture/framework/cost-optimization
-        kind: guide
-
-  - id: cds-multicloud
-    title: "Multi-Cloud Trade-offs & Portability"
-    summary: "Compare multi-cloud, hybrid, and single-provider strategies on identity, data gravity, egress, and operational overhead, and decide what is genuinely portable."
-    prereq_ids: [cds-cloud-compute, cds-cloud-identity, cds-cloud-databases]
-    resources:
-      - title: "CNCF Cloud Native Landscape"
-        url: https://landscape.cncf.io/
-        kind: doc
-      - title: "Azure Compute Decision Tree"
-        url: https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree
-        kind: guide
-
-  - id: cds-iac-concepts
-    title: "Infrastructure as Code Principles"
-    summary: "Contrast declarative desired state with imperative scripts, explain idempotency and plan-before-apply, and place infrastructure code under the same review as application code."
-    prereq_ids: [cds-cloud-compute, cds-git-collaboration, cds-apis-json-yaml]
-    resources:
-      - title: "Terraform Introduction"
-        url: https://developer.hashicorp.com/terraform/intro
-        kind: guide
-      - title: "OpenTofu Documentation"
-        url: https://opentofu.org/docs/
-        kind: doc
-
-  - id: cds-terraform-fundamentals
-    title: "Terraform: HCL, Providers & Plan/Apply"
-    summary: "Write HCL with providers, resources, variables, locals, and outputs, then read a plan critically before applying it to a real account."
-    prereq_ids: [cds-iac-concepts]
-    resources:
-      - title: "Terraform Tutorials"
-        url: https://developer.hashicorp.com/terraform/tutorials
-        kind: guide
-      - title: "Terraform Language Documentation"
-        url: https://developer.hashicorp.com/terraform/language
-        kind: doc
-
-  - id: cds-terraform-state
-    title: "Terraform State, Locking & Imports"
-    summary: "Move state to an encrypted remote backend with locking, split it along blast-radius boundaries, and import or move existing resources without recreating them."
-    prereq_ids: [cds-terraform-fundamentals]
-    resources:
-      - title: "Terraform State"
-        url: https://developer.hashicorp.com/terraform/language/state
-        kind: doc
-      - title: "Remote State Backends"
-        url: https://developer.hashicorp.com/terraform/language/state/remote
-        kind: doc
-    best_practices:
-      - "Never commit state or plan files; they contain secrets and full resource attributes."
-      - "Use one state per environment and per failure domain, not one state for everything."
-      - "Require locking and versioning on the state bucket before the first apply."
-      - "Inspect every plan that proposes destroy or replace on a stateful resource."
-
-  - id: cds-terraform-modules
-    title: "Terraform Modules & Composition"
-    summary: "Extract reusable modules with clear inputs and outputs, version them, test examples in isolation, and avoid hidden coupling between root modules."
-    prereq_ids: [cds-terraform-state]
-    resources:
-      - title: "Terraform Modules"
-        url: https://developer.hashicorp.com/terraform/language/modules
-        kind: doc
-      - title: "Developing Terraform Modules"
-        url: https://developer.hashicorp.com/terraform/language/modules/develop
-        kind: doc
-
-  - id: cds-ansible
-    title: "Ansible: Inventory, Playbooks & Roles"
-    summary: "Automate host configuration with inventories, idempotent modules, roles, handlers, and vault-encrypted variables, then verify with check mode."
-    prereq_ids: [cds-iac-concepts, cds-linux-networking-tools]
-    resources:
-      - title: "Ansible Playbook Guide"
-        url: https://docs.ansible.com/ansible/latest/playbook_guide/
-        kind: doc
-      - title: "Ansible Inventory Guide"
-        url: https://docs.ansible.com/ansible/latest/inventory_guide/
-        kind: doc
-
-  - id: cds-config-drift
-    title: "Configuration Drift & Reconciliation"
-    summary: "Detect drift with refreshed plans and check-mode runs, distinguish intentional hotfixes from unaudited change, and route every correction back through code."
-    prereq_ids: [cds-gitops, cds-terraform-modules]
-    resources:
-      - title: "terraform plan"
-        url: https://developer.hashicorp.com/terraform/cli/commands/plan
-        kind: doc
-      - title: "Ansible Check Mode"
-        url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
-        kind: doc
-
-  - id: cds-policy-as-code
-    title: "Policy as Code: OPA, Rego & Kyverno"
-    summary: "Encode guardrails as testable policies, evaluate them in CI before apply and at admission time, and keep policy exceptions narrow and expiring."
-    prereq_ids: [cds-terraform-modules, cds-iam-least-privilege]
-    resources:
-      - title: "Open Policy Agent Documentation"
-        url: https://www.openpolicyagent.org/docs/latest/
-        kind: doc
-      - title: "Kyverno Policy Documentation"
-        url: https://kyverno.io/docs/
-        kind: doc
-
-  - id: cds-gitops
-    title: "GitOps with Argo CD & Flux"
-    summary: "Make Git the source of truth for cluster state, run a reconciler that continuously converges drift, and separate application promotion from infrastructure provisioning."
-    prereq_ids: [cds-k8s-workloads, cds-helm-kustomize, cds-git-collaboration]
-    resources:
-      - title: "OpenGitOps Principles"
-        url: https://opengitops.dev/
-        kind: guide
-      - title: "Argo CD Documentation"
-        url: https://argo-cd.readthedocs.io/en/stable/
-        kind: doc
-    best_practices:
-      - "One repository layout per environment, with promotion by commit or tag, not manual edits."
-      - "Keep cluster credentials out of Git and bootstrap the reconciler with workload identity."
-      - "Alert on reconciliation failures and out-of-sync duration, not just sync status."
-
-  - id: cds-ci-pipelines
-    title: "CI Pipelines: Build, Test & Cache"
-    summary: "Design a pipeline with fast feedback stages, dependency caching, matrix builds, and artifact handoff, and keep secrets out of logs and fork builds."
-    prereq_ids: [cds-git-collaboration, cds-testing-automation]
-    resources:
-      - title: "GitHub Actions Documentation"
-        url: https://docs.github.com/en/actions
-        kind: doc
-      - title: "GitLab CI/CD Documentation"
-        url: https://docs.gitlab.com/ee/ci/
-        kind: doc
-
-  - id: cds-build-artifacts
-    title: "Artifact Management & Reproducible Builds"
-    summary: "Produce immutable versioned artifacts with attached metadata, promote the same digest across environments, and make builds reproducible from a clean checkout."
-    prereq_ids: [cds-ci-pipelines, cds-container-images, cds-registries]
-    resources:
-      - title: "ORAS Artifact Registry"
-        url: https://oras.land/docs/
-        kind: doc
-      - title: "Reproducible Builds"
-        url: https://reproducible-builds.org/
-        kind: guide
-
-  - id: cds-supply-chain-security
-    title: "Supply Chain: SBOM, Provenance & Signing"
-    summary: "Generate an SBOM per build, scan dependencies and images for known CVEs, record SLSA provenance, sign with Sigstore, and verify signatures before anything reaches a cluster."
-    prereq_ids: [cds-build-artifacts, cds-container-images]
-    resources:
-      - title: "SLSA Supply Chain Levels"
-        url: https://slsa.dev/
-        kind: doc
-      - title: "Sigstore Documentation"
-        url: https://docs.sigstore.dev/
-        kind: doc
-
-  - id: cds-cd-deployment
-    title: "Continuous Deployment & Environments"
-    summary: "Promote verified artifacts through dev, staging, and production with explicit approvals, environment-scoped credentials, and automated rollback hooks."
-    prereq_ids: [cds-build-artifacts, cds-gitops]
-    resources:
-      - title: "Flux Documentation"
-        url: https://fluxcd.io/flux/
-        kind: doc
-      - title: "Continuous Delivery"
-        url: https://continuousdelivery.com/
-        kind: guide
-
-  - id: cds-deployment-strategies
-    title: "Blue/Green, Canary & Progressive Delivery"
-    summary: "Shift traffic gradually with canary or blue/green releases, define success metrics and abort conditions, and keep the previous version runnable for instant rollback."
-    prereq_ids: [cds-cd-deployment, cds-load-balancing]
-    resources:
-      - title: "Flagger Documentation"
-        url: https://docs.flagger.app/
-        kind: doc
-      - title: "Argo Rollouts Documentation"
-        url: https://argo-rollouts.readthedocs.io/
-        kind: doc
-    best_practices:
-      - "Gate promotion on error rate and latency from real traffic, not pod health alone."
-      - "Keep database changes backward compatible so two versions can run at once."
-      - "Automate rollback and rehearse it before the first canary in production."
-
-  - id: cds-release-engineering
-    title: "Release Engineering & DORA Metrics"
-    summary: "Run versioning, changelogs, and release trains that match deployment frequency, and measure lead time, change failure rate, and time to restore."
-    prereq_ids: [cds-deployment-strategies, cds-gitops]
-    resources:
-      - title: "DORA Research Program"
-        url: https://dora.dev/
-        kind: guide
-      - title: "Google Cloud DevOps Architecture"
-        url: https://cloud.google.com/architecture/devops
-        kind: guide
-
-  - id: cds-observability-fundamentals
-    title: "Observability: Metrics, Logs & Traces"
-    summary: "Instrument a service so unknown failures can be diagnosed from telemetry, and reason about correlation, cardinality, and the cost of every signal."
-    prereq_ids: [cds-processes-systemd, cds-linux-networking-tools, cds-apis-json-yaml]
-    resources:
-      - title: "OpenTelemetry Observability Primer"
-        url: https://opentelemetry.io/docs/concepts/observability-primer/
-        kind: doc
-      - title: "Monitoring Distributed Systems"
-        url: https://sre.google/sre-book/monitoring-distributed-systems/
-        kind: guide
-
-  - id: cds-metrics-prometheus
-    title: "Prometheus, Exporters & PromQL"
-    summary: "Scrape application and infrastructure metrics, write PromQL for rates and percentiles, and control label cardinality and retention deliberately."
-    prereq_ids: [cds-observability-fundamentals]
-    resources:
-      - title: "Prometheus Overview"
-        url: https://prometheus.io/docs/introduction/overview/
-        kind: doc
-      - title: "Prometheus Metric Naming"
-        url: https://prometheus.io/docs/practices/naming/
-        kind: guide
-
-  - id: cds-logging
-    title: "Structured Logging & Log Pipelines"
-    summary: "Emit structured JSON logs with stable fields and correlation IDs, ship them through an agent, and set retention and redaction that respect privacy."
-    prereq_ids: [cds-observability-fundamentals]
-    resources:
-      - title: "OpenTelemetry Logs"
-        url: https://opentelemetry.io/docs/concepts/signals/logs/
-        kind: doc
-      - title: "Fluent Bit Documentation"
-        url: https://docs.fluentbit.io/manual
-        kind: doc
-
-  - id: cds-tracing-otel
-    title: "Distributed Tracing & OpenTelemetry"
-    summary: "Propagate trace context across services, add spans around meaningful work, and sample enough traffic to explain latency without storing every request."
-    prereq_ids: [cds-observability-fundamentals, cds-apis-json-yaml]
-    resources:
-      - title: "OpenTelemetry Traces"
-        url: https://opentelemetry.io/docs/concepts/signals/traces/
-        kind: doc
-      - title: "W3C Trace Context"
-        url: https://www.w3.org/TR/trace-context/
-        kind: doc
-
-  - id: cds-dashboards-grafana
-    title: "Dashboards & the Four Golden Signals"
-    summary: "Build dashboards that answer latency, traffic, errors, and saturation at a glance, with variables and drilldowns that lead to the next question."
-    prereq_ids: [cds-metrics-prometheus, cds-logging]
-    resources:
-      - title: "Grafana Documentation"
-        url: https://grafana.com/docs/grafana/latest/
-        kind: doc
-      - title: "Grafana Dashboard Best Practices"
-        url: https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/
-        kind: guide
-
-  - id: cds-alerting
-    title: "Alert Design, Routing & Runbooks"
-    summary: "Alert on user-visible symptoms with actionable thresholds, route by severity and ownership, and attach a runbook link that shortens the first five minutes."
-    prereq_ids: [cds-metrics-prometheus, cds-dashboards-grafana]
-    resources:
-      - title: "Alerting on SLOs"
-        url: https://sre.google/workbook/alerting-on-slos/
-        kind: guide
-      - title: "Prometheus Alerting"
-        url: https://prometheus.io/docs/alerting/latest/overview/
-        kind: doc
-
-  - id: cds-slo-sli
-    title: "SLIs, SLOs & Error Budgets"
-    summary: "Define SLIs from real user journeys, set SLO targets with error budgets, and use burn-rate policy to trade release speed against reliability."
-    prereq_ids: [cds-metrics-prometheus, cds-alerting]
-    resources:
-      - title: "Service Level Objectives"
-        url: https://sre.google/sre-book/service-level-objectives/
-        kind: guide
-      - title: "Implementing SLOs"
-        url: https://sre.google/workbook/implementing-slos/
-        kind: guide
-    best_practices:
-      - "Measure SLIs at the edge users experience, not inside a single service."
-      - "Keep the number of SLOs small and tie each one to a product decision."
-      - "Treat budget exhaustion as a release freeze trigger, agreed before incidents."
-
-  - id: cds-capacity-performance
-    title: "Capacity Planning & Load Testing"
-    summary: "Baseline normal load, find saturation points with load tests, model queueing and headroom, and forecast when current capacity stops meeting the SLO."
-    prereq_ids: [cds-metrics-prometheus, cds-k8s-autoscaling, cds-cloud-cost-awareness]
-    resources:
-      - title: "Capacity Planning"
-        url: https://sre.google/workbook/managing-load/
-        kind: guide
-      - title: "Handling Overload"
-        url: https://sre.google/sre-book/handling-overload/
-        kind: guide
-
-  - id: cds-failure-domains
-    title: "Failure Domains & Blast Radius"
-    summary: "Map rack, zone, region, and dependency boundaries, then design each service so one domain failure degrades capacity rather than removing the product."
-    prereq_ids: [cds-k8s-architecture, cds-cloud-compute, cds-vpc-subnets]
-    resources:
-      - title: "AWS Reliability Pillar"
-        url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html
-        kind: guide
-      - title: "Azure Reliability Documentation"
-        url: https://learn.microsoft.com/en-us/azure/reliability/
-        kind: doc
-
-  - id: cds-redundancy-ha
-    title: "Redundancy, Quorum & Failover"
-    summary: "Choose active/active or active/passive per tier, avoid split-brain with quorum and fencing, and prove failover with controlled tests instead of diagrams."
-    prereq_ids: [cds-failure-domains, cds-load-balancing]
-    resources:
-      - title: "Google Cloud Reliability Framework"
-        url: https://cloud.google.com/architecture/framework/reliability
-        kind: guide
-      - title: "PostgreSQL High Availability"
-        url: https://www.postgresql.org/docs/current/high-availability.html
-        kind: doc
-
-  - id: cds-backup-restore
-    title: "Backups, Snapshots & Restore Drills"
-    summary: "Define RPO and RTO per data class, keep encrypted immutable copies off the primary failure domain, and time a real restore instead of trusting a green backup job."
-    prereq_ids: [cds-cloud-storage, cds-linux-storage-filesystems]
-    unit_slugs: [linux-backup-monitoring-troubleshooting]
-    resources:
-      - title: "restic Documentation"
-        url: https://restic.readthedocs.io/en/stable/
-        kind: doc
-      - title: "PostgreSQL Continuous Archiving"
-        url: https://www.postgresql.org/docs/current/continuous-archiving.html
-        kind: doc
-      - title: "Debian Administrator's Handbook"
-        url: https://debian-handbook.info/
-        kind: guide
-      - title: "systemd Journal Documentation"
-        url: https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
-        kind: doc
-
-  - id: cds-disaster-recovery
-    title: "Disaster Recovery & Failback"
-    summary: "Select a DR pattern from backup/restore through warm standby or multi-site, write the failover and failback runbook, and exercise it on a schedule."
-    prereq_ids: [cds-backup-restore, cds-failure-domains]
-    resources:
-      - title: "DR Scenarios Planning Guide"
-        url: https://cloud.google.com/architecture/dr-scenarios-planning-guide
-        kind: guide
-      - title: "Disaster Recovery Workloads on AWS"
-        url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html
-        kind: guide
-    best_practices:
-      - "Choose the DR tier from business RTO and RPO, not from the technology you like."
-      - "Keep DNS, identity, and secrets recovery inside the DR plan, not as an afterthought."
-      - "Test failback as rigorously as failover; half-migrated state causes most damage."
-
-  - id: cds-chaos-engineering
-    title: "Chaos Engineering & Game Days"
-    summary: "Run hypothesis-driven experiments with a defined steady state, limited blast radius, and abort conditions, and turn every surprise into a tracked fix."
-    prereq_ids: [cds-redundancy-ha, cds-observability-fundamentals]
-    resources:
-      - title: "Principles of Chaos Engineering"
-        url: https://principlesofchaos.org/
-        kind: guide
-      - title: "Chaos Mesh Documentation"
-        url: https://chaos-mesh.org/docs/
-        kind: doc
-
-  - id: cds-incident-command
-    title: "Incident Command & Communications"
-    summary: "Assign incident commander, operations, and communications roles, declare severity early, and update stakeholders on a fixed cadence until mitigation."
-    prereq_ids: [cds-alerting, cds-slo-sli]
-    resources:
-      - title: "Managing Incidents"
-        url: https://sre.google/sre-book/managing-incidents/
-        kind: guide
-      - title: "PagerDuty Incident Response"
-        url: https://response.pagerduty.com/
-        kind: guide
-
-  - id: cds-postmortems
-    title: "Blameless Postmortems & Learning"
-    summary: "Reconstruct the timeline from evidence, identify contributing factors rather than a single culprit, and close action items with owners and due dates."
-    prereq_ids: [cds-incident-command]
-    resources:
-      - title: "Postmortem Culture"
-        url: https://sre.google/sre-book/postmortem-culture/
-        kind: guide
-      - title: "Postmortem Documentation"
-        url: https://postmortems.pagerduty.com/
-        kind: guide
-
-  - id: cds-platform-engineering
-    title: "Platform Engineering & Product Thinking"
-    summary: "Treat the internal platform as a product with users, measure adoption and cognitive load, and staff a platform team with a mandate to reduce undifferentiated work."
-    prereq_ids: [cds-k8s-rbac, cds-gitops, cds-helm-kustomize]
-    resources:
-      - title: "Platform Engineering Community"
-        url: https://platformengineering.org/
-        kind: doc
-      - title: "Internal Developer Platform"
-        url: https://internaldeveloperplatform.org/
-        kind: guide
-
-  - id: cds-developer-portal
-    title: "Developer Portals & Service Catalogs"
-    summary: "Give teams a catalog with ownership, dependencies, runbooks, and scorecards, and integrate it with the systems that already hold the truth."
-    prereq_ids: [cds-platform-engineering]
-    resources:
-      - title: "What Is Backstage"
-        url: https://backstage.io/docs/overview/what-is-backstage
-        kind: doc
-      - title: "Team Topologies"
-        url: https://teamtopologies.com/
-        kind: guide
-
-  - id: cds-golden-paths
-    title: "Golden Paths & Paved Roads"
-    summary: "Publish a small number of opinionated service templates with sane defaults, security controls, and observability built in, plus a documented escape hatch."
-    prereq_ids: [cds-platform-engineering, cds-ci-pipelines, cds-helm-kustomize]
-    resources:
-      - title: "Backstage Software Templates"
-        url: https://backstage.io/docs/features/software-templates/
-        kind: doc
-      - title: "The Twelve-Factor App"
-        url: https://12factor.net/
-        kind: doc
-
-  - id: cds-self-service
-    title: "Self-Service Infrastructure & Guardrails"
-    summary: "Expose on-demand environments and databases through APIs or claims, with quotas, TTLs, and policy checks enforced behind the interface rather than by tickets."
-    prereq_ids: [cds-developer-portal, cds-golden-paths, cds-policy-as-code]
-    resources:
-      - title: "Crossplane Documentation"
-        url: https://docs.crossplane.io/
-        kind: doc
-      - title: "Kubernetes Custom Resources"
-        url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
-        kind: doc
-
-  - id: cds-multitenancy
-    title: "Multi-Tenancy & Isolation"
-    summary: "Separate tenants by namespace, cluster, or account according to trust level, and enforce quotas, network policy, and cost attribution at the chosen boundary."
-    prereq_ids: [cds-platform-engineering, cds-k8s-rbac, cds-k8s-network-policy]
-    resources:
-      - title: "Kubernetes Multi-Tenancy"
-        url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
-        kind: doc
-      - title: "Pod Security Standards"
-        url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
-        kind: doc
-    best_practices:
-      - "Pick the isolation boundary from the threat model, not from convenience."
-      - "Apply ResourceQuota and LimitRange to every tenant namespace."
-      - "Label every workload with tenant and owner for cost and incident routing."
-
-  - id: cds-secrets-management
-    title: "Secrets Management & Rotation"
-    summary: "Centralize secrets in a cloud secret manager, Vault, or OpenBao, issue short-lived dynamic credentials, sync them into workloads, and rotate on a schedule you can prove."
-    prereq_ids: [cds-k8s-config-secrets, cds-cloud-identity]
-    resources:
-      - title: "HashiCorp Vault Documentation"
-        url: https://developer.hashicorp.com/vault/docs
-        kind: doc
-      - title: "External Secrets Operator"
-        url: https://external-secrets.io/latest/
-        kind: doc
-
-  - id: cds-admission-control
-    title: "Admission Control & Policy Enforcement"
-    summary: "Block non-compliant workloads at admission with Kyverno, Gatekeeper, or Pod Security Admission, and test failure policy before enabling it cluster-wide."
-    prereq_ids: [cds-k8s-rbac, cds-policy-as-code, cds-supply-chain-security]
-    resources:
-      - title: "Kubernetes Admission Controllers"
-        url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
-        kind: doc
-      - title: "Kyverno Documentation"
-        url: https://kyverno.io/docs/
-        kind: doc
-
-  - id: cds-cis-benchmarks
-    title: "CIS Benchmarks & Host Hardening"
-    summary: "Apply CIS baselines to Linux hosts and Kubernetes components, scan on a schedule with kube-bench and image scanners, and document every justified deviation."
-    prereq_ids: [cds-linux-permissions, cds-k8s-architecture]
-    resources:
-      - title: "CIS Benchmarks"
-        url: https://www.cisecurity.org/cis-benchmarks
-        kind: doc
-      - title: "Kubernetes Security"
-        url: https://kubernetes.io/docs/concepts/security/
-        kind: doc
-
-  - id: cds-audit-compliance
-    title: "Audit Logging & Compliance as Code"
-    summary: "Enable control-plane and cloud audit logs with tamper-resistant retention, map controls to ISO 27001, SOC 2, or PCI DSS, and collect evidence automatically."
-    prereq_ids: [cds-cis-benchmarks, cds-policy-as-code]
-    resources:
-      - title: "Kubernetes Audit Logging"
-        url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
-        kind: doc
-      - title: "NIST SP 800-53 Controls"
-        url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
-        kind: guide
-
-  - id: cds-rightsizing
-    title: "Rightsizing Compute & Commitments"
-    summary: "Use utilization history and VPA recommendations to resize requests and instances, then cover steady baseline with savings plans or committed use rather than over-buying."
-    prereq_ids: [cds-cloud-cost-awareness, cds-metrics-prometheus]
-    resources:
-      - title: "FinOps Foundation Framework"
-        url: https://www.finops.org/framework/
-        kind: guide
-      - title: "Vertical Pod Autoscaler"
-        url: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
-        kind: doc
-
-  - id: cds-storage-classes
-    title: "Storage Tiers, IOPS & Lifecycle"
-    summary: "Match storage class and tier to access frequency and latency, apply lifecycle transitions and expiration, and watch the cost per gigabyte and per IOPS."
-    prereq_ids: [cds-cloud-storage, cds-k8s-storage, cds-cloud-cost-awareness]
-    resources:
-      - title: "Kubernetes Storage Classes"
-        url: https://kubernetes.io/docs/concepts/storage/storage-classes/
-        kind: doc
-      - title: "Amazon S3 Storage Classes"
-        url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
-        kind: doc
-
-  - id: cds-network-egress
-    title: "Network Egress & Data Transfer Cost"
-    summary: "Trace where bytes leave the VPC or region, replace avoidable egress with private endpoints, peering, or caching, and model transfer cost before architecture review."
-    prereq_ids: [cds-cloud-routing-nat, cds-cloud-cost-awareness, cds-hybrid-connectivity]
-    resources:
-      - title: "AWS VPC Pricing"
-        url: https://aws.amazon.com/ec2/pricing/on-demand/
-        kind: doc
-      - title: "Google Cloud Network Pricing"
-        url: https://cloud.google.com/vpc/network-pricing
-        kind: doc
-
-  - id: cds-finops
-    title: "FinOps: Allocation, Budgets & Unit Economics"
-    summary: "Allocate spend by team and service with tags and labels, forecast with budgets and anomaly alerts, and report cost per request or tenant to drive decisions."
-    prereq_ids: [cds-rightsizing, cds-storage-classes, cds-network-egress]
-    resources:
-      - title: "FinOps Framework"
-        url: https://www.finops.org/framework/
-        kind: guide
-      - title: "Google Cloud Budgets & Alerts"
-        url: https://cloud.google.com/billing/docs/how-to/budgets
-        kind: doc
-    best_practices:
-      - "Enforce mandatory cost tags at provisioning time, not by retroactive cleanup."
-      - "Review unit cost alongside uptime and latency in every service review."
-      - "Give each team a budget they can see and act on before finance escalates."
-
-  - id: cds-capstone-platform
-    title: "Capstone: Production-Grade Internal Platform"
-    summary: "Deliver a self-service platform with GitOps delivery, tenant isolation, secret injection, admission policy, observability, and an SLO-backed onboarding path."
-    prereq_ids: [cds-self-service, cds-multitenancy, cds-secrets-management, cds-admission-control, cds-slo-sli, cds-managed-kubernetes, cds-compose]
-    resources:
-      - title: "CNCF Platforms White Paper"
-        url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
-        kind: doc
-      - title: "The Twelve-Factor App"
-        url: https://12factor.net/
-        kind: doc
-
-  - id: cds-capstone-sre
-    title: "Capstone: SRE Incident & DR Exercise"
-    summary: "Operate a service under load, define its SLOs, inject failures, lead a simulated incident, restore from backup, and publish a blameless postmortem with fixes."
-    prereq_ids: [cds-slo-sli, cds-incident-command, cds-disaster-recovery, cds-chaos-engineering, cds-postmortems, cds-capacity-performance, cds-k8s-troubleshooting, cds-k8s-cluster-lifecycle, cds-tracing-otel]
-    resources:
-      - title: "The Site Reliability Workbook"
-        url: https://sre.google/workbook/table-of-contents/
-        kind: guide
-      - title: "DORA Research Program"
-        url: https://dora.dev/
-        kind: guide
-
-  - id: cds-capstone-architecture
-    title: "Capstone: Multi-Region Cloud Architecture"
-    summary: "Design and defend a hybrid, multi-region architecture covering identity, network segmentation, data residency, DR tiers, compliance evidence, and a cost model."
-    prereq_ids: [cds-multicloud, cds-hybrid-connectivity, cds-iam-least-privilege, cds-audit-compliance, cds-cloud-cost-awareness, cds-redundancy-ha, cds-serverless-events, cds-cloud-governance]
-    resources:
-      - title: "AWS Well-Architected Framework"
-        url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
-        kind: guide
-      - title: "Azure Well-Architected Framework"
-        url: https://learn.microsoft.com/en-us/azure/well-architected/
-        kind: guide
-
-  - id: cds-certifications
-    title: "Certification Map: AWS, Azure, GCP, CKA & Terraform"
-    summary: "Compare associate and professional cloud certifications, CKA/CKAD/CKS for Kubernetes, and Terraform or OpenTofu associate, then sequence exams around the work you already do."
-    prereq_ids: [cds-cloud-compute, cds-k8s-workloads, cds-terraform-fundamentals, cds-ci-pipelines]
-    resources:
-      - title: "Certified Kubernetes Administrator"
-        url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
-        kind: guide
-      - title: "AWS Certification"
-        url: https://aws.amazon.com/certification/
-        kind: guide
-
-  - id: cds-portfolio-interview
-    title: "Final Defense: Portfolio, Design Reviews & Interviews"
-    summary: "Package capstone repositories, architecture decision records, and postmortems into a portfolio, and rehearse trade-off and troubleshooting interviews aloud."
-    prereq_ids: [cds-capstone-platform, cds-capstone-sre, cds-capstone-architecture, cds-certifications]
-    resources:
-      - title: "Google SRE Books"
-        url: https://sre.google/books/
-        kind: guide
-      - title: "roadmap.sh: DevOps Roadmap"
-        url: https://roadmap.sh/devops
-        kind: doc
+- id: cds-orientation
+  title: Cloud, DevOps & SRE Career Map
+  summary: Map the three overlapping disciplines, the roles that combine them, and a study cadence that moves from a single
+    shell to operating a production platform.
+  prereq_ids: []
+  resources:
+  - title: 'roadmap.sh: DevOps Roadmap'
+    url: https://roadmap.sh/devops
+    kind: doc
+  - title: Google SRE Books
+    url: https://sre.google/books/
+    kind: guide
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Cloud, DevOps & SRE Career Map in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud, DevOps & SRE Career Map hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-lab-setup
+  title: 'Lab: Virtual Machines, kind/k3d & Cloud Sandbox'
+  summary: After Linux fundamentals, stand up local virtual machines, a kind or k3d cluster, and a budget-guarded cloud sandbox
+    so later exercises run against real infrastructure.
+  prereq_ids:
+  - cds-linux-fundamentals
+  resources:
+  - title: 'kind: Kubernetes in Docker'
+    url: https://kind.sigs.k8s.io/
+    kind: doc
+  - title: AWS Free Tier
+    url: https://aws.amazon.com/free/
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - 'Explain Lab: Virtual Machines, kind/k3d & Cloud Sandbox in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Lab: Virtual Machines, kind/k3d & Cloud Sandbox hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: cds-linux-fundamentals
+  title: Linux & Unix Fundamentals
+  summary: Work comfortably in the filesystem hierarchy, manage users and packages, read logs, and navigate a headless server
+    without a GUI.
+  prereq_ids:
+  - cds-orientation
+  resources:
+  - title: The Linux Command Line (Free Book)
+    url: https://linuxcommand.org/tlcl.php
+    kind: guide
+  - title: Linux Kernel Documentation
+    url: https://www.kernel.org/doc/html/latest/
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Linux & Unix Fundamentals in your own words and trace how it interacts with adjacent layers.
+  - Verify Linux & Unix Fundamentals hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-git-collaboration
+  title: Git, Review & Collaboration
+  summary: Branch, rebase, review, and recover work in Git, then apply commit conventions and pull-request hygiene that keep
+    shared history readable.
+  prereq_ids:
+  - cds-orientation
+  resources:
+  - title: Pro Git Book
+    url: https://git-scm.com/book/en/v2
+    kind: guide
+  - title: Conventional Commits
+    url: https://conventionalcommits.org/
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Git, Review & Collaboration in your own words and trace how it interacts with adjacent layers.
+  - Verify Git, Review & Collaboration hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-networking-basics
+  title: TCP/IP, Ports, DNS & HTTP
+  summary: Trace a request from name resolution through TCP handshake, TLS, and HTTP semantics, and explain what each layer
+    assumes about the one below it.
+  prereq_ids:
+  - cds-orientation
+  resources:
+  - title: Cloudflare Learning Center
+    url: https://www.cloudflare.com/learning/
+    kind: doc
+  - title: 'RFC 791: Internet Protocol'
+    url: https://datatracker.ietf.org/doc/html/rfc791
+    kind: rfc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain TCP/IP, Ports, DNS & HTTP in your own words and trace how it interacts with adjacent layers.
+  - Verify TCP/IP, Ports, DNS & HTTP hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-shell-scripting
+  title: Bash for Operators
+  summary: Write safe, idempotent shell scripts with strict mode, argument parsing, traps, and meaningful exit codes instead
+    of one-off command chains.
+  prereq_ids:
+  - cds-linux-fundamentals
+  resources:
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/
+    kind: doc
+  - title: Google Shell Style Guide
+    url: https://google.github.io/styleguide/shellguide.html
+    kind: guide
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Bash for Operators in your own words and trace how it interacts with adjacent layers.
+  - Verify Bash for Operators hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-linux-permissions
+  title: Users, Permissions, ACLs & Capabilities
+  summary: Reason about ownership, modes, umask, ACLs, setuid bits, and Linux capabilities, then audit privilege escalation
+    paths on a real host.
+  prereq_ids:
+  - cds-linux-fundamentals
+  unit_slugs:
+  - linux-privesc-suid
+  resources:
+  - title: Linux Capabilities(7)
+    url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+    kind: doc
+  - title: sudoers(5) Manual
+    url: https://man7.org/linux/man-pages/man5/sudoers.5.html
+    kind: doc
+  - title: Linux Permissions and umask
+    url: https://man7.org/linux/man-pages/man1/umask.1p.html
+    kind: doc
+  best_practices:
+  - Grant group membership or a narrow sudo rule instead of broad sudo ALL.
+  - Audit setuid and file-capability binaries after every package change.
+  - Prefer capabilities over setuid root for services that need one privilege.
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+- id: cds-processes-systemd
+  title: Processes, Signals & systemd
+  summary: Inspect process trees, limits, and open files, then package long-running services as systemd units with restart
+    policy and journal logging.
+  prereq_ids:
+  - cds-linux-fundamentals
+  resources:
+  - title: systemd.service Manual
+    url: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+    kind: doc
+  - title: ps(1) Manual
+    url: https://man7.org/linux/man-pages/man1/ps.1.html
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Processes, Signals & systemd in your own words and trace how it interacts with adjacent layers.
+  - Verify Processes, Signals & systemd hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - systemd-service-recovery
+- id: cds-linux-storage-filesystems
+  title: Disks, LVM, Filesystems & Mounts
+  summary: Partition and assemble storage with LVM, choose a filesystem, mount it persistently through fstab, and diagnose
+    a full or read-only volume.
+  prereq_ids:
+  - cds-linux-fundamentals
+  resources:
+  - title: lvm(8) Manual
+    url: https://man7.org/linux/man-pages/man8/lvm.8.html
+    kind: doc
+  - title: fstab(5) Manual
+    url: https://man7.org/linux/man-pages/man5/fstab.5.html
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Disks, LVM, Filesystems & Mounts in your own words and trace how it interacts with adjacent layers.
+  - Verify Disks, LVM, Filesystems & Mounts hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-linux-networking-tools
+  title: Linux Networking, SSH & Host Firewall
+  summary: Use ip, ss, tcpdump, and conntrack to prove where traffic stops, then harden SSH, configure a host firewall, and
+    add fail2ban before exposing a server.
+  prereq_ids:
+  - cds-linux-fundamentals
+  - cds-networking-basics
+  unit_slugs:
+  - ssh-ufw-fail2ban-hardening
+  resources:
+  - title: ip(8) Manual
+    url: https://man7.org/linux/man-pages/man8/ip.8.html
+    kind: doc
+  - title: Wireshark Documentation
+    url: https://www.wireshark.org/docs/
+    kind: doc
+  - title: OpenSSH Server Manual
+    url: https://man.openbsd.org/sshd_config
+    kind: doc
+  - title: UFW Documentation
+    url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Linux Networking, SSH & Host Firewall in your own words and trace how it interacts with adjacent layers.
+  - Verify Linux Networking, SSH & Host Firewall hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-routing-switching
+  title: Routing, Switching & Route Selection
+  summary: Follow a packet across L2 and L3, apply longest-prefix match, and compare static, OSPF, and BGP behavior when a
+    path changes.
+  prereq_ids:
+  - cds-networking-basics
+  unit_slugs:
+  - cidr-longest-prefix-match
+  - dijkstra-routing-table
+  - vlan-trunking-stp-repair
+  resources:
+  - title: 'RFC 1812: Requirements for IPv4 Routers'
+    url: https://datatracker.ietf.org/doc/html/rfc1812
+    kind: rfc
+  - title: 'RFC 4632: CIDR Address Assignment'
+    url: https://datatracker.ietf.org/doc/html/rfc4632
+    kind: rfc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Routing, Switching & Route Selection in your own words and trace how it interacts with adjacent layers.
+  - Verify Routing, Switching & Route Selection hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-tls-pki
+  title: TLS, Certificates & PKI
+  summary: Explain the TLS handshake, build and validate a certificate chain, automate issuance and renewal, and decide when
+    mutual TLS is worth the operational cost.
+  prereq_ids:
+  - cds-networking-basics
+  resources:
+  - title: 'RFC 8446: TLS 1.3'
+    url: https://datatracker.ietf.org/doc/html/rfc8446
+    kind: rfc
+  - title: Let's Encrypt Documentation
+    url: https://letsencrypt.org/docs/
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain TLS, Certificates & PKI in your own words and trace how it interacts with adjacent layers.
+  - Verify TLS, Certificates & PKI hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-virtualization
+  title: Virtualization, KVM & Cloud Instances
+  summary: Compare hypervisors and microVMs, launch and size a KVM guest, and connect the abstraction to the instance types
+    and images a cloud provider sells.
+  prereq_ids:
+  - cds-linux-fundamentals
+  - cds-networking-basics
+  resources:
+  - title: KVM Documentation
+    url: https://www.kernel.org/doc/html/latest/virt/kvm/index.html
+    kind: doc
+  - title: libvirt Documentation
+    url: https://libvirt.org/docs.html
+    kind: doc
+  phase: 'Phase 1: Linux, Shell & Networking Foundations'
+  best_practices:
+  - Explain Virtualization, KVM & Cloud Instances in your own words and trace how it interacts with adjacent layers.
+  - Verify Virtualization, KVM & Cloud Instances hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-python-operators
+  title: Python for Operators
+  summary: Use the standard library, virtual environments, typed function signatures, and structured error handling to automate
+    repetitive operational work.
+  prereq_ids:
+  - cds-shell-scripting
+  resources:
+  - title: The Python Tutorial
+    url: https://docs.python.org/3/tutorial/
+    kind: doc
+  - title: 'PEP 8: Style Guide for Python Code'
+    url: https://peps.python.org/pep-0008/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Python for Operators in your own words and trace how it interacts with adjacent layers.
+  - Verify Python for Operators hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-container-fundamentals
+  title: Namespaces, cgroups & Container Isolation
+  summary: Build a container by hand from namespaces, cgroups, pivot_root, and capabilities, then explain exactly what Docker
+    and Podman add on top.
+  prereq_ids:
+  - cds-virtualization
+  - cds-linux-permissions
+  - cds-processes-systemd
+  resources:
+  - title: namespaces(7) Manual
+    url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+    kind: doc
+  - title: cgroups(7) Manual
+    url: https://man7.org/linux/man-pages/man7/cgroups.7.html
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Namespaces, cgroups & Container Isolation in your own words and trace how it interacts with adjacent layers.
+  - Verify Namespaces, cgroups & Container Isolation hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-go-operators
+  title: Go Basics for Platform Tooling
+  summary: Read and extend small Go programs with modules, structs, interfaces, goroutines, and context cancellation, then
+    ship a static CLI binary.
+  prereq_ids:
+  - cds-python-operators
+  resources:
+  - title: A Tour of Go
+    url: https://go.dev/tour/
+    kind: guide
+  - title: Effective Go
+    url: https://go.dev/doc/effective_go
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Go Basics for Platform Tooling in your own words and trace how it interacts with adjacent layers.
+  - Verify Go Basics for Platform Tooling hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-apis-json-yaml
+  title: REST APIs, JSON & YAML
+  summary: Consume and design HTTP APIs with correct methods, status codes, idempotency, and pagination, and validate JSON
+    or YAML payloads against a schema.
+  prereq_ids:
+  - cds-python-operators
+  - cds-networking-basics
+  resources:
+  - title: 'RFC 9110: HTTP Semantics'
+    url: https://www.rfc-editor.org/rfc/rfc9110.html
+    kind: rfc
+  - title: YAML 1.2.2 Specification
+    url: https://yaml.org/spec/1.2.2/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain REST APIs, JSON & YAML in your own words and trace how it interacts with adjacent layers.
+  - Verify REST APIs, JSON & YAML hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-testing-automation
+  title: Testing & Automation Discipline
+  summary: Separate unit, integration, and end-to-end tests, use fixtures and fakes, and make a test suite fast and deterministic
+    enough to gate every change.
+  prereq_ids:
+  - cds-python-operators
+  - cds-git-collaboration
+  resources:
+  - title: pytest Documentation
+    url: https://docs.pytest.org/
+    kind: doc
+  - title: The Practical Test Pyramid
+    url: https://martinfowler.com/articles/practical-test-pyramid.html
+    kind: guide
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Testing & Automation Discipline in your own words and trace how it interacts with adjacent layers.
+  - Verify Testing & Automation Discipline hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-vpc-subnets
+  title: VPC/VNet Design, Subnets & Endpoints
+  summary: Plan a non-overlapping address space, split public and private subnets across availability zones, and reach managed
+    services through private endpoints.
+  prereq_ids:
+  - cds-routing-switching
+  resources:
+  - title: AWS VPC User Guide
+    url: https://docs.aws.amazon.com/vpc/latest/userguide/
+    kind: doc
+  - title: Google Cloud VPC Documentation
+    url: https://cloud.google.com/vpc/docs
+    kind: doc
+  best_practices:
+  - Allocate CIDRs from a documented IPAM plan with room for growth and peering.
+  - Keep workloads in private subnets and expose only load balancers or gateways.
+  - Spread subnets across at least three availability zones from day one.
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+- id: cds-cloud-routing-nat
+  title: Cloud Route Tables, NAT & Private Egress
+  summary: Read route-table precedence, send private-subnet egress through NAT gateways or NAT instances, and recognize asymmetric
+    routing before it breaks a firewall.
+  prereq_ids:
+  - cds-vpc-subnets
+  resources:
+  - title: AWS VPC Route Tables
+    url: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+    kind: doc
+  - title: 'RFC 3022: Traditional NAT'
+    url: https://datatracker.ietf.org/doc/html/rfc3022
+    kind: rfc
+  best_practices:
+  - Use one NAT gateway per AZ for production egress instead of a shared single point of failure.
+  - Keep a explicit local route and document every propagated or static route.
+  - Prefer VPC endpoints over NAT for high-volume traffic to managed services.
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+- id: cds-cloud-dns
+  title: Cloud DNS, Zones & Split Horizon
+  summary: Delegate a domain, separate public and private hosted zones, and control resolution behavior with TTLs, routing
+    policies, and DNSSEC.
+  prereq_ids:
+  - cds-vpc-subnets
+  - cds-networking-basics
+  resources:
+  - title: Amazon Route 53 Developer Guide
+    url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/
+    kind: doc
+  - title: 'RFC 1035: Domain Names'
+    url: https://datatracker.ietf.org/doc/html/rfc1035
+    kind: rfc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Cloud DNS, Zones & Split Horizon in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud DNS, Zones & Split Horizon hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-load-balancing
+  title: Load Balancing, Health Checks & TLS Offload
+  summary: Choose L4 versus L7 load balancers, design health checks that detect real failure, and terminate or pass through
+    TLS without breaking client identity.
+  prereq_ids:
+  - cds-vpc-subnets
+  - cds-tls-pki
+  resources:
+  - title: AWS Elastic Load Balancing User Guide
+    url: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/
+    kind: doc
+  - title: NGINX HTTP Load Balancing
+    url: https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/
+    kind: guide
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Load Balancing, Health Checks & TLS Offload in your own words and trace how it interacts with adjacent layers.
+  - Verify Load Balancing, Health Checks & TLS Offload hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-cloud-firewalls
+  title: Security Groups, NACLs & Default Deny
+  summary: Write stateful security-group rules and stateless subnet ACLs, log denied flows, and keep a default-deny posture
+    that still lets operators debug.
+  prereq_ids:
+  - cds-vpc-subnets
+  - cds-linux-networking-tools
+  resources:
+  - title: AWS Security Groups
+    url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+    kind: doc
+  - title: Azure Network Security Groups
+    url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Security Groups, NACLs & Default Deny in your own words and trace how it interacts with adjacent layers.
+  - Verify Security Groups, NACLs & Default Deny hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-hybrid-connectivity
+  title: 'Hybrid Connectivity: VPN, Interconnect & BGP'
+  summary: Connect on-premises networks to a cloud VPC with redundant IPsec VPN or dedicated circuits, exchange routes over
+    BGP, and plan for MTU and failover.
+  prereq_ids:
+  - cds-cloud-routing-nat
+  - cds-tls-pki
+  unit_slugs:
+  - bgp-best-path-selection
+  resources:
+  - title: AWS VPC Connectivity Options
+    url: https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/
+    kind: guide
+  - title: Azure ExpressRoute Documentation
+    url: https://learn.microsoft.com/en-us/azure/expressroute/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - 'Explain Hybrid Connectivity: VPN, Interconnect & BGP in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Hybrid Connectivity: VPN, Interconnect & BGP hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: cds-docker-podman
+  title: Docker & Podman in Practice
+  summary: Build, run, stop, and inspect containers, bind mounts and named volumes, user-defined networks, and rootless or
+    daemonless execution.
+  prereq_ids:
+  - cds-container-fundamentals
+  resources:
+  - title: Docker Get Started
+    url: https://docs.docker.com/get-started/
+    kind: doc
+  - title: Podman Documentation
+    url: https://docs.podman.io/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Docker & Podman in Practice in your own words and trace how it interacts with adjacent layers.
+  - Verify Docker & Podman in Practice hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-container-images
+  title: Dockerfiles & Image Security
+  summary: Write multi-stage, layer-cached Dockerfiles with non-root users, pinned bases, and a minimal runtime, and explain
+    why image size is a security property.
+  prereq_ids:
+  - cds-docker-podman
+  resources:
+  - title: Docker Build Best Practices
+    url: https://docs.docker.com/build/building/best-practices/
+    kind: guide
+  - title: OCI Image Format Specification
+    url: https://github.com/opencontainers/image-spec
+    kind: doc
+  best_practices:
+  - Pin base images by digest and rebuild on a schedule for patched bases.
+  - Run as a non-root UID with a read-only root filesystem where possible.
+  - Keep build tools out of the runtime stage and copy only the artifact.
+  - Never bake secrets into layers; they remain recoverable from image history.
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+- id: cds-registries
+  title: OCI Registries, Tagging & Retention
+  summary: Push and pull OCI artifacts, authenticate workloads without long-lived passwords, enforce immutable tags, and set
+    retention that matches rollback needs.
+  prereq_ids:
+  - cds-container-images
+  resources:
+  - title: CNCF Distribution Registry
+    url: https://distribution.github.io/distribution/
+    kind: doc
+  - title: Docker Registry Documentation
+    url: https://distribution.github.io/distribution/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain OCI Registries, Tagging & Retention in your own words and trace how it interacts with adjacent layers.
+  - Verify OCI Registries, Tagging & Retention hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-compose
+  title: Compose & Multi-Service Local Stacks
+  summary: Model a web, database, and cache stack in Compose with health checks, named volumes, and an isolated network, then
+    reproduce it on a clean machine.
+  prereq_ids:
+  - cds-docker-podman
+  - cds-container-images
+  unit_slugs:
+  - nginx-php-mariadb-stack
+  resources:
+  - title: Docker Compose Documentation
+    url: https://docs.docker.com/compose/
+    kind: doc
+  - title: Compose Specification
+    url: https://compose-spec.io/
+    kind: doc
+  - title: Nginx Documentation
+    url: https://nginx.org/en/docs/
+    kind: doc
+  - title: MariaDB Documentation
+    url: https://mariadb.com/kb/en/documentation/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Compose & Multi-Service Local Stacks in your own words and trace how it interacts with adjacent layers.
+  - Verify Compose & Multi-Service Local Stacks hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-k8s-architecture
+  title: Kubernetes Architecture & Reconciliation
+  summary: Follow a manifest from API server admission through etcd, controllers, scheduler, and kubelet, and explain the
+    reconciliation loop that keeps desired state true.
+  prereq_ids:
+  - cds-container-fundamentals
+  - cds-docker-podman
+  - cds-networking-basics
+  - cds-apis-json-yaml
+  resources:
+  - title: Kubernetes Architecture
+    url: https://kubernetes.io/docs/concepts/architecture/
+    kind: doc
+  - title: Kubernetes Components
+    url: https://kubernetes.io/docs/concepts/overview/components/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Kubernetes Architecture & Reconciliation in your own words and trace how it interacts with adjacent layers.
+  - Verify Kubernetes Architecture & Reconciliation hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-k8s-workloads
+  title: Pods, Deployments, StatefulSets & Jobs
+  summary: Choose the right workload controller, configure probes and resource requests, and perform a rolling update that
+    actually waits for readiness.
+  prereq_ids:
+  - cds-k8s-architecture
+  resources:
+  - title: Kubernetes Workloads
+    url: https://kubernetes.io/docs/concepts/workloads/
+    kind: doc
+  - title: Deployments
+    url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    kind: doc
+  best_practices:
+  - Set requests and limits from measured usage, not guesses.
+  - Use readiness probes for traffic and liveness probes only for deadlock recovery.
+  - Give multi-replica services a PodDisruptionBudget; never block all voluntary evictions for a single replica.
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+- id: cds-managed-kubernetes
+  title: 'Managed Kubernetes: EKS, GKE & AKS'
+  summary: Run a managed control plane with node pools, workload identity, autoscaling, and controlled upgrades, and know
+    which operational burdens the provider owns.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-cloud-identity
+  - cds-vpc-subnets
+  resources:
+  - title: Amazon EKS User Guide
+    url: https://docs.aws.amazon.com/eks/latest/userguide/
+    kind: doc
+  - title: Google Kubernetes Engine Documentation
+    url: https://cloud.google.com/kubernetes-engine/docs
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - 'Explain Managed Kubernetes: EKS, GKE & AKS in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Managed Kubernetes: EKS, GKE & AKS hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: cds-k8s-services-ingress
+  title: Services, Ingress & Gateway API
+  summary: Expose workloads with ClusterIP, NodePort, or LoadBalancer services, then route external traffic with Gateway API;
+    use Ingress only for legacy compatibility and plan migration.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-networking-basics
+  resources:
+  - title: Kubernetes Services
+    url: https://kubernetes.io/docs/concepts/services-networking/service/
+    kind: doc
+  - title: Kubernetes Gateway API
+    url: https://gateway-api.sigs.k8s.io/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Services, Ingress & Gateway API in your own words and trace how it interacts with adjacent layers.
+  - Verify Services, Ingress & Gateway API hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-k8s-config-secrets
+  title: ConfigMaps & Secrets
+  summary: Separate configuration from images with ConfigMaps and Secrets, mount them as files when hot reload matters, and
+    avoid leaking values through env dumps or logs.
+  prereq_ids:
+  - cds-k8s-workloads
+  resources:
+  - title: Kubernetes ConfigMaps
+    url: https://kubernetes.io/docs/concepts/configuration/configmap/
+    kind: doc
+  - title: Kubernetes Secrets
+    url: https://kubernetes.io/docs/concepts/configuration/secret/
+    kind: doc
+  best_practices:
+  - Enable encryption at rest for Secrets in etcd and restrict get/list/watch.
+  - Prefer file mounts or an external secret operator over plain environment variables.
+  - Treat a committed Secret manifest as compromised even after deletion.
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+- id: cds-k8s-storage
+  title: Volumes, PV/PVC & CSI Drivers
+  summary: Distinguish ephemeral volumes from persistent claims, choose access modes, and use CSI storage classes and snapshots
+    for stateful workloads.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-linux-storage-filesystems
+  resources:
+  - title: Persistent Volumes
+    url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+    kind: doc
+  - title: Storage Classes
+    url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Volumes, PV/PVC & CSI Drivers in your own words and trace how it interacts with adjacent layers.
+  - Verify Volumes, PV/PVC & CSI Drivers hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-k8s-scheduling
+  title: Scheduling, Affinity & Disruption
+  summary: Steer pods with node selectors, affinity, taints, and topology spread, and protect availability with priority classes
+    and disruption budgets.
+  prereq_ids:
+  - cds-k8s-workloads
+  resources:
+  - title: Kubernetes Scheduler
+    url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+    kind: doc
+  - title: Assigning Pods to Nodes
+    url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Scheduling, Affinity & Disruption in your own words and trace how it interacts with adjacent layers.
+  - Verify Scheduling, Affinity & Disruption hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-k8s-autoscaling
+  title: HPA, VPA, Karpenter & Event-Driven Autoscaling
+  summary: Scale pods from real metrics with the HPA, right-size requests with the VPA, add nodes with Karpenter, and scale
+    event-driven work with KEDA.
+  prereq_ids:
+  - cds-k8s-scheduling
+  resources:
+  - title: Horizontal Pod Autoscaling
+    url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+    kind: doc
+  - title: Karpenter Documentation
+    url: https://karpenter.sh/docs/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain HPA, VPA, Karpenter & Event-Driven Autoscaling in your own words and trace how it interacts with adjacent layers.
+  - Verify HPA, VPA, Karpenter & Event-Driven Autoscaling hands-on in a lab or minimal reproducible example and record one
+    common failure mode.
+- id: cds-k8s-rbac
+  title: RBAC, Service Accounts & Authorization
+  summary: Model Roles, ClusterRoles, and bindings, scope service accounts per workload, and verify permissions with impersonation
+    instead of granting broad access.
+  prereq_ids:
+  - cds-k8s-architecture
+  resources:
+  - title: Kubernetes RBAC
+    url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    kind: doc
+  - title: Kubernetes Authorization Overview
+    url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain RBAC, Service Accounts & Authorization in your own words and trace how it interacts with adjacent layers.
+  - Verify RBAC, Service Accounts & Authorization hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-k8s-network-policy
+  title: NetworkPolicy & Workload Segmentation
+  summary: Apply default-deny ingress and egress per namespace, allow only labeled flows plus DNS, and confirm enforcement
+    in the actual CNI dataplane.
+  prereq_ids:
+  - cds-k8s-services-ingress
+  - cds-linux-networking-tools
+  resources:
+  - title: Kubernetes Network Policies
+    url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    kind: doc
+  - title: Cilium Network Policy
+    url: https://docs.cilium.io/en/stable/security/policy/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain NetworkPolicy & Workload Segmentation in your own words and trace how it interacts with adjacent layers.
+  - Verify NetworkPolicy & Workload Segmentation hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-k8s-cluster-lifecycle
+  title: kubeadm, etcd Backup, Upgrades & Certificate Rotation
+  summary: Build and upgrade a self-managed control plane, snapshot and restore etcd, rotate certificates, and respect version-skew
+    limits during maintenance.
+  prereq_ids:
+  - cds-k8s-architecture
+  - cds-k8s-rbac
+  - cds-backup-restore
+  resources:
+  - title: kubeadm Documentation
+    url: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/
+    kind: doc
+  - title: Operating etcd for Kubernetes
+    url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain kubeadm, etcd Backup, Upgrades & Certificate Rotation in your own words and trace how it interacts with adjacent
+    layers.
+  - Verify kubeadm, etcd Backup, Upgrades & Certificate Rotation hands-on in a lab or minimal reproducible example and record
+    one common failure mode.
+- id: cds-k8s-troubleshooting
+  title: Kubernetes Troubleshooting & Debugging
+  summary: Diagnose CrashLoopBackOff, pending pods, failed probes, DNS, and service routing with kubectl describe, events,
+    logs, and ephemeral debug containers, then fix the manifest instead of patching a running pod.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-k8s-services-ingress
+  - cds-k8s-config-secrets
+  - cds-k8s-storage
+  resources:
+  - title: Kubernetes Troubleshooting
+    url: https://kubernetes.io/docs/tasks/debug/
+    kind: doc
+  - title: Debugging Applications
+    url: https://kubernetes.io/docs/tasks/debug/debug-application/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Kubernetes Troubleshooting & Debugging in your own words and trace how it interacts with adjacent layers.
+  - Verify Kubernetes Troubleshooting & Debugging hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-helm-kustomize
+  title: Helm, Kustomize & Manifest Management
+  summary: Package reusable charts with Helm 4 values and schema validation, or compose environment overlays with Kustomize,
+    and keep ownership clear between platform and app teams.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-git-collaboration
+  resources:
+  - title: Helm Documentation
+    url: https://helm.sh/docs/
+    kind: doc
+  - title: Kustomize with kubectl
+    url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Helm, Kustomize & Manifest Management in your own words and trace how it interacts with adjacent layers.
+  - Verify Helm, Kustomize & Manifest Management hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-cloud-compute
+  title: 'Cloud Compute: Instances, Images & Spot'
+  summary: Pick instance families for CPU, memory, or I/O, bootstrap with user data and golden images, and use cloud Spot
+    capacity for interruption-tolerant work.
+  prereq_ids:
+  - cds-vpc-subnets
+  - cds-virtualization
+  - cds-cloud-identity
+  resources:
+  - title: Amazon EC2 Documentation
+    url: https://docs.aws.amazon.com/ec2/
+    kind: doc
+  - title: Google Compute Engine Documentation
+    url: https://cloud.google.com/compute/docs
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - 'Explain Cloud Compute: Instances, Images & Spot in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Cloud Compute: Instances, Images & Spot hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: cds-serverless-events
+  title: Serverless, Queues & Event-Driven Design
+  summary: Choose functions, queues, topics, and event buses for asynchronous work, then handle retries, dead-letter queues,
+    idempotency, and cold-start budgets.
+  prereq_ids:
+  - cds-cloud-compute
+  - cds-cloud-identity
+  resources:
+  - title: AWS Lambda Developer Guide
+    url: https://docs.aws.amazon.com/lambda/latest/dg/
+    kind: doc
+  - title: Amazon EventBridge User Guide
+    url: https://docs.aws.amazon.com/eventbridge/latest/userguide/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Serverless, Queues & Event-Driven Design in your own words and trace how it interacts with adjacent layers.
+  - Verify Serverless, Queues & Event-Driven Design hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-cloud-storage
+  title: Object, Block & File Storage
+  summary: Match object, block, and shared-file storage to access patterns, then apply versioning, lifecycle rules, and encryption
+    to control durability and cost.
+  prereq_ids:
+  - cds-cloud-compute
+  resources:
+  - title: Amazon S3 Documentation
+    url: https://docs.aws.amazon.com/s3/
+    kind: doc
+  - title: Google Cloud Storage Documentation
+    url: https://cloud.google.com/storage/docs
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Object, Block & File Storage in your own words and trace how it interacts with adjacent layers.
+  - Verify Object, Block & File Storage hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-cloud-identity
+  title: Cloud Identity, Tenants & Federation
+  summary: Structure accounts, projects, and subscriptions, federate workforce login through OIDC or SAML, and give workloads
+    short-lived identity instead of static keys.
+  prereq_ids:
+  - cds-vpc-subnets
+  resources:
+  - title: AWS IAM User Guide
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/
+    kind: doc
+  - title: Google Cloud IAM Documentation
+    url: https://cloud.google.com/iam/docs
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - Explain Cloud Identity, Tenants & Federation in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud Identity, Tenants & Federation hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-cloud-databases
+  title: Managed Databases & Data Services
+  summary: Run a managed relational database with backups, read replicas, and failover, and know when a key-value, document,
+    or queue service fits better than PostgreSQL.
+  prereq_ids:
+  - cds-cloud-storage
+  - cds-vpc-subnets
+  resources:
+  - title: Amazon RDS Documentation
+    url: https://docs.aws.amazon.com/rds/
+    kind: doc
+  - title: Cloud SQL Documentation
+    url: https://cloud.google.com/sql/docs
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Managed Databases & Data Services in your own words and trace how it interacts with adjacent layers.
+  - Verify Managed Databases & Data Services hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-iam-least-privilege
+  title: IAM Least Privilege & Workload Identity
+  summary: Read policy evaluation logic, constrain permissions with boundaries and conditions, and bind Kubernetes service
+    accounts to cloud roles without stored credentials.
+  prereq_ids:
+  - cds-cloud-identity
+  resources:
+  - title: AWS IAM Best Practices
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    kind: guide
+  - title: Using IAM Securely
+    url: https://cloud.google.com/iam/docs/using-iam-securely
+    kind: guide
+  best_practices:
+  - Start from deny and add the smallest action set on the narrowest resource ARN.
+  - Use permission boundaries or organization policies to cap delegated admin.
+  - Prefer workload identity federation over exported access keys.
+  - Review unused permissions and last-accessed data on a fixed schedule.
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+- id: cds-cloud-governance
+  title: Multi-Account Governance & Landing Zones
+  summary: Separate accounts or subscriptions by environment and ownership, enforce guardrails with organizations, SCPs, and
+    policy, and centralize logs and billing.
+  prereq_ids:
+  - cds-cloud-identity
+  - cds-iam-least-privilege
+  resources:
+  - title: AWS Organizations User Guide
+    url: https://docs.aws.amazon.com/organizations/latest/userguide/
+    kind: doc
+  - title: Azure Landing Zones
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Multi-Account Governance & Landing Zones in your own words and trace how it interacts with adjacent layers.
+  - Verify Multi-Account Governance & Landing Zones hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-cloud-cost-awareness
+  title: Cloud Pricing & Cost Awareness
+  summary: Read the pricing dimensions for compute, storage, and data transfer, tag every resource, and set budgets and alerts
+    before the first surprise invoice.
+  prereq_ids:
+  - cds-cloud-compute
+  - cds-cloud-storage
+  resources:
+  - title: Well-Architected Cost Optimization Pillar
+    url: https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html
+    kind: guide
+  - title: Google Cloud Cost Optimization
+    url: https://cloud.google.com/architecture/framework/cost-optimization
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Cloud Pricing & Cost Awareness in your own words and trace how it interacts with adjacent layers.
+  - Verify Cloud Pricing & Cost Awareness hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-multicloud
+  title: Multi-Cloud Trade-offs & Portability
+  summary: Compare multi-cloud, hybrid, and single-provider strategies on identity, data gravity, egress, and operational
+    overhead, and decide what is genuinely portable.
+  prereq_ids:
+  - cds-cloud-compute
+  - cds-cloud-identity
+  - cds-cloud-databases
+  resources:
+  - title: CNCF Cloud Native Landscape
+    url: https://landscape.cncf.io/
+    kind: doc
+  - title: Azure Compute Decision Tree
+    url: https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Multi-Cloud Trade-offs & Portability in your own words and trace how it interacts with adjacent layers.
+  - Verify Multi-Cloud Trade-offs & Portability hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-iac-concepts
+  title: Infrastructure as Code Principles
+  summary: Contrast declarative desired state with imperative scripts, explain idempotency and plan-before-apply, and place
+    infrastructure code under the same review as application code.
+  prereq_ids:
+  - cds-cloud-compute
+  - cds-git-collaboration
+  - cds-apis-json-yaml
+  resources:
+  - title: Terraform Introduction
+    url: https://developer.hashicorp.com/terraform/intro
+    kind: guide
+  - title: OpenTofu Documentation
+    url: https://opentofu.org/docs/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Infrastructure as Code Principles in your own words and trace how it interacts with adjacent layers.
+  - Verify Infrastructure as Code Principles hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-terraform-fundamentals
+  title: 'Terraform: HCL, Providers & Plan/Apply'
+  summary: Write HCL with providers, resources, variables, locals, and outputs, then read a plan critically before applying
+    it to a real account.
+  prereq_ids:
+  - cds-iac-concepts
+  resources:
+  - title: Terraform Tutorials
+    url: https://developer.hashicorp.com/terraform/tutorials
+    kind: guide
+  - title: Terraform Language Documentation
+    url: https://developer.hashicorp.com/terraform/language
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - 'Explain Terraform: HCL, Providers & Plan/Apply in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Terraform: HCL, Providers & Plan/Apply hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: cds-terraform-state
+  title: Terraform State, Locking & Imports
+  summary: Move state to an encrypted remote backend with locking, split it along blast-radius boundaries, and import or move
+    existing resources without recreating them.
+  prereq_ids:
+  - cds-terraform-fundamentals
+  resources:
+  - title: Terraform State
+    url: https://developer.hashicorp.com/terraform/language/state
+    kind: doc
+  - title: Remote State Backends
+    url: https://developer.hashicorp.com/terraform/language/state/remote
+    kind: doc
+  best_practices:
+  - Never commit state or plan files; they contain secrets and full resource attributes.
+  - Use one state per environment and per failure domain, not one state for everything.
+  - Require locking and versioning on the state bucket before the first apply.
+  - Inspect every plan that proposes destroy or replace on a stateful resource.
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+- id: cds-terraform-modules
+  title: Terraform Modules & Composition
+  summary: Extract reusable modules with clear inputs and outputs, version them, test examples in isolation, and avoid hidden
+    coupling between root modules.
+  prereq_ids:
+  - cds-terraform-state
+  resources:
+  - title: Terraform Modules
+    url: https://developer.hashicorp.com/terraform/language/modules
+    kind: doc
+  - title: Developing Terraform Modules
+    url: https://developer.hashicorp.com/terraform/language/modules/develop
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Terraform Modules & Composition in your own words and trace how it interacts with adjacent layers.
+  - Verify Terraform Modules & Composition hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-ansible
+  title: 'Ansible: Inventory, Playbooks & Roles'
+  summary: Automate host configuration with inventories, idempotent modules, roles, handlers, and vault-encrypted variables,
+    then verify with check mode.
+  prereq_ids:
+  - cds-iac-concepts
+  - cds-linux-networking-tools
+  resources:
+  - title: Ansible Playbook Guide
+    url: https://docs.ansible.com/ansible/latest/playbook_guide/
+    kind: doc
+  - title: Ansible Inventory Guide
+    url: https://docs.ansible.com/ansible/latest/inventory_guide/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - 'Explain Ansible: Inventory, Playbooks & Roles in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Ansible: Inventory, Playbooks & Roles hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: cds-config-drift
+  title: Configuration Drift & Reconciliation
+  summary: Detect drift with refreshed plans and check-mode runs, distinguish intentional hotfixes from unaudited change,
+    and route every correction back through code.
+  prereq_ids:
+  - cds-gitops
+  - cds-terraform-modules
+  resources:
+  - title: terraform plan
+    url: https://developer.hashicorp.com/terraform/cli/commands/plan
+    kind: doc
+  - title: Ansible Check Mode
+    url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Configuration Drift & Reconciliation in your own words and trace how it interacts with adjacent layers.
+  - Verify Configuration Drift & Reconciliation hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-policy-as-code
+  title: 'Policy as Code: OPA, Rego & Kyverno'
+  summary: Encode guardrails as testable policies, evaluate them in CI before apply and at admission time, and keep policy
+    exceptions narrow and expiring.
+  prereq_ids:
+  - cds-terraform-modules
+  - cds-iam-least-privilege
+  resources:
+  - title: Open Policy Agent Documentation
+    url: https://www.openpolicyagent.org/docs/latest/
+    kind: doc
+  - title: Kyverno Policy Documentation
+    url: https://kyverno.io/docs/
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - 'Explain Policy as Code: OPA, Rego & Kyverno in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Policy as Code: OPA, Rego & Kyverno hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: cds-gitops
+  title: GitOps with Argo CD & Flux
+  summary: Make Git the source of truth for cluster state, run a reconciler that continuously converges drift, and separate
+    application promotion from infrastructure provisioning.
+  prereq_ids:
+  - cds-k8s-workloads
+  - cds-helm-kustomize
+  - cds-git-collaboration
+  resources:
+  - title: OpenGitOps Principles
+    url: https://opengitops.dev/
+    kind: guide
+  - title: Argo CD Documentation
+    url: https://argo-cd.readthedocs.io/en/stable/
+    kind: doc
+  best_practices:
+  - One repository layout per environment, with promotion by commit or tag, not manual edits.
+  - Keep cluster credentials out of Git and bootstrap the reconciler with workload identity.
+  - Alert on reconciliation failures and out-of-sync duration, not just sync status.
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+- id: cds-ci-pipelines
+  title: 'CI Pipelines: Build, Test & Cache'
+  summary: Design a pipeline with fast feedback stages, dependency caching, matrix builds, and artifact handoff, and keep
+    secrets out of logs and fork builds.
+  prereq_ids:
+  - cds-git-collaboration
+  - cds-testing-automation
+  resources:
+  - title: GitHub Actions Documentation
+    url: https://docs.github.com/en/actions
+    kind: doc
+  - title: GitLab CI/CD Documentation
+    url: https://docs.gitlab.com/ee/ci/
+    kind: doc
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - 'Explain CI Pipelines: Build, Test & Cache in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify CI Pipelines: Build, Test & Cache hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: cds-build-artifacts
+  title: Artifact Management & Reproducible Builds
+  summary: Produce immutable versioned artifacts with attached metadata, promote the same digest across environments, and
+    make builds reproducible from a clean checkout.
+  prereq_ids:
+  - cds-ci-pipelines
+  - cds-container-images
+  - cds-registries
+  resources:
+  - title: ORAS Artifact Registry
+    url: https://oras.land/docs/
+    kind: doc
+  - title: Reproducible Builds
+    url: https://reproducible-builds.org/
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Artifact Management & Reproducible Builds in your own words and trace how it interacts with adjacent layers.
+  - Verify Artifact Management & Reproducible Builds hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-supply-chain-security
+  title: 'Supply Chain: SBOM, Provenance & Signing'
+  summary: Generate an SBOM per build, scan dependencies and images for known CVEs, record SLSA provenance, sign with Sigstore,
+    and verify signatures before anything reaches a cluster.
+  prereq_ids:
+  - cds-build-artifacts
+  - cds-container-images
+  resources:
+  - title: SLSA Supply Chain Levels
+    url: https://slsa.dev/
+    kind: doc
+  - title: Sigstore Documentation
+    url: https://docs.sigstore.dev/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - 'Explain Supply Chain: SBOM, Provenance & Signing in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Supply Chain: SBOM, Provenance & Signing hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: cds-cd-deployment
+  title: Continuous Deployment & Environments
+  summary: Promote verified artifacts through dev, staging, and production with explicit approvals, environment-scoped credentials,
+    and automated rollback hooks.
+  prereq_ids:
+  - cds-build-artifacts
+  - cds-gitops
+  resources:
+  - title: Flux Documentation
+    url: https://fluxcd.io/flux/
+    kind: doc
+  - title: Continuous Delivery
+    url: https://continuousdelivery.com/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Continuous Deployment & Environments in your own words and trace how it interacts with adjacent layers.
+  - Verify Continuous Deployment & Environments hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-deployment-strategies
+  title: Blue/Green, Canary & Progressive Delivery
+  summary: Shift traffic gradually with canary or blue/green releases, define success metrics and abort conditions, and keep
+    the previous version runnable for instant rollback.
+  prereq_ids:
+  - cds-cd-deployment
+  - cds-load-balancing
+  resources:
+  - title: Flagger Documentation
+    url: https://docs.flagger.app/
+    kind: doc
+  - title: Argo Rollouts Documentation
+    url: https://argo-rollouts.readthedocs.io/
+    kind: doc
+  best_practices:
+  - Gate promotion on error rate and latency from real traffic, not pod health alone.
+  - Keep database changes backward compatible so two versions can run at once.
+  - Automate rollback and rehearse it before the first canary in production.
+  phase: 'Phase 4: Observability, SRE & Security'
+- id: cds-release-engineering
+  title: Release Engineering & DORA Metrics
+  summary: Run versioning, changelogs, and release trains that match deployment frequency, and measure lead time, change failure
+    rate, and time to restore.
+  prereq_ids:
+  - cds-deployment-strategies
+  - cds-gitops
+  resources:
+  - title: DORA Research Program
+    url: https://dora.dev/
+    kind: guide
+  - title: Google Cloud DevOps Architecture
+    url: https://cloud.google.com/architecture/devops
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Release Engineering & DORA Metrics in your own words and trace how it interacts with adjacent layers.
+  - Verify Release Engineering & DORA Metrics hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-observability-fundamentals
+  title: 'Observability: Metrics, Logs & Traces'
+  summary: Instrument a service so unknown failures can be diagnosed from telemetry, and reason about correlation, cardinality,
+    and the cost of every signal.
+  prereq_ids:
+  - cds-processes-systemd
+  - cds-linux-networking-tools
+  - cds-apis-json-yaml
+  resources:
+  - title: OpenTelemetry Observability Primer
+    url: https://opentelemetry.io/docs/concepts/observability-primer/
+    kind: doc
+  - title: Monitoring Distributed Systems
+    url: https://sre.google/sre-book/monitoring-distributed-systems/
+    kind: guide
+  phase: 'Phase 2: Containers, GitOps & CI/CD'
+  best_practices:
+  - 'Explain Observability: Metrics, Logs & Traces in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Observability: Metrics, Logs & Traces hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+  unit_slugs:
+  - log-anomaly-detector
+- id: cds-metrics-prometheus
+  title: Prometheus, Exporters & PromQL
+  summary: Scrape application and infrastructure metrics, write PromQL for rates and percentiles, and control label cardinality
+    and retention deliberately.
+  prereq_ids:
+  - cds-observability-fundamentals
+  resources:
+  - title: Prometheus Overview
+    url: https://prometheus.io/docs/introduction/overview/
+    kind: doc
+  - title: Prometheus Metric Naming
+    url: https://prometheus.io/docs/practices/naming/
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Prometheus, Exporters & PromQL in your own words and trace how it interacts with adjacent layers.
+  - Verify Prometheus, Exporters & PromQL hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-logging
+  title: Structured Logging & Log Pipelines
+  summary: Emit structured JSON logs with stable fields and correlation IDs, ship them through an agent, and set retention
+    and redaction that respect privacy.
+  prereq_ids:
+  - cds-observability-fundamentals
+  resources:
+  - title: OpenTelemetry Logs
+    url: https://opentelemetry.io/docs/concepts/signals/logs/
+    kind: doc
+  - title: Fluent Bit Documentation
+    url: https://docs.fluentbit.io/manual
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Structured Logging & Log Pipelines in your own words and trace how it interacts with adjacent layers.
+  - Verify Structured Logging & Log Pipelines hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-tracing-otel
+  title: Distributed Tracing & OpenTelemetry
+  summary: Propagate trace context across services, add spans around meaningful work, and sample enough traffic to explain
+    latency without storing every request.
+  prereq_ids:
+  - cds-observability-fundamentals
+  - cds-apis-json-yaml
+  resources:
+  - title: OpenTelemetry Traces
+    url: https://opentelemetry.io/docs/concepts/signals/traces/
+    kind: doc
+  - title: W3C Trace Context
+    url: https://www.w3.org/TR/trace-context/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Distributed Tracing & OpenTelemetry in your own words and trace how it interacts with adjacent layers.
+  - Verify Distributed Tracing & OpenTelemetry hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-dashboards-grafana
+  title: Dashboards & the Four Golden Signals
+  summary: Build dashboards that answer latency, traffic, errors, and saturation at a glance, with variables and drilldowns
+    that lead to the next question.
+  prereq_ids:
+  - cds-metrics-prometheus
+  - cds-logging
+  resources:
+  - title: Grafana Documentation
+    url: https://grafana.com/docs/grafana/latest/
+    kind: doc
+  - title: Grafana Dashboard Best Practices
+    url: https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Dashboards & the Four Golden Signals in your own words and trace how it interacts with adjacent layers.
+  - Verify Dashboards & the Four Golden Signals hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-alerting
+  title: Alert Design, Routing & Runbooks
+  summary: Alert on user-visible symptoms with actionable thresholds, route by severity and ownership, and attach a runbook
+    link that shortens the first five minutes.
+  prereq_ids:
+  - cds-metrics-prometheus
+  - cds-dashboards-grafana
+  resources:
+  - title: Alerting on SLOs
+    url: https://sre.google/workbook/alerting-on-slos/
+    kind: guide
+  - title: Prometheus Alerting
+    url: https://prometheus.io/docs/alerting/latest/overview/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Alert Design, Routing & Runbooks in your own words and trace how it interacts with adjacent layers.
+  - Verify Alert Design, Routing & Runbooks hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-slo-sli
+  title: SLIs, SLOs & Error Budgets
+  summary: Define SLIs from real user journeys, set SLO targets with error budgets, and use burn-rate policy to trade release
+    speed against reliability.
+  prereq_ids:
+  - cds-metrics-prometheus
+  - cds-alerting
+  resources:
+  - title: Service Level Objectives
+    url: https://sre.google/sre-book/service-level-objectives/
+    kind: guide
+  - title: Implementing SLOs
+    url: https://sre.google/workbook/implementing-slos/
+    kind: guide
+  best_practices:
+  - Measure SLIs at the edge users experience, not inside a single service.
+  - Keep the number of SLOs small and tie each one to a product decision.
+  - Treat budget exhaustion as a release freeze trigger, agreed before incidents.
+  phase: 'Phase 4: Observability, SRE & Security'
+  unit_slugs:
+  - slo-error-budget-burn
+- id: cds-capacity-performance
+  title: Capacity Planning & Load Testing
+  summary: Baseline normal load, find saturation points with load tests, model queueing and headroom, and forecast when current
+    capacity stops meeting the SLO.
+  prereq_ids:
+  - cds-metrics-prometheus
+  - cds-k8s-autoscaling
+  - cds-cloud-cost-awareness
+  resources:
+  - title: Capacity Planning
+    url: https://sre.google/workbook/managing-load/
+    kind: guide
+  - title: Handling Overload
+    url: https://sre.google/sre-book/handling-overload/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Capacity Planning & Load Testing in your own words and trace how it interacts with adjacent layers.
+  - Verify Capacity Planning & Load Testing hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-failure-domains
+  title: Failure Domains & Blast Radius
+  summary: Map rack, zone, region, and dependency boundaries, then design each service so one domain failure degrades capacity
+    rather than removing the product.
+  prereq_ids:
+  - cds-k8s-architecture
+  - cds-cloud-compute
+  - cds-vpc-subnets
+  resources:
+  - title: AWS Reliability Pillar
+    url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html
+    kind: guide
+  - title: Azure Reliability Documentation
+    url: https://learn.microsoft.com/en-us/azure/reliability/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Failure Domains & Blast Radius in your own words and trace how it interacts with adjacent layers.
+  - Verify Failure Domains & Blast Radius hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-redundancy-ha
+  title: Redundancy, Quorum & Failover
+  summary: Choose active/active or active/passive per tier, avoid split-brain with quorum and fencing, and prove failover
+    with controlled tests instead of diagrams.
+  prereq_ids:
+  - cds-failure-domains
+  - cds-load-balancing
+  resources:
+  - title: Google Cloud Reliability Framework
+    url: https://cloud.google.com/architecture/framework/reliability
+    kind: guide
+  - title: PostgreSQL High Availability
+    url: https://www.postgresql.org/docs/current/high-availability.html
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Redundancy, Quorum & Failover in your own words and trace how it interacts with adjacent layers.
+  - Verify Redundancy, Quorum & Failover hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-backup-restore
+  title: Backups, Snapshots & Restore Drills
+  summary: Define RPO and RTO per data class, keep encrypted immutable copies off the primary failure domain, and time a real
+    restore instead of trusting a green backup job.
+  prereq_ids:
+  - cds-cloud-storage
+  - cds-linux-storage-filesystems
+  unit_slugs:
+  - linux-backup-monitoring-troubleshooting
+  resources:
+  - title: restic Documentation
+    url: https://restic.readthedocs.io/en/stable/
+    kind: doc
+  - title: PostgreSQL Continuous Archiving
+    url: https://www.postgresql.org/docs/current/continuous-archiving.html
+    kind: doc
+  - title: Debian Administrator's Handbook
+    url: https://debian-handbook.info/
+    kind: guide
+  - title: systemd Journal Documentation
+    url: https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Backups, Snapshots & Restore Drills in your own words and trace how it interacts with adjacent layers.
+  - Verify Backups, Snapshots & Restore Drills hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-disaster-recovery
+  title: Disaster Recovery & Failback
+  summary: Select a DR pattern from backup/restore through warm standby or multi-site, write the failover and failback runbook,
+    and exercise it on a schedule.
+  prereq_ids:
+  - cds-backup-restore
+  - cds-failure-domains
+  resources:
+  - title: DR Scenarios Planning Guide
+    url: https://cloud.google.com/architecture/dr-scenarios-planning-guide
+    kind: guide
+  - title: Disaster Recovery Workloads on AWS
+    url: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html
+    kind: guide
+  best_practices:
+  - Choose the DR tier from business RTO and RPO, not from the technology you like.
+  - Keep DNS, identity, and secrets recovery inside the DR plan, not as an afterthought.
+  - Test failback as rigorously as failover; half-migrated state causes most damage.
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+- id: cds-chaos-engineering
+  title: Chaos Engineering & Game Days
+  summary: Run hypothesis-driven experiments with a defined steady state, limited blast radius, and abort conditions, and
+    turn every surprise into a tracked fix.
+  prereq_ids:
+  - cds-redundancy-ha
+  - cds-observability-fundamentals
+  resources:
+  - title: Principles of Chaos Engineering
+    url: https://principlesofchaos.org/
+    kind: guide
+  - title: Chaos Mesh Documentation
+    url: https://chaos-mesh.org/docs/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Chaos Engineering & Game Days in your own words and trace how it interacts with adjacent layers.
+  - Verify Chaos Engineering & Game Days hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-incident-command
+  title: Incident Command & Communications
+  summary: Assign incident commander, operations, and communications roles, declare severity early, and update stakeholders
+    on a fixed cadence until mitigation.
+  prereq_ids:
+  - cds-alerting
+  - cds-slo-sli
+  resources:
+  - title: Managing Incidents
+    url: https://sre.google/sre-book/managing-incidents/
+    kind: guide
+  - title: PagerDuty Incident Response
+    url: https://response.pagerduty.com/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Incident Command & Communications in your own words and trace how it interacts with adjacent layers.
+  - Verify Incident Command & Communications hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-postmortems
+  title: Blameless Postmortems & Learning
+  summary: Reconstruct the timeline from evidence, identify contributing factors rather than a single culprit, and close action
+    items with owners and due dates.
+  prereq_ids:
+  - cds-incident-command
+  resources:
+  - title: Postmortem Culture
+    url: https://sre.google/sre-book/postmortem-culture/
+    kind: guide
+  - title: Postmortem Documentation
+    url: https://postmortems.pagerduty.com/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Blameless Postmortems & Learning in your own words and trace how it interacts with adjacent layers.
+  - Verify Blameless Postmortems & Learning hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-platform-engineering
+  title: Platform Engineering & Product Thinking
+  summary: Treat the internal platform as a product with users, measure adoption and cognitive load, and staff a platform
+    team with a mandate to reduce undifferentiated work.
+  prereq_ids:
+  - cds-k8s-rbac
+  - cds-gitops
+  - cds-helm-kustomize
+  resources:
+  - title: Platform Engineering Community
+    url: https://platformengineering.org/
+    kind: doc
+  - title: Internal Developer Platform
+    url: https://internaldeveloperplatform.org/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Platform Engineering & Product Thinking in your own words and trace how it interacts with adjacent layers.
+  - Verify Platform Engineering & Product Thinking hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-developer-portal
+  title: Developer Portals & Service Catalogs
+  summary: Give teams a catalog with ownership, dependencies, runbooks, and scorecards, and integrate it with the systems
+    that already hold the truth.
+  prereq_ids:
+  - cds-platform-engineering
+  resources:
+  - title: What Is Backstage
+    url: https://backstage.io/docs/overview/what-is-backstage
+    kind: doc
+  - title: Team Topologies
+    url: https://teamtopologies.com/
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Developer Portals & Service Catalogs in your own words and trace how it interacts with adjacent layers.
+  - Verify Developer Portals & Service Catalogs hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-golden-paths
+  title: Golden Paths & Paved Roads
+  summary: Publish a small number of opinionated service templates with sane defaults, security controls, and observability
+    built in, plus a documented escape hatch.
+  prereq_ids:
+  - cds-platform-engineering
+  - cds-ci-pipelines
+  - cds-helm-kustomize
+  resources:
+  - title: Backstage Software Templates
+    url: https://backstage.io/docs/features/software-templates/
+    kind: doc
+  - title: The Twelve-Factor App
+    url: https://12factor.net/
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Golden Paths & Paved Roads in your own words and trace how it interacts with adjacent layers.
+  - Verify Golden Paths & Paved Roads hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-self-service
+  title: Self-Service Infrastructure & Guardrails
+  summary: Expose on-demand environments and databases through APIs or claims, with quotas, TTLs, and policy checks enforced
+    behind the interface rather than by tickets.
+  prereq_ids:
+  - cds-developer-portal
+  - cds-golden-paths
+  - cds-policy-as-code
+  resources:
+  - title: Crossplane Documentation
+    url: https://docs.crossplane.io/
+    kind: doc
+  - title: Kubernetes Custom Resources
+    url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Self-Service Infrastructure & Guardrails in your own words and trace how it interacts with adjacent layers.
+  - Verify Self-Service Infrastructure & Guardrails hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-multitenancy
+  title: Multi-Tenancy & Isolation
+  summary: Separate tenants by namespace, cluster, or account according to trust level, and enforce quotas, network policy,
+    and cost attribution at the chosen boundary.
+  prereq_ids:
+  - cds-platform-engineering
+  - cds-k8s-rbac
+  - cds-k8s-network-policy
+  resources:
+  - title: Kubernetes Multi-Tenancy
+    url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+    kind: doc
+  - title: Pod Security Standards
+    url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+    kind: doc
+  best_practices:
+  - Pick the isolation boundary from the threat model, not from convenience.
+  - Apply ResourceQuota and LimitRange to every tenant namespace.
+  - Label every workload with tenant and owner for cost and incident routing.
+  phase: 'Phase 4: Observability, SRE & Security'
+- id: cds-secrets-management
+  title: Secrets Management & Rotation
+  summary: Centralize secrets in a cloud secret manager, Vault, or OpenBao, issue short-lived dynamic credentials, sync them
+    into workloads, and rotate on a schedule you can prove.
+  prereq_ids:
+  - cds-k8s-config-secrets
+  - cds-cloud-identity
+  resources:
+  - title: HashiCorp Vault Documentation
+    url: https://developer.hashicorp.com/vault/docs
+    kind: doc
+  - title: External Secrets Operator
+    url: https://external-secrets.io/latest/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Secrets Management & Rotation in your own words and trace how it interacts with adjacent layers.
+  - Verify Secrets Management & Rotation hands-on in a lab or minimal reproducible example and record one common failure mode.
+- id: cds-admission-control
+  title: Admission Control & Policy Enforcement
+  summary: Block non-compliant workloads at admission with Kyverno, Gatekeeper, or Pod Security Admission, and test failure
+    policy before enabling it cluster-wide.
+  prereq_ids:
+  - cds-k8s-rbac
+  - cds-policy-as-code
+  - cds-supply-chain-security
+  resources:
+  - title: Kubernetes Admission Controllers
+    url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+    kind: doc
+  - title: Kyverno Documentation
+    url: https://kyverno.io/docs/
+    kind: doc
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Admission Control & Policy Enforcement in your own words and trace how it interacts with adjacent layers.
+  - Verify Admission Control & Policy Enforcement hands-on in a lab or minimal reproducible example and record one common
+    failure mode.
+- id: cds-cis-benchmarks
+  title: CIS Benchmarks & Host Hardening
+  summary: Apply CIS baselines to Linux hosts and Kubernetes components, scan on a schedule with kube-bench and image scanners,
+    and document every justified deviation.
+  prereq_ids:
+  - cds-linux-permissions
+  - cds-k8s-architecture
+  resources:
+  - title: CIS Benchmarks
+    url: https://www.cisecurity.org/cis-benchmarks
+    kind: doc
+  - title: Kubernetes Security
+    url: https://kubernetes.io/docs/concepts/security/
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain CIS Benchmarks & Host Hardening in your own words and trace how it interacts with adjacent layers.
+  - Verify CIS Benchmarks & Host Hardening hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-audit-compliance
+  title: Audit Logging & Compliance as Code
+  summary: Enable control-plane and cloud audit logs with tamper-resistant retention, map controls to ISO 27001, SOC 2, or
+    PCI DSS, and collect evidence automatically.
+  prereq_ids:
+  - cds-cis-benchmarks
+  - cds-policy-as-code
+  resources:
+  - title: Kubernetes Audit Logging
+    url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+    kind: doc
+  - title: NIST SP 800-53 Controls
+    url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+    kind: guide
+  phase: 'Phase 4: Observability, SRE & Security'
+  best_practices:
+  - Explain Audit Logging & Compliance as Code in your own words and trace how it interacts with adjacent layers.
+  - Verify Audit Logging & Compliance as Code hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-rightsizing
+  title: Rightsizing Compute & Commitments
+  summary: Use utilization history and VPA recommendations to resize requests and instances, then cover steady baseline with
+    savings plans or committed use rather than over-buying.
+  prereq_ids:
+  - cds-cloud-cost-awareness
+  - cds-metrics-prometheus
+  resources:
+  - title: FinOps Foundation Framework
+    url: https://www.finops.org/framework/
+    kind: guide
+  - title: Vertical Pod Autoscaler
+    url: https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Rightsizing Compute & Commitments in your own words and trace how it interacts with adjacent layers.
+  - Verify Rightsizing Compute & Commitments hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-storage-classes
+  title: Storage Tiers, IOPS & Lifecycle
+  summary: Match storage class and tier to access frequency and latency, apply lifecycle transitions and expiration, and watch
+    the cost per gigabyte and per IOPS.
+  prereq_ids:
+  - cds-cloud-storage
+  - cds-k8s-storage
+  - cds-cloud-cost-awareness
+  resources:
+  - title: Kubernetes Storage Classes
+    url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+    kind: doc
+  - title: Amazon S3 Storage Classes
+    url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Storage Tiers, IOPS & Lifecycle in your own words and trace how it interacts with adjacent layers.
+  - Verify Storage Tiers, IOPS & Lifecycle hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-network-egress
+  title: Network Egress & Data Transfer Cost
+  summary: Trace where bytes leave the VPC or region, replace avoidable egress with private endpoints, peering, or caching,
+    and model transfer cost before architecture review.
+  prereq_ids:
+  - cds-cloud-routing-nat
+  - cds-cloud-cost-awareness
+  - cds-hybrid-connectivity
+  resources:
+  - title: AWS VPC Pricing
+    url: https://aws.amazon.com/ec2/pricing/on-demand/
+    kind: doc
+  - title: Google Cloud Network Pricing
+    url: https://cloud.google.com/vpc/network-pricing
+    kind: doc
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - Explain Network Egress & Data Transfer Cost in your own words and trace how it interacts with adjacent layers.
+  - Verify Network Egress & Data Transfer Cost hands-on in a lab or minimal reproducible example and record one common failure
+    mode.
+- id: cds-finops
+  title: 'FinOps: Allocation, Budgets & Unit Economics'
+  summary: Allocate spend by team and service with tags and labels, forecast with budgets and anomaly alerts, and report cost
+    per request or tenant to drive decisions.
+  prereq_ids:
+  - cds-rightsizing
+  - cds-storage-classes
+  - cds-network-egress
+  resources:
+  - title: FinOps Framework
+    url: https://www.finops.org/framework/
+    kind: guide
+  - title: Google Cloud Budgets & Alerts
+    url: https://cloud.google.com/billing/docs/how-to/budgets
+    kind: doc
+  best_practices:
+  - Enforce mandatory cost tags at provisioning time, not by retroactive cleanup.
+  - Review unit cost alongside uptime and latency in every service review.
+  - Give each team a budget they can see and act on before finance escalates.
+  phase: 'Phase 4: Observability, SRE & Security'
+- id: cds-capstone-platform
+  title: 'Capstone: Production-Grade Internal Platform'
+  summary: Deliver a self-service platform with GitOps delivery, tenant isolation, secret injection, admission policy, observability,
+    and an SLO-backed onboarding path.
+  prereq_ids:
+  - cds-self-service
+  - cds-multitenancy
+  - cds-secrets-management
+  - cds-admission-control
+  - cds-slo-sli
+  - cds-managed-kubernetes
+  - cds-compose
+  resources:
+  - title: CNCF Platforms White Paper
+    url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+    kind: doc
+  - title: The Twelve-Factor App
+    url: https://12factor.net/
+    kind: doc
+  phase: 'Phase 5: Platform Architecture & Capstone'
+  best_practices:
+  - 'Explain Capstone: Production-Grade Internal Platform in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Capstone: Production-Grade Internal Platform hands-on in a lab or minimal reproducible example and record one
+    common failure mode.'
+- id: cds-capstone-sre
+  title: 'Capstone: SRE Incident & DR Exercise'
+  summary: Operate a service under load, define its SLOs, inject failures, lead a simulated incident, restore from backup,
+    and publish a blameless postmortem with fixes.
+  prereq_ids:
+  - cds-slo-sli
+  - cds-incident-command
+  - cds-disaster-recovery
+  - cds-chaos-engineering
+  - cds-postmortems
+  - cds-capacity-performance
+  - cds-k8s-troubleshooting
+  - cds-k8s-cluster-lifecycle
+  - cds-tracing-otel
+  resources:
+  - title: The Site Reliability Workbook
+    url: https://sre.google/workbook/table-of-contents/
+    kind: guide
+  - title: DORA Research Program
+    url: https://dora.dev/
+    kind: guide
+  phase: 'Phase 5: Platform Architecture & Capstone'
+  best_practices:
+  - 'Explain Capstone: SRE Incident & DR Exercise in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Capstone: SRE Incident & DR Exercise hands-on in a lab or minimal reproducible example and record one common failure
+    mode.'
+- id: cds-capstone-architecture
+  title: 'Capstone: Multi-Region Cloud Architecture'
+  summary: Design and defend a hybrid, multi-region architecture covering identity, network segmentation, data residency,
+    DR tiers, compliance evidence, and a cost model.
+  prereq_ids:
+  - cds-multicloud
+  - cds-hybrid-connectivity
+  - cds-iam-least-privilege
+  - cds-audit-compliance
+  - cds-cloud-cost-awareness
+  - cds-redundancy-ha
+  - cds-serverless-events
+  - cds-cloud-governance
+  resources:
+  - title: AWS Well-Architected Framework
+    url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    kind: guide
+  - title: Azure Well-Architected Framework
+    url: https://learn.microsoft.com/en-us/azure/well-architected/
+    kind: guide
+  phase: 'Phase 5: Platform Architecture & Capstone'
+  best_practices:
+  - 'Explain Capstone: Multi-Region Cloud Architecture in your own words and trace how it interacts with adjacent layers.'
+  - 'Verify Capstone: Multi-Region Cloud Architecture hands-on in a lab or minimal reproducible example and record one common
+    failure mode.'
+- id: cds-certifications
+  title: 'Certification Map: AWS, Azure, GCP, CKA & Terraform'
+  summary: Compare associate and professional cloud certifications, CKA/CKAD/CKS for Kubernetes, and Terraform or OpenTofu
+    associate, then sequence exams around the work you already do.
+  prereq_ids:
+  - cds-cloud-compute
+  - cds-k8s-workloads
+  - cds-terraform-fundamentals
+  - cds-ci-pipelines
+  resources:
+  - title: Certified Kubernetes Administrator
+    url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+    kind: guide
+  - title: AWS Certification
+    url: https://aws.amazon.com/certification/
+    kind: guide
+  phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  best_practices:
+  - 'Explain Certification Map: AWS, Azure, GCP, CKA & Terraform in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify Certification Map: AWS, Azure, GCP, CKA & Terraform hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'
+- id: cds-portfolio-interview
+  title: 'Final Defense: Portfolio, Design Reviews & Interviews'
+  summary: Package capstone repositories, architecture decision records, and postmortems into a portfolio, and rehearse trade-off
+    and troubleshooting interviews aloud.
+  prereq_ids:
+  - cds-capstone-platform
+  - cds-capstone-sre
+  - cds-capstone-architecture
+  - cds-certifications
+  resources:
+  - title: Google SRE Books
+    url: https://sre.google/books/
+    kind: guide
+  - title: 'roadmap.sh: DevOps Roadmap'
+    url: https://roadmap.sh/devops
+    kind: doc
+  phase: 'Phase 5: Platform Architecture & Capstone'
+  best_practices:
+  - 'Explain Final Defense: Portfolio, Design Reviews & Interviews in your own words and trace how it interacts with adjacent
+    layers.'
+  - 'Verify Final Defense: Portfolio, Design Reviews & Interviews hands-on in a lab or minimal reproducible example and record
+    one common failure mode.'

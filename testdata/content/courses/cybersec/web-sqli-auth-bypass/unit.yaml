@@ -1,0 +1,7 @@
+slug: web-sqli-auth-bypass
+title: SQL Injection & Parameterized Remediation
+mode: ctf
+category: Web Security
+difficulty: medium
+points: 100
+tags: [sqli, web, pdo, pgx, owasp]

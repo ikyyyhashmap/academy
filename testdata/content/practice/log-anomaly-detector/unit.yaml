@@ -1,0 +1,7 @@
+slug: log-anomaly-detector
+title: Sliding-Window Auth Log Anomaly Detector
+mode: code
+category: Detection Engineering
+difficulty: medium
+points: 100
+tags: [siem, detection, sliding-window, logs]

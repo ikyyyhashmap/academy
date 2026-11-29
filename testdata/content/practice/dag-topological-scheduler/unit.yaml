@@ -1,0 +1,7 @@
+slug: dag-topological-scheduler
+title: DAG Topological Build Scheduler
+mode: code
+category: Algorithms
+difficulty: medium
+points: 100
+tags: [dag, topological-sort, kahn, heap, graphs]

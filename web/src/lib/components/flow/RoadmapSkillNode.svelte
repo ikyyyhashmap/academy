@@ -5,9 +5,11 @@
 
   interface SkillNodeData {
     title: string;
+    phase?: string;
     status: NodeStatus;
     unitCount: number;
     selected?: boolean;
+    dimmed?: boolean;
   }
 
   let { data }: NodeProps & { data: SkillNodeData } = $props();
@@ -28,6 +30,7 @@
   class:is-done={data.status === 'done'}
   class:is-locked={data.status === 'locked'}
   class:is-selected={Boolean(data.selected)}
+  class:is-dimmed={Boolean(data.dimmed)}
 >
   <Handle type="target" position={Position.Left} />
   <div class="node-head">
@@ -44,6 +47,9 @@
     </span>
   </div>
   <div class="node-title">{data.title}</div>
+  {#if data.phase}
+    <div class="node-phase font-mono">{data.phase}</div>
+  {/if}
   <Handle type="source" position={Position.Right} />
 </div>
 
@@ -77,6 +83,10 @@
     opacity: 0.72;
   }
 
+  .skill-node.is-dimmed {
+    opacity: 0.25;
+  }
+
   .node-head {
     display: flex;
     align-items: center;
@@ -89,5 +99,12 @@
     font-size: 12.5px;
     font-weight: 600;
     line-height: 1.3;
+  }
+
+  .node-phase {
+    margin-block-start: 0.25rem;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.2;
   }
 </style>

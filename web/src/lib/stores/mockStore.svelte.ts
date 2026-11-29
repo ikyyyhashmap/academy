@@ -23,6 +23,7 @@ import type {
   Exam,
   LabSession,
   LeaderboardEntry,
+  RoadmapNode,
   NodeStatus,
   Roadmap,
   Submission,
@@ -1780,37 +1781,62 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
     ]);
 
     if (rmRes.status === 'fulfilled' && rmRes.value.length > 0) {
-      for (const apiRm of rmRes.value) {
-        const existing = this.roadmaps.find((r) => r.slug === apiRm.slug);
-        if (existing) {
-          existing.title = apiRm.title;
-          existing.track = apiRm.track;
-          existing.description = apiRm.description;
-        } else {
-          const rawNodes = apiRm.spec?.nodes ?? [];
-          const depthMap = new Map<string, number>();
-          const getDepth = (id: string, seen = new Set<string>()): number => {
-            if (depthMap.has(id)) return depthMap.get(id)!;
-            if (seen.has(id)) return 0;
-            seen.add(id);
-            const n = rawNodes.find((x) => x.id === id);
-            const d = n?.prereq_ids?.length || n?.prereqIds?.length
-              ? Math.max(...(n.prereq_ids ?? n.prereqIds ?? []).map((pid) => getDepth(pid, seen) + 1))
-              : 0;
-            depthMap.set(id, d);
-            return d;
-          };
-          const rowCountByDepth = new Map<number, number>();
-          const nodes = rawNodes.map((n) => {
-            const d = getDepth(n.id);
-            const row = rowCountByDepth.get(d) ?? 0;
-            rowCountByDepth.set(d, row + 1);
-            return {
+      this.roadmaps = rmRes.value.map((apiRm) => {
+        const rawNodes = apiRm.spec?.nodes ?? [];
+        const depthMap = new Map<string, number>();
+        const getDepth = (id: string, seen = new Set<string>()): number => {
+          if (depthMap.has(id)) return depthMap.get(id)!;
+          if (seen.has(id)) return 0;
+          seen.add(id);
+          const n = rawNodes.find((x) => x.id === id);
+          const pids = n?.prereq_ids ?? n?.prereqIds ?? [];
+          const d = pids.length
+            ? Math.max(...pids.map((pid) => getDepth(pid, seen) + 1))
+            : 0;
+          depthMap.set(id, d);
+          return d;
+        };
+
+        const layers = new Map<number, typeof rawNodes>();
+        for (const n of rawNodes) {
+          const d = getDepth(n.id);
+          const list = layers.get(d) ?? [];
+          list.push(n);
+          layers.set(d, list);
+        }
+
+        const sortedDepths = [...layers.keys()].sort((a, b) => a - b);
+        const yById = new Map<string, number>();
+        const nodes: RoadmapNode[] = [];
+
+        for (const d of sortedDepths) {
+          const layer = layers.get(d)!;
+          if (d > 0) {
+            layer.sort((a, b) => {
+              const aPids = a.prereq_ids ?? a.prereqIds ?? [];
+              const bPids = b.prereq_ids ?? b.prereqIds ?? [];
+              const aAvg = aPids.length
+                ? aPids.reduce((sum, pid) => sum + (yById.get(pid) ?? 0), 0) / aPids.length
+                : 0;
+              const bAvg = bPids.length
+                ? bPids.reduce((sum, pid) => sum + (yById.get(pid) ?? 0), 0) / bPids.length
+                : 0;
+              return aAvg - bAvg;
+            });
+          }
+
+          const layerSize = layer.length;
+          layer.forEach((n, row) => {
+            const x = 40 + d * 270;
+            const y = Math.round((row - (layerSize - 1) / 2) * 145);
+            yById.set(n.id, y);
+            nodes.push({
               id: n.id,
               title: n.title,
+              phase: n.phase ?? `Phase ${Math.floor(d / 3) + 1}`,
               summary: n.summary ?? `${n.title} module`,
-              x: 40 + d * 280,
-              y: 60 + row * 170,
+              x,
+              y,
               prereqIds: n.prereq_ids ?? n.prereqIds ?? [],
               unitSlugs: n.unit_slugs ?? n.unitSlugs ?? [],
               resources: (n.resources ?? []).map((r) => ({
@@ -1819,24 +1845,22 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
                 kind: (r.kind as 'doc' | 'rfc' | 'guide' | 'video') || 'doc'
               })),
               bestPractices: n.best_practices ?? n.bestPractices ?? []
-            };
+            });
           });
-          const edges = nodes.flatMap((n) =>
-            n.prereqIds.map((pid) => ({ id: `${apiRm.slug}-${pid}-${n.id}`, source: pid, target: n.id }))
-          );
-          this.roadmaps = [
-            ...this.roadmaps,
-            {
-              slug: apiRm.slug,
-              title: apiRm.title,
-              track: apiRm.track,
-              description: apiRm.description,
-              nodes,
-              edges
-            }
-          ];
         }
-      }
+
+        const edges = nodes.flatMap((n) =>
+          n.prereqIds.map((pid) => ({ id: `${apiRm.slug}-${pid}-${n.id}`, source: pid, target: n.id }))
+        );
+        return {
+          slug: apiRm.slug,
+          title: apiRm.title,
+          track: apiRm.track,
+          description: apiRm.description,
+          nodes,
+          edges
+        };
+      });
     }
 
     if (unitRes.status === 'fulfilled' && unitRes.value.length > 0) {

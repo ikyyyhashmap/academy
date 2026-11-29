@@ -1,0 +1,7 @@
+slug: systemd-service-recovery
+title: Systemd Service Recovery & Hardening
+mode: ctf
+category: Linux & SRE
+difficulty: medium
+points: 100
+tags: [systemd, journalctl, oom, sre, hardening]

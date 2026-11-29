@@ -16,9 +16,19 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDirectory failed: %v", err)
 	}
-	if len(b.Roadmaps) != 4 || len(b.Units) != 12 || len(b.Exams) != 2 || len(b.BlogPosts) != 5 {
+	if len(b.Roadmaps) != 4 || len(b.Units) != 20 || len(b.Exams) != 2 || len(b.BlogPosts) != 5 {
 		t.Fatalf("unexpected fixture counts: roadmaps=%d units=%d exams=%d blog=%d",
 			len(b.Roadmaps), len(b.Units), len(b.Exams), len(b.BlogPosts))
+	}
+	for _, rm := range b.Roadmaps {
+		for _, n := range rm.Nodes {
+			if strings.TrimSpace(n.Phase) == "" {
+				t.Fatalf("roadmap %s node %s missing phase", rm.Slug, n.ID)
+			}
+			if len(n.BestPractices) == 0 {
+				t.Fatalf("roadmap %s node %s missing best_practices", rm.Slug, n.ID)
+			}
+		}
 	}
 	wantUnits := map[string]struct {
 		tests  int
@@ -28,6 +38,11 @@ func TestLoadFixtureDirectory(t *testing.T) {
 		"cidr-longest-prefix-match": {tests: 3, hidden: 2},
 		"bgp-best-path-selection":   {tests: 4, hidden: 3},
 		"mpls-label-stack-trace":    {tests: 4, hidden: 3},
+		"subnet-vlsm-planner":       {tests: 4, hidden: 3},
+		"log-anomaly-detector":      {tests: 4, hidden: 3},
+		"slo-error-budget-burn":     {tests: 4, hidden: 3},
+		"lru-cache-engine":          {tests: 4, hidden: 3},
+		"dag-topological-scheduler": {tests: 4, hidden: 3},
 	}
 	seenUnits := make(map[string]bool, len(wantUnits))
 	for _, u := range b.Units {

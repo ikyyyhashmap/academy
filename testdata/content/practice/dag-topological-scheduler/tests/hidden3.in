@@ -1,0 +1,10 @@
+5 4
+lint
+build
+test
+pkg
+deploy
+lint build
+build test
+build pkg
+test deploy

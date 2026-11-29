@@ -14,6 +14,7 @@ export interface ResourceLink {
 export interface RoadmapNode {
   id: string;
   title: string;
+  phase?: string;
   summary: string;
   x: number;
   y: number;
