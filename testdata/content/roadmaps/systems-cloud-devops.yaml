@@ -1,0 +1,45 @@
+slug: systems-cloud-devops
+title: Systems, Cloud & DevOps
+track: Systems & Cloud
+description: Linux server administration, web/database stacks, containers, observability, backups, and production operations.
+nodes:
+  - id: ops-linux
+    title: Linux Administration & Shell
+    prereq_ids: []
+    unit_slugs: [linux-privesc-suid]
+    resources: []
+  - id: ops-net
+    title: Server Networking & Routing
+    prereq_ids: [ops-linux]
+    unit_slugs: [routeros-static-recursive-routing]
+    resources: []
+  - id: ops-sec
+    title: Server Hardening & Access Control
+    prereq_ids: [ops-linux]
+    unit_slugs: [ssh-ufw-fail2ban-hardening]
+    resources: []
+  - id: ops-web
+    title: Web Servers, Reverse Proxy & TLS
+    prereq_ids: [ops-net, ops-sec]
+    unit_slugs: [nginx-php-mariadb-stack]
+    resources: []
+  - id: ops-containers
+    title: Containers & Orchestration (Podman/Nomad)
+    prereq_ids: [ops-web]
+    unit_slugs: []
+    resources: []
+  - id: ops-backup
+    title: Automated Backups & Restore Drills
+    prereq_ids: [ops-web]
+    unit_slugs: [linux-backup-monitoring-troubleshooting]
+    resources: []
+  - id: ops-observability
+    title: Monitoring, Logging & Alerting
+    prereq_ids: [ops-containers, ops-backup]
+    unit_slugs: []
+    resources: []
+  - id: ops-sre
+    title: Production Troubleshooting & SRE
+    prereq_ids: [ops-observability]
+    unit_slugs: [ospf-neighbor-troubleshooting]
+    resources: []
