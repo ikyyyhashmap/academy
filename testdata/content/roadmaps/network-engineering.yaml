@@ -1,49 +1,1530 @@
 slug: network-engineering
-title: Network Engineering
+title: Network Engineering (Foundations to MPLS & Beyond)
 track: Networking
-description: Vendor-neutral networking from IPv4/CIDR and switching through OSPF, BGP, MPLS, and service-provider operations.
+description: A complete, vendor-neutral network engineering path from cabling and subnetting through switching, routing, MPLS, segment routing, data center fabrics, cloud, security, automation, design, and capstone operations.
 nodes:
-  - id: net-ip-cidr
-    title: IPv4, Subnetting & Longest Prefix Match
+  - id: ne-orientation
+    title: "Network Engineering Career & Study Map"
+    summary: "Map the whole discipline, the roles that use it, and a study cadence that moves from packets to production architecture."
     prereq_ids: []
+    resources:
+      - title: "Cloudflare Learning Center: How the Internet Works"
+        url: https://www.cloudflare.com/learning/
+        kind: doc
+      - title: "Cisco Learning Network: Career Paths"
+        url: https://learningnetwork.cisco.com/s/
+        kind: guide
+
+  - id: ne-lab-setup
+    title: "Home Lab: GNS3, EVE-NG, Containerlab & CML"
+    summary: "Stand up reproducible virtual labs with FRR, Arista cEOS, Nokia SR Linux, MikroTik CHR, and Linux nodes so every later topic can be practiced."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "Containerlab Lab Examples"
+        url: https://containerlab.dev/lab-examples/lab-examples/
+        kind: guide
+      - title: "GNS3 Documentation"
+        url: https://docs.gns3.com/
+        kind: doc
+
+  - id: ne-linux-toolbox
+    title: "Linux, iproute2 & Packet Tooling"
+    summary: "Use ip, ss, tc, tcpdump, iperf3, nmap, conntrack, and network namespaces as daily diagnostic instruments."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "iproute2 Manual Pages"
+        url: https://man7.org/linux/man-pages/man8/ip.8.html
+        kind: doc
+      - title: "Wireshark Command-Line Tools: tshark"
+        url: https://www.wireshark.org/docs/man-pages/tshark.html
+        kind: doc
+
+  - id: ne-python-git
+    title: "Python, Git, JSON & YAML for Network Engineers"
+    summary: "Read and write structured data, version configurations and scripts, and automate repetitive verification without a vendor platform."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "Pro Git Book"
+        url: https://git-scm.com/book/en/v2
+        kind: guide
+      - title: "Python for Network Engineers"
+        url: https://pynet.twb-tech.com/
+        kind: guide
+
+  - id: ne-osi-walk
+    title: "OSI/TCP-IP Model & Encapsulation Walk"
+    summary: "Follow one HTTP request from application data to bits and back, including headers, MTU, ARP/ND, and path selection."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "RFC 1122: Host Requirements"
+        url: https://datatracker.ietf.org/doc/html/rfc1122
+        kind: rfc
+      - title: "Cloudflare: What is the OSI Model?"
+        url: https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
+        kind: doc
+
+  - id: ne-tcp-udp
+    title: "TCP, UDP, Ports & Flow Control"
+    summary: "Understand handshakes, windowing, retransmission, congestion control, UDP behavior, and how stateful devices track flows."
+    prereq_ids: [ne-osi-walk]
+    resources:
+      - title: "RFC 9293: Transmission Control Protocol"
+        url: https://datatracker.ietf.org/doc/html/rfc9293
+        kind: rfc
+      - title: "RFC 768: User Datagram Protocol"
+        url: https://datatracker.ietf.org/doc/html/rfc768
+        kind: rfc
+
+  - id: ne-physical
+    title: "Cabling, Optics, PoE & the Physical Layer"
+    summary: "Choose copper, multimode, and single-mode media; read optic budgets, connector types, PoE classes, and structured-cabling limits."
+    prereq_ids: [ne-osi-walk, ne-lab-setup]
+    resources:
+      - title: "Fiber Optic Association Reference Guide"
+        url: https://www.thefoa.org/tech/ref/
+        kind: guide
+      - title: "IEEE 802.3bt PoE Standard Overview"
+        url: https://standards.ieee.org/ieee/802.3bt/6749/
+        kind: doc
+
+  - id: ne-ethernet
+    title: "Ethernet, MAC Addressing & Frame Forwarding"
+    summary: "Trace a frame through learning, flooding, forwarding, and aging; understand EtherTypes, FCS, jumbo frames, and duplex mismatches."
+    prereq_ids: [ne-physical]
+    resources:
+      - title: "IEEE 802.3 Ethernet Standard"
+        url: https://standards.ieee.org/ieee/802.3/10422/
+        kind: doc
+      - title: "Wireshark Display Filter Reference: Ethernet"
+        url: https://www.wireshark.org/docs/dfref/e/eth.html
+        kind: doc
+
+  - id: ne-device-arch
+    title: "Network Device Architecture: ASIC, TCAM & Buffers"
+    summary: "Understand forwarding ASICs, TCAM lookups, control-plane policing, packet buffers, and why line-rate behavior differs from lab software routers."
+    prereq_ids: [ne-ethernet]
+    resources:
+      - title: "DPDK: Data Plane Development Kit Architecture"
+        url: https://www.dpdk.org/
+        kind: doc
+      - title: "RFC 1812: Router Requirements"
+        url: https://datatracker.ietf.org/doc/html/rfc1812
+        kind: rfc
+
+  - id: ne-wireshark
+    title: "Wireshark & Packet-Level Analysis"
+    summary: "Capture at the right vantage point, decode tunnels, follow streams, spot retransmissions and loops, and export evidence."
+    prereq_ids: [ne-ethernet, ne-linux-toolbox]
+    resources:
+      - title: "Wireshark User's Guide"
+        url: https://www.wireshark.org/docs/wsug_html_chunked/
+        kind: doc
+      - title: "Wireshark Sample Captures"
+        url: https://wiki.wireshark.org/SampleCaptures
+        kind: guide
+
+  - id: ne-wireless
+    title: "Wi-Fi 6/6E/7, RF & Controller Architecture"
+    summary: "Cover RF math, channel planning, roaming, WPA3, CAPWAP/cloud controllers, and wireless troubleshooting from the client and the air."
+    prereq_ids: [ne-physical]
+    resources:
+      - title: "Wi-Fi Alliance: MAC and PHY Specifications"
+        url: https://www.wi-fi.org/wi-fi-macphy
+        kind: doc
+      - title: "RFC 5416: Control and Provisioning of Wireless Access Points"
+        url: https://datatracker.ietf.org/doc/html/rfc5416
+        kind: rfc
+
+  - id: ne-optical
+    title: "Optical Transport: DWDM, OTN & Coherent Optics"
+    summary: "Plan wavelengths, optical budgets, ROADM/OADM rings, OTN framing, and coherent line rates for metro and long-haul transport."
+    prereq_ids: [ne-physical]
+    resources:
+      - title: "ITU-T Optical Transport Network Recommendations"
+        url: https://www.itu.int/rec/T-REC-G.709
+        kind: doc
+      - title: "Fiber Optic Association: Optical Networks"
+        url: https://www.thefoa.org/tech/ref/
+        kind: guide
+
+  - id: ne-access-networks
+    title: "Access Networks: PON, DOCSIS & Fixed Wireless"
+    summary: "Compare GPON, XGS-PON, 25G/50G-PON, DOCSIS, DSL, and fixed wireless access, including subscriber VLAN/VC models and last-mile failure modes."
+    prereq_ids: [ne-physical, ne-vlan]
+    resources:
+      - title: "ITU-T G.984: GPON"
+        url: https://www.itu.int/rec/T-REC-G.984
+        kind: doc
+      - title: "CableLabs: DOCSIS Specifications"
+        url: https://www.cablelabs.com/specifications/docsis
+        kind: doc
+
+  - id: ne-network-time
+    title: "NTP, PTP & Network Synchronization"
+    summary: "Keep logs, certificates, routing timers, and financial/industrial systems aligned with stratified NTP and hardware-timestamped PTP."
+    prereq_ids: [ne-tcp-udp]
+    resources:
+      - title: "RFC 5905: Network Time Protocol Version 4"
+        url: https://datatracker.ietf.org/doc/html/rfc5905
+        kind: rfc
+      - title: "NTP Documentation"
+        url: https://www.ntp.org/documentation/
+        kind: doc
+
+  - id: ne-vlan
+    title: "VLANs, 802.1Q Trunking & Inter-VLAN Routing"
+    summary: "Segment broadcast domains, design trunk/native VLAN policy, and route between VLANs with SVIs or router-on-a-stick."
+    prereq_ids: [ne-ethernet]
+    resources:
+      - title: "IEEE 802.1Q Bridges and Bridged Networks"
+        url: https://standards.ieee.org/ieee/802.1Q/10323/
+        kind: doc
+      - title: "Cisco: VLAN Configuration Guide"
+        url: https://www.cisco.com/c/en/us/support/docs/lan-switching/vlan/5235-16.html
+        kind: guide
+    best_practices:
+      - "Never use VLAN 1 for user or management traffic."
+      - "Prune trunks to the VLANs actually required and document native-VLAN choices."
+      - "Keep voice, management, guest, and OT traffic in separate VLANs with explicit policy."
+
+  - id: ne-vendor-cli
+    title: "Vendor Platform Fluency: IOS-XE, NX-OS & Junos"
+    summary: "Practise candidate configuration, commit/rollback, show and debug commands, image upgrades, and licensing on production platforms."
+    prereq_ids: [ne-vlan, ne-lab-setup]
+    resources:
+      - title: "Cisco IOS-XE Configuration Guides"
+        url: https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html
+        kind: doc
+      - title: "Juniper Junos CLI Guide"
+        url: https://www.juniper.net/documentation/us/en/software/junos/cli/topics/concept/junos-cli-command-modes.html
+        kind: doc
+
+  - id: ne-stp
+    title: "STP, RSTP, MSTP & Loop Prevention"
+    summary: "Reason about root election, port roles, timers, topology changes, and design loops out instead of relying on blocking."
+    prereq_ids: [ne-vlan]
+    resources:
+      - title: "IEEE 802.1Q: Bridges and Bridged Networks"
+        url: https://standards.ieee.org/ieee/802.1Q/10323/
+        kind: doc
+      - title: "Cisco: Understanding STP"
+        url: https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html
+        kind: guide
+
+  - id: ne-lag
+    title: "Link Aggregation: LACP, MC-LAG & vPC"
+    summary: "Bundle links with LACP, hash flows correctly, and extend redundancy across devices with MLAG/vPC while avoiding split-brain."
+    prereq_ids: [ne-vlan]
+    resources:
+      - title: "IEEE 802.1AX Link Aggregation"
+        url: https://standards.ieee.org/ieee/802.1AX/6768/
+        kind: doc
+      - title: "Cisco: vPC Best Practices"
+        url: https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/93x/vpc/b-cisco-nexus-9000-series-nx-os-virtual-port-channel-guide/b-cisco-nexus-9000-vpc.html
+        kind: guide
+
+  - id: ne-l2-security
+    title: "L2 Hardening: Port Security, DHCP Snooping & DAI"
+    summary: "Stop rogue DHCP, ARP spoofing, CAM-table exhaustion, BPDU injection, and unauthorized access at the access edge."
+    prereq_ids: [ne-vlan]
+    resources:
+      - title: "Cisco: Layer 2 Security Best Practices"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html
+        kind: guide
+      - title: "NSA: Network Infrastructure Security Guide"
+        url: https://media.defense.gov/2022/Jun/15/2003018261/-1/-1/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF
+        kind: guide
+
+  - id: ne-advanced-l2
+    title: "QinQ, Private VLANs & L2 Extension Concepts"
+    summary: "Scale service-provider and multi-tenant L2 with tag stacking, isolated communities, and the service models that later become pseudowires."
+    prereq_ids: [ne-vlan, ne-stp]
+    resources:
+      - title: "IEEE 802.1ad Provider Bridges"
+        url: https://standards.ieee.org/ieee/802.1ad/3374/
+        kind: doc
+      - title: "RFC 4761: VPLS Using BGP"
+        url: https://datatracker.ietf.org/doc/html/rfc4761
+        kind: rfc
+      - title: "RFC 4762: VPLS Using LDP"
+        url: https://datatracker.ietf.org/doc/html/rfc4762
+        kind: rfc
+
+  - id: ne-visibility
+    title: "IP SLA, SPAN/ERSPAN & Packet Brokerage"
+    summary: "Place synthetic probes and mirrored captures where they can prove reachability, latency, and application behavior without overloading the network."
+    prereq_ids: [ne-wireshark, ne-static-routing]
+    resources:
+      - title: "Cisco: IP SLA Configuration Guide"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book.html
+        kind: guide
+      - title: "Wireshark: Capturing Live Network Data"
+        url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+        kind: doc
+
+  - id: ne-l2-tshoot
+    title: "L2 Troubleshooting War Room"
+    summary: "Diagnose loops, trunk mismatches, MTU black holes, MAC flaps, err-disabled ports, and intermittent wireless/L2 paths methodically."
+    prereq_ids: [ne-stp, ne-lag, ne-l2-security, ne-wireshark]
+    resources:
+      - title: "Cisco: Troubleshooting VLAN and Trunk Issues"
+        url: https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/10565-trouble-vlan.html
+        kind: guide
+      - title: "PacketLife Cheat Sheets"
+        url: https://networklessons.com/
+        kind: guide
+
+  - id: ne-ipam
+    title: "IPAM, DCIM & Source of Truth (NetBox)"
+    summary: "Model sites, racks, devices, prefixes, VLANs, and circuits as authoritative data that templates, IP plans, and CI pipelines consume."
+    prereq_ids: [ne-ipv4, ne-python-git]
+    resources:
+      - title: "NetBox Documentation"
+        url: https://netbox.readthedocs.io/
+        kind: doc
+      - title: "RFC 8345: A YANG Data Model for Network Topologies"
+        url: https://datatracker.ietf.org/doc/html/rfc8345
+        kind: rfc
+    best_practices:
+      - "Treat the source of truth as production data: review changes, back it up, and test restores."
+      - "Allocate prefixes and VLANs from IPAM, never from a spreadsheet or a device config."
+
+  - id: ne-ipv4
+    title: "IPv4 Addressing, VLSM & Longest-Prefix Match"
+    summary: "Subnet at speed, size VLSM allocations, summarize addresses, and prove how the FIB picks the most specific route."
+    prereq_ids: [ne-ethernet]
     unit_slugs: [cidr-longest-prefix-match]
     resources:
-      - title: RFC 4632 CIDR Architecture
+      - title: "RFC 4632: CIDR"
         url: https://datatracker.ietf.org/doc/html/rfc4632
-  - id: net-static-pbr
-    title: Static Routing, Failover & PBR
-    prereq_ids: [net-ip-cidr]
+        kind: rfc
+      - title: "RFC 1918: Private Address Allocation"
+        url: https://datatracker.ietf.org/doc/html/rfc1918
+        kind: rfc
+    best_practices:
+      - "Document an addressing plan with room to grow before deploying."
+      - "Summarize at area and site boundaries; avoid leaking more-specifics unnecessarily."
+      - "Reserve a consistent block for loopbacks, point-to-point links, and management."
+
+  - id: ne-ipv6
+    title: "IPv6 Addressing, SLAAC, ND & DHCPv6"
+    summary: "Plan /48s and /56s, understand EUI-64 and privacy addresses, neighbor discovery, RA flags, and DHCPv6 modes."
+    prereq_ids: [ne-ipv4]
+    resources:
+      - title: "RFC 4291: IPv6 Addressing Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc4291
+        kind: rfc
+      - title: "RFC 4862: IPv6 Stateless Address Autoconfiguration"
+        url: https://datatracker.ietf.org/doc/html/rfc4862
+        kind: rfc
+      - title: "RFC 8415: DHCPv6"
+        url: https://datatracker.ietf.org/doc/html/rfc8415
+        kind: rfc
+
+  - id: ne-arp-icmp
+    title: "ARP, ICMP & Address Resolution"
+    summary: "Explain ARP, proxy and gratuitous ARP, ICMP error handling, and how L2 resolution feeds IPv4 forwarding."
+    prereq_ids: [ne-ipv4, ne-wireshark]
+    resources:
+      - title: "RFC 826: ARP"
+        url: https://datatracker.ietf.org/doc/html/rfc826
+        kind: rfc
+      - title: "RFC 4861: IPv6 Neighbor Discovery"
+        url: https://datatracker.ietf.org/doc/html/rfc4861
+        kind: rfc
+
+  - id: ne-dhcp-dns
+    title: "DHCP, DNS & the Resolution Path"
+    summary: "Trace a lease and a recursive lookup end to end, including relay agents, options, authoritative zones, caching, and DNSSEC validation."
+    prereq_ids: [ne-ipv4]
+    resources:
+      - title: "RFC 2131: Dynamic Host Configuration Protocol"
+        url: https://datatracker.ietf.org/doc/html/rfc2131
+        kind: rfc
+      - title: "RFC 1035: Domain Names Implementation"
+        url: https://datatracker.ietf.org/doc/html/rfc1035
+        kind: rfc
+      - title: "RFC 4033: DNSSEC Introduction and Requirements"
+        url: https://datatracker.ietf.org/doc/html/rfc4033
+        kind: rfc
+
+  - id: ne-nat
+    title: "NAT, PAT, CGNAT & Hairpinning"
+    summary: "Understand translation order, ALGs, port exhaustion, deterministic NAT, and why NAT breaks certain protocols and logs."
+    prereq_ids: [ne-ipv4]
+    resources:
+      - title: "RFC 3022: Traditional IP Network Address Translator"
+        url: https://datatracker.ietf.org/doc/html/rfc3022
+        kind: rfc
+      - title: "RFC 6888: Common Requirements for CGN"
+        url: https://datatracker.ietf.org/doc/html/rfc6888
+        kind: rfc
+
+  - id: ne-fhrp
+    title: "First-Hop Redundancy: VRRP, HSRP & GLBP"
+    summary: "Provide resilient default gateways, tune preemption and tracking, and avoid asymmetric forwarding and split-brain."
+    prereq_ids: [ne-ipv4]
+    resources:
+      - title: "RFC 5798: VRRP v3"
+        url: https://datatracker.ietf.org/doc/html/rfc5798
+        kind: rfc
+      - title: "Cisco: HSRP Configuration Guide"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/15-mt/fhp-15-mt-book/fhp-hsrp.html
+        kind: guide
+
+  - id: ne-ha-graceful
+    title: "Graceful Restart, NSR/NSB & Control-Plane HA"
+    summary: "Keep forwarding alive across control-plane restarts with graceful restart, NSR/NSB, SSO, and redundant supervisors, and understand the failure cases."
+    prereq_ids: [ne-fhrp, ne-lag, ne-bfd]
+    resources:
+      - title: "RFC 4724: Graceful Restart Mechanism for BGP"
+        url: https://datatracker.ietf.org/doc/html/rfc4724
+        kind: rfc
+      - title: "Cisco: Nonstop Forwarding and Stateful Switchover"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/configuration/15-mt/ipapp-nsf.html
+        kind: guide
+
+  - id: ne-routing-fundamentals
+    title: "RIB/FIB, Administrative Distance & Metrics"
+    summary: "Separate control plane from forwarding, compare protocol trust and metric arithmetic, and read a routing table like a story."
+    prereq_ids: [ne-ipv4, ne-arp-icmp]
+    unit_slugs: [dijkstra-routing-table]
+    resources:
+      - title: "RFC 1812: Requirements for IPv4 Routers"
+        url: https://datatracker.ietf.org/doc/html/rfc1812
+        kind: rfc
+      - title: "Cisco: Administrative Distance"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/eigrp-2/22593-AD.html
+        kind: guide
+
+  - id: ne-static-routing
+    title: "Static, Default & Recursive Routing"
+    summary: "Design deterministic static paths, recursive next-hops, floating statics, discard routes, and failover without loops."
+    prereq_ids: [ne-routing-fundamentals]
     unit_slugs: [routeros-static-recursive-routing]
-    resources: []
-  - id: net-switching
-    title: L2 Switching, VLANs & Trunks
-    prereq_ids: [net-ip-cidr]
-    unit_slugs: []
-    resources: []
-  - id: net-ospf-core
-    title: Dynamic Routing & OSPF Area 0
-    prereq_ids: [net-static-pbr, net-switching]
+    resources:
+      - title: "Cisco: Configuring Static Routes"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_basic/configuration/15-mt/irb-15-mt-book/irb-static.html
+        kind: guide
+      - title: "MikroTik: IP Routing"
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP%2BRouting
+        kind: doc
+
+  - id: ne-pbr
+    title: "Policy-Based Routing & Traffic Steering"
+    summary: "Override destination-based forwarding with match rules, verify return paths, and combine PBR with NAT and failover safely."
+    prereq_ids: [ne-static-routing]
+    resources:
+      - title: "Cisco: Policy-Based Routing"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pbr/configuration/15-mt/pbr-15-mt-book.html
+        kind: guide
+
+  - id: ne-eigrp
+    title: "EIGRP & the Feasibility Condition"
+    summary: "Understand reported/feasible distance, successors, feasible successors, query scope, and safe coexistence with modern IGPs."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 7868: Cisco EIGRP"
+        url: https://datatracker.ietf.org/doc/html/rfc7868
+        kind: rfc
+
+  - id: ne-route-policy
+    title: "Route Policy: Prefix Lists, Route Maps & Communities"
+    summary: "Match and transform routes with prefix lists, AS-path filters, route maps, and communities before they enter or leave a routing domain."
+    prereq_ids: [ne-static-routing, ne-ospf-basics]
+    resources:
+      - title: "RFC 1997: BGP Communities Attribute"
+        url: https://datatracker.ietf.org/doc/html/rfc1997
+        kind: rfc
+      - title: "Cisco: Route Maps and Policy Routing"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book/iri-route-maps.html
+        kind: guide
+    best_practices:
+      - "Name and document every route map; an unnamed sequence is an operational trap."
+      - "Filter both inbound and outbound, and test policy against lab or looking-glass prefixes before production."
+
+  - id: ne-redistribution
+    title: "Route Redistribution, Filtering & Summarization"
+    summary: "Move routes between protocols without loops, preserve metrics, tag origins, and enforce policy with prefix and route maps."
+    prereq_ids: [ne-route-policy, ne-ospf-basics, ne-bgp-basics]
+    resources:
+      - title: "Cisco: Redistribution Between Routing Protocols"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8606-redist.html
+        kind: guide
+      - title: "RFC 1997: BGP Communities Attribute"
+        url: https://datatracker.ietf.org/doc/html/rfc1997
+        kind: rfc
+
+  - id: ne-bfd
+    title: "BFD & Sub-Second Failure Detection"
+    summary: "Tune asynchronous BFD timers and multipliers, and bind liveness detection to static routes, OSPF/IS-IS, BGP, and MPLS paths."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 5880: Bidirectional Forwarding Detection"
+        url: https://datatracker.ietf.org/doc/html/rfc5880
+        kind: rfc
+      - title: "RFC 5881: BFD for IPv4 and IPv6"
+        url: https://datatracker.ietf.org/doc/html/rfc5881
+        kind: rfc
+
+  - id: ne-ospf-basics
+    title: "OSPFv2 Fundamentals & Neighbor States"
+    summary: "Form adjacencies, match area/network/MTU/auth parameters, and read the neighbor state machine from Down to Full."
+    prereq_ids: [ne-routing-fundamentals]
+    unit_slugs: [ospf-neighbor-troubleshooting]
+    resources:
+      - title: "RFC 2328: OSPF Version 2"
+        url: https://datatracker.ietf.org/doc/html/rfc2328
+        kind: rfc
+      - title: "RFC 5340: OSPF for IPv6"
+        url: https://datatracker.ietf.org/doc/html/rfc5340
+        kind: rfc
+      - title: "MikroTik OSPF Documentation"
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/98625554/OSPF
+        kind: doc
+
+  - id: ne-ospf-areas
+    title: "OSPF Areas, LSA Types & ABR/ASBR Design"
+    summary: "Design multi-area topologies, control LSA flooding, place ABRs/ASBRs, and repair broken Area 0 adjacencies."
+    prereq_ids: [ne-ospf-basics]
     unit_slugs: [ospf-area0-repair]
     resources:
-      - title: RFC 2328 OSPF Version 2
+      - title: "RFC 2328: OSPF Areas and LSAs"
         url: https://datatracker.ietf.org/doc/html/rfc2328
-  - id: net-ospf-debug
-    title: OSPF Neighbor & LSA Troubleshooting
-    prereq_ids: [net-ospf-core]
-    unit_slugs: [ospf-neighbor-troubleshooting, dijkstra-routing-table]
-    resources: []
-  - id: net-bgp
-    title: Internet Routing & BGP Best-Path
-    prereq_ids: [net-ospf-debug]
+        kind: rfc
+      - title: "Cisco: OSPF Design Guide"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/7039-1.html
+        kind: guide
+    best_practices:
+      - "Keep Area 0 contiguous; use virtual links only as a documented temporary fix."
+      - "Summarize at ABRs with area range and at ASBRs with summary-address; filter into stub/NSSA areas as needed."
+      - "Authenticate adjacencies and tune hello/dead timers deliberately, not by accident."
+
+  - id: ne-ospf-advanced
+    title: "OSPF Stub/NSSA, Virtual Links, Auth & Tuning"
+    summary: "Use stub, totally stubby, NSSA, and totally NSSA areas, external route propagation, SPF throttling, and prefix suppression to scale OSPF safely."
+    prereq_ids: [ne-ospf-areas]
+    resources:
+      - title: "RFC 3101: OSPF NSSA Option"
+        url: https://datatracker.ietf.org/doc/html/rfc3101
+        kind: rfc
+      - title: "Cisco: OSPF Stub and NSSA Areas"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/6208-nssa.html
+        kind: guide
+
+  - id: ne-isis
+    title: "IS-IS Levels, TLVs & Wide Metrics"
+    summary: "Run IS-IS as a service-provider IGP, tune level-1/level-2 boundaries, and extend it with wide metrics and segment routing."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 1195: Use of OSI IS-IS for IP"
+        url: https://datatracker.ietf.org/doc/html/rfc1195
+        kind: rfc
+      - title: "RFC 5308: Routing IPv6 with IS-IS"
+        url: https://datatracker.ietf.org/doc/html/rfc5308
+        kind: rfc
+
+  - id: ne-bgp-basics
+    title: "BGP Fundamentals, Peering & State Machine"
+    summary: "Understand AS numbers, eBGP/iBGP, TCP 179, session states, next-hop behavior, and basic loop prevention."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 4271: BGP-4"
+        url: https://datatracker.ietf.org/doc/html/rfc4271
+        kind: rfc
+      - title: "BGP for All: Free BGP Training"
+        url: https://bgp4all.com/
+        kind: guide
+
+  - id: ne-ipv6-routing
+    title: "IPv6 Routing, 6PE/6VPE & NAT64"
+    summary: "Run OSPFv3 and IS-IS multi-topology, carry IPv6 in BGP, extend it over MPLS with 6PE/6VPE, and translate at the edge with NAT64/464XLAT."
+    prereq_ids: [ne-ipv6, ne-ospf-basics, ne-bgp-basics]
+    resources:
+      - title: "RFC 4798: Connecting IPv6 Islands over IPv4 MPLS"
+        url: https://datatracker.ietf.org/doc/html/rfc4798
+        kind: rfc
+      - title: "RFC 6146: Stateful NAT64"
+        url: https://datatracker.ietf.org/doc/html/rfc6146
+        kind: rfc
+
+  - id: ne-bgp-attributes
+    title: "BGP Attributes & Best-Path Selection"
+    summary: "Walk the decision process from weight and local preference through AS-path, origin, MED, eBGP preference, IGP metric, and router ID; weight is Cisco-specific and RFC 4271 starts at local preference."
+    prereq_ids: [ne-bgp-basics]
     unit_slugs: [bgp-best-path-selection]
-    resources: []
-  - id: net-mpls
-    title: MPLS Label Switching & VPNs
-    prereq_ids: [net-bgp]
+    resources:
+      - title: "Cisco: BGP Best Path Selection Algorithm"
+        url: https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html
+        kind: guide
+      - title: "RFC 4271: BGP Decision Process"
+        url: https://datatracker.ietf.org/doc/html/rfc4271
+        kind: rfc
+
+  - id: ne-bgp-policy
+    title: "BGP Policy: Prefix Lists, Communities & AS-Path"
+    summary: "Engineer inbound and outbound policy with prefix lists, route maps, communities, local preference, and AS-path manipulation."
+    prereq_ids: [ne-bgp-attributes, ne-route-policy]
+    resources:
+      - title: "RFC 1997: BGP Communities"
+        url: https://datatracker.ietf.org/doc/html/rfc1997
+        kind: rfc
+      - title: "RFC 8092: Large Communities"
+        url: https://datatracker.ietf.org/doc/html/rfc8092
+        kind: rfc
+
+  - id: ne-bgp-scale
+    title: "BGP Scaling: RR, Confederations, RPKI & Max-Prefix"
+    summary: "Scale iBGP with route reflectors or confederations, protect sessions with max-prefix limits, and validate origins with RPKI; use route-flap damping sparingly because it can penalize well-connected prefixes."
+    prereq_ids: [ne-bgp-policy]
+    resources:
+      - title: "RFC 4456: BGP Route Reflection"
+        url: https://datatracker.ietf.org/doc/html/rfc4456
+        kind: rfc
+      - title: "RFC 6480: RPKI Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc6480
+        kind: rfc
+
+  - id: ne-bgp-tshoot
+    title: "BGP Convergence & Troubleshooting"
+    summary: "Debug stuck sessions, missing routes, policy leaks, next-hop unreachability, flapping, and slow convergence in production."
+    prereq_ids: [ne-bgp-scale, ne-ospf-areas, ne-redistribution, ne-bfd]
+    resources:
+      - title: "RFC 7454: BGP Operations and Security"
+        url: https://datatracker.ietf.org/doc/html/rfc7454
+        kind: rfc
+      - title: "NANOG: BGP Tutorials"
+        url: https://www.nanog.org/resources/
+        kind: guide
+
+  - id: ne-multicast
+    title: "Multicast: IGMP, PIM-SM/SSM, RP & MSDP"
+    summary: "Deliver one-to-many traffic with IGMP snooping, PIM sparse/dense modes, rendezvous points, SSM, and inter-domain multicast."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 7761: PIM-SM"
+        url: https://datatracker.ietf.org/doc/html/rfc7761
+        kind: rfc
+      - title: "RFC 4607: Source-Specific Multicast"
+        url: https://datatracker.ietf.org/doc/html/rfc4607
+        kind: rfc
+
+  - id: ne-qos
+    title: "QoS: Classification, Marking, Queuing & Shaping"
+    summary: "Build an end-to-end QoS policy with DSCP, trust boundaries, congestion management, policing/shaping, and per-hop behavior."
+    prereq_ids: [ne-routing-fundamentals]
+    resources:
+      - title: "RFC 2474: Differentiated Services Field"
+        url: https://datatracker.ietf.org/doc/html/rfc2474
+        kind: rfc
+      - title: "RFC 2475: DiffServ Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc2475
+        kind: rfc
+      - title: "RFC 3246: Expedited Forwarding PHB"
+        url: https://datatracker.ietf.org/doc/html/rfc3246
+        kind: rfc
+
+  - id: ne-mtu
+    title: "MTU, MSS, Fragmentation & PMTUD"
+    summary: "Find MTU black holes across tunnels and overlays, clamp MSS correctly, and verify path MTU without breaking applications."
+    prereq_ids: [ne-ipv4, ne-arp-icmp]
+    resources:
+      - title: "RFC 1191: Path MTU Discovery"
+        url: https://datatracker.ietf.org/doc/html/rfc1191
+        kind: rfc
+      - title: "RFC 8899: Packetization Layer PMTU Discovery"
+        url: https://datatracker.ietf.org/doc/html/rfc8899
+        kind: rfc
+
+  - id: ne-mpls-basics
+    title: "MPLS Labels, LDP, PHP & MTU"
+    summary: "Follow a label stack through push, swap, and pop, understand LIB/LFIB, penultimate hop popping, and label MTU overhead."
+    prereq_ids: [ne-ospf-basics, ne-bgp-basics, ne-mtu]
     unit_slugs: [mpls-label-stack-trace]
-    resources: []
-  - id: net-sp-cluster
-    title: Service Provider Cluster & WireGuard
-    prereq_ids: [net-mpls]
+    resources:
+      - title: "RFC 3031: MPLS Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc3031
+        kind: rfc
+      - title: "RFC 5036: LDP Specification"
+        url: https://datatracker.ietf.org/doc/html/rfc5036
+        kind: rfc
+    best_practices:
+      - "Disable LDP on external and customer-facing interfaces unless explicitly required."
+      - "Account for label overhead in interface and tunnel MTU planning."
+      - "Use targeted LDP only where the design calls for it, and document label ranges."
+
+  - id: ne-mpls-oam
+    title: "MPLS OAM: LSP Ping, BFD & Ethernet CFM"
+    summary: "Detect and isolate label-path, pseudowire, and Ethernet service faults with LSP ping/traceroute, BFD, and Y.1731/CFM maintenance domains."
+    prereq_ids: [ne-mpls-basics, ne-bfd]
+    resources:
+      - title: "RFC 8029: Detecting MPLS Data-Plane Failures"
+        url: https://datatracker.ietf.org/doc/html/rfc8029
+        kind: rfc
+      - title: "RFC 5884: BFD for MPLS Label Switched Paths"
+        url: https://datatracker.ietf.org/doc/html/rfc5884
+        kind: rfc
+
+  - id: ne-vrf-lite
+    title: "VRF-Lite, Route Leaking & PE-CE Routing"
+    summary: "Segment enterprise routing with VRF-Lite, leak selected routes between VRFs, and run PE-CE protocols without requiring MPLS."
+    prereq_ids: [ne-redistribution, ne-bgp-policy]
+    resources:
+      - title: "Cisco: VRF-Lite and Multiprotocol VRF"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/15-mt/mp-l3-vpns-15-mt-book.html
+        kind: guide
+      - title: "RFC 4364: BGP/MPLS IP VPNs"
+        url: https://datatracker.ietf.org/doc/html/rfc4364
+        kind: rfc
+
+  - id: ne-mpls-l3vpn
+    title: "MPLS L3VPN: VRF, RD/RT & MP-BGP"
+    summary: "Separate customers with VRFs, import/export routes with route targets, and carry VPNv4 or VPNv6 prefixes over MP-BGP after IPv6 routing is in place."
+    prereq_ids: [ne-mpls-basics, ne-bgp-policy, ne-ipv6-routing, ne-redistribution, ne-vrf-lite]
+    resources:
+      - title: "RFC 4364: BGP/MPLS IP VPNs"
+        url: https://datatracker.ietf.org/doc/html/rfc4364
+        kind: rfc
+      - title: "RFC 4365: Applicability Statement for BGP/MPLS VPNs"
+        url: https://datatracker.ietf.org/doc/html/rfc4365
+        kind: rfc
+    best_practices:
+      - "Plan RD and RT conventions globally before the first VRF is built."
+      - "Never import a route target you do not intend to leak into a VRF."
+      - "Keep PE-CE routing policy explicit and summarize customer prefixes at the PE."
+
+  - id: ne-mpls-l2vpn
+    title: "L2VPN: VPWS, VPLS & Pseudowires"
+    summary: "Extend Layer 2 services with VPWS, VPLS, and pseudowires, including MEF E-Line/E-LAN/E-Tree models, split-horizon, and MAC scaling."
+    prereq_ids: [ne-mpls-basics, ne-advanced-l2]
+    resources:
+      - title: "RFC 4761: VPLS Using BGP"
+        url: https://datatracker.ietf.org/doc/html/rfc4761
+        kind: rfc
+      - title: "RFC 4762: VPLS Using LDP"
+        url: https://datatracker.ietf.org/doc/html/rfc4762
+        kind: rfc
+      - title: "RFC 4664: Framework for L2VPNs"
+        url: https://datatracker.ietf.org/doc/html/rfc4664
+        kind: rfc
+
+  - id: ne-mvpn
+    title: "Multicast VPN & PIM-BIDIR"
+    summary: "Carry multicast across provider networks with Rosen/GRE and mLDP MVPN, and scale many-to-many groups with bidirectional PIM."
+    prereq_ids: [ne-multicast, ne-mpls-l3vpn]
+    resources:
+      - title: "RFC 6513: Multicast in MPLS/BGP IP VPNs"
+        url: https://datatracker.ietf.org/doc/html/rfc6513
+        kind: rfc
+      - title: "RFC 5015: Bidirectional PIM"
+        url: https://datatracker.ietf.org/doc/html/rfc5015
+        kind: rfc
+
+  - id: ne-mpls-te
+    title: "MPLS Traffic Engineering & RSVP-TE"
+    summary: "Steer traffic around congestion with explicit paths, bandwidth reservations, CSPF, and fast reroute."
+    prereq_ids: [ne-mpls-basics, ne-ospf-areas, ne-bfd]
+    resources:
+      - title: "RFC 3209: RSVP-TE"
+        url: https://datatracker.ietf.org/doc/html/rfc3209
+        kind: rfc
+      - title: "RFC 4090: Fast Reroute Extensions"
+        url: https://datatracker.ietf.org/doc/html/rfc4090
+        kind: rfc
+
+  - id: ne-segment-routing
+    title: "Segment Routing: SR-MPLS, SRv6 & TI-LFA"
+    summary: "Remove per-LSP signaling state by carrying source-routed segment lists in packets, using adjacency and prefix SIDs plus TI-LFA; routers still install SID forwarding state."
+    prereq_ids: [ne-mpls-basics, ne-isis, ne-ipv6-routing]
+    resources:
+      - title: "RFC 8402: Segment Routing Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc8402
+        kind: rfc
+      - title: "Segment Routing Documentation"
+        url: https://www.segment-routing.net/
+        kind: doc
+
+  - id: ne-sr-policy
+    title: "SR Policy, PCE/BGP-LS & Traffic Engineering"
+    summary: "Steer traffic with segment lists, PCE-initiated policies, and BGP-LS topology export instead of maintaining per-LSP RSVP state."
+    prereq_ids: [ne-segment-routing, ne-bgp-scale]
+    resources:
+      - title: "RFC 9256: Segment Routing Policy Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc9256
+        kind: rfc
+      - title: "RFC 7752: BGP-LS"
+        url: https://datatracker.ietf.org/doc/html/rfc7752
+        kind: rfc
+
+  - id: ne-evpn
+    title: "EVPN: Control Plane, Anycast VTEP & Multihoming"
+    summary: "Learn EVPN route types, MAC/IP advertisement, anycast VTEPs, aliasing, and all-active multihoming for L2 and L3 services."
+    prereq_ids: [ne-bgp-scale, ne-vxlan, ne-mpls-basics]
+    resources:
+      - title: "RFC 7432: BGP MPLS-Based Ethernet VPN"
+        url: https://datatracker.ietf.org/doc/html/rfc7432
+        kind: rfc
+      - title: "RFC 8365: EVPN over NVO Tunnels"
+        url: https://datatracker.ietf.org/doc/html/rfc8365
+        kind: rfc
+
+  - id: ne-srv6
+    title: "SRv6: uSID, Endpoint Behaviors & Migration"
+    summary: "Understand SRv6 SID structure, endpoint behaviors, compressed uSID, and interworking with SR-MPLS and IPv6 MPLS."
+    prereq_ids: [ne-segment-routing, ne-ipv6-routing, ne-bgp-scale]
+    resources:
+      - title: "RFC 8986: SRv6 Network Programming"
+        url: https://datatracker.ietf.org/doc/html/rfc8986
+        kind: rfc
+      - title: "RFC 8754: IPv6 Segment Routing Header"
+        url: https://datatracker.ietf.org/doc/html/rfc8754
+        kind: rfc
+
+  - id: ne-sp-peering
+    title: "ISP Peering, Transit, IXPs, IRR & RPKI"
+    summary: "Build an interconnection strategy with peering policy, route servers, IRR filters, RPKI validation, and MANRS operational hygiene."
+    prereq_ids: [ne-bgp-scale]
+    resources:
+      - title: "MANRS: Mutually Agreed Norms for Routing Security"
+        url: https://manrs.org/
+        kind: guide
+      - title: "PeeringDB"
+        url: https://www.peeringdb.com/
+        kind: doc
+
+  - id: ne-cgnat
+    title: "Carrier-Grade NAT & Subscriber Management"
+    summary: "Scale address translation for access networks, size port blocks deterministically, and retain legally sufficient translation logs."
+    prereq_ids: [ne-nat, ne-access-networks]
+    resources:
+      - title: "RFC 6888: CGN Requirements"
+        url: https://datatracker.ietf.org/doc/html/rfc6888
+        kind: rfc
+      - title: "RFC 7422: Deterministic Address Mapping to Reduce Logging"
+        url: https://datatracker.ietf.org/doc/html/rfc7422
+        kind: rfc
+
+  - id: ne-subscriber-bng
+    title: "BNG/IPoE Subscriber Management & RADIUS CoA"
+    summary: "Terminate IPoE sessions, allocate pools, apply per-subscriber policy, and handle CoA/disconnect in wholesale and retail access models."
+    prereq_ids: [ne-access-networks, ne-cgnat]
+    resources:
+      - title: "RFC 5176: Dynamic Authorization Extensions to RADIUS"
+        url: https://datatracker.ietf.org/doc/html/rfc5176
+        kind: rfc
+      - title: "Cisco: Broadband Network Gateway Configuration"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/bbdsl/configuration/15-mt/bba-15-mt-book.html
+        kind: guide
+
+  - id: ne-pppoe-radius
+    title: "PPPoE, RADIUS/AAA & Broadband Access"
+    summary: "Authenticate and authorize subscribers, manage sessions and IP pools, and integrate access platforms with billing and policy."
+    prereq_ids: [ne-subscriber-bng, ne-aaa-nac]
+    resources:
+      - title: "RFC 2516: PPP over Ethernet"
+        url: https://datatracker.ietf.org/doc/html/rfc2516
+        kind: rfc
+      - title: "RFC 2865: RADIUS"
+        url: https://datatracker.ietf.org/doc/html/rfc2865
+        kind: rfc
+
+  - id: ne-mpls-interas
+    title: "Inter-AS MPLS (Option B/C) & Carrier Supporting Carrier"
+    summary: "Connect MPLS domains across AS boundaries, choose Option B or C trade-offs, and operate CSC hierarchies safely."
+    prereq_ids: [ne-mpls-l3vpn]
+    resources:
+      - title: "RFC 4364: Inter-AS Options"
+        url: https://datatracker.ietf.org/doc/html/rfc4364
+        kind: rfc
+
+  - id: ne-sp-services
+    title: "SP Service Models: E-Line, VPLS, VPRN & SR OS"
     unit_slugs: [mikrotik-cluster-architecture]
-    resources: []
+    summary: "Map MEF service models and Nokia SR OS constructs such as SDP, SAP, Epipe, VPLS, IES, and VPRN onto the MPLS transport and VPN primitives already learned."
+    prereq_ids: [ne-mpls-l3vpn, ne-mpls-l2vpn]
+    resources:
+      - title: "Nokia SR OS Services Documentation"
+        url: https://documentation.nokia.com/srlinux/
+        kind: doc
+      - title: "MEF: Service Standards and Definitions"
+        url: https://www.mef.net/
+        kind: doc
+      - title: "MikroTik BGP Documentation"
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/139526225/BGP
+        kind: doc
+      - title: "WireGuard Protocol"
+        url: https://www.wireguard.com/papers/wireguard.pdf
+        kind: doc
+
+  - id: ne-sp-capstone
+    title: "SP Core Integration Lab: IGP → BGP → MPLS → SR"
+    summary: "Build a provider-core integration lab with OSPF/IS-IS underlay, BGP, LDP or SR, L3VPN services, QoS, multicast, and failure testing."
+    prereq_ids: [ne-segment-routing, ne-mpls-interas, ne-sp-peering, ne-mpls-te, ne-multicast, ne-mvpn, ne-sr-policy, ne-sp-services]
+    resources:
+      - title: "NANOG: Service Provider Tutorials"
+        url: https://www.nanog.org/resources/
+        kind: guide
+      - title: "FRRouting Documentation"
+        url: https://docs.frrouting.org/
+        kind: doc
+
+  - id: ne-wan
+    title: "WAN Transport: MPLS, Metro-E, Broadband & 5G"
+    summary: "Compare private WAN services, Metro Ethernet, internet, LTE/5G and LEO satellite, and fixed wireless on SLA, cost, and failure modes."
+    prereq_ids: [ne-mpls-l3vpn, ne-optical, ne-access-networks]
+    resources:
+      - title: "Cisco: WAN Technologies Overview"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/wan/configuration/15-mt/wan-15-mt-book.html
+        kind: guide
+
+  - id: ne-pki-tls
+    title: "PKI, Certificates & TLS"
+    summary: "Build a certificate hierarchy, validate chains, revocation, and names, and configure TLS profiles without weakening trust or forward secrecy."
+    prereq_ids: [ne-sec-fundamentals, ne-tcp-udp]
+    resources:
+      - title: "RFC 5280: X.509 Public Key Infrastructure"
+        url: https://datatracker.ietf.org/doc/html/rfc5280
+        kind: rfc
+      - title: "RFC 8446: TLS 1.3"
+        url: https://datatracker.ietf.org/doc/html/rfc8446
+        kind: rfc
+
+  - id: ne-vpn-tunnels
+    title: "GRE, IPsec, DMVPN & WireGuard Overlays"
+    summary: "Build encrypted overlays, understand IKEv2 exchanges (IKE_SA_INIT/IKE_AUTH, CHILD_SA), NAT traversal, DMVPN phases, and modern lightweight VPN trade-offs."
+    prereq_ids: [ne-nat, ne-routing-fundamentals, ne-pki-tls]
+    resources:
+      - title: "RFC 4301: Security Architecture for IP"
+        url: https://datatracker.ietf.org/doc/html/rfc4301
+        kind: rfc
+      - title: "WireGuard Protocol"
+        url: https://www.wireguard.com/papers/wireguard.pdf
+        kind: doc
+
+  - id: ne-sdwan
+    title: "SD-WAN, SASE & Application-Aware Routing"
+    summary: "Operate overlay fabrics with per-application policy, SLA probes, local internet breakout, and cloud-delivered security."
+    prereq_ids: [ne-wan, ne-vpn-tunnels, ne-bgp-policy]
+    resources:
+      - title: "Cisco: What Is SD-WAN?"
+        url: https://www.cisco.com/c/en/us/solutions/enterprise-networks/sd-wan/what-is-sd-wan.html
+        kind: doc
+      - title: "Cloudflare: What Is SASE?"
+        url: https://www.cloudflare.com/learning/access-management/what-is-sase/
+        kind: doc
+
+  - id: ne-dc-fabric
+    title: "Spine-Leaf, ECMP & Underlay BGP"
+    summary: "Design non-blocking Clos fabrics, use BGP or OSPF underlays, tune ECMP hashing, and plan for rack-level failure domains."
+    prereq_ids: [ne-bgp-scale, ne-lag]
+    resources:
+      - title: "RFC 7938: BGP in Large-Scale Data Centers"
+        url: https://datatracker.ietf.org/doc/html/rfc7938
+        kind: rfc
+      - title: "Arista: Spine-Leaf Architecture"
+        url: https://www.arista.com/en/solutions/data-center
+        kind: doc
+
+  - id: ne-vxlan
+    title: "VXLAN Data Plane & DC Overlay"
+    summary: "Encapsulate L2 over L3 with VXLAN, size the underlay MTU and VTEP/MAC scale correctly, and understand flood-and-learn versus controller or EVPN control."
+    prereq_ids: [ne-dc-fabric, ne-mtu]
+    resources:
+      - title: "RFC 7348: VXLAN"
+        url: https://datatracker.ietf.org/doc/html/rfc7348
+        kind: rfc
+      - title: "RFC 8365: EVPN over NVO Tunnels"
+        url: https://datatracker.ietf.org/doc/html/rfc8365
+        kind: rfc
+
+  - id: ne-dc-evpn
+    title: "EVPN-VXLAN Fabric Design & Operations"
+    summary: "Operate a scalable EVPN-VXLAN fabric with anycast gateways, distributed L3, multihoming, and tenant onboarding."
+    prereq_ids: [ne-vxlan, ne-evpn]
+    resources:
+      - title: "RFC 8365: EVPN over NVO Tunnels"
+        url: https://datatracker.ietf.org/doc/html/rfc8365
+        kind: rfc
+      - title: "Cisco: EVPN-VXLAN Design Guide"
+        url: https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-nexus-evpn-vxlan-design-guide.html
+        kind: guide
+
+  - id: ne-campus-fabric
+    title: "Campus Fabric & SD-Access/LISP"
+    summary: "Design fabric edge and border nodes, LISP/VXLAN control planes, anycast gateways, and fabric wireless onboarding for campus-scale segmentation."
+    prereq_ids: [ne-vxlan, ne-evpn, ne-wireless]
+    resources:
+      - title: "Cisco SD-Access Design Guide"
+        url: https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html
+        kind: guide
+      - title: "RFC 6830: The Locator/ID Separation Protocol"
+        url: https://datatracker.ietf.org/doc/html/rfc6830
+        kind: rfc
+
+  - id: ne-load-balancing
+    title: "ADC/Load Balancing: L4/L7, GSLB & Health Checks"
+    summary: "Distribute traffic with L4/L7 virtual servers, persistence, health monitors, TLS offload, and global server load balancing."
+    prereq_ids: [ne-tcp-udp, ne-dhcp-dns]
+    resources:
+      - title: "F5: What Is a Load Balancer?"
+        url: https://www.f5.com/glossary/load-balancer
+        kind: doc
+      - title: "NGINX: Load Balancing Guide"
+        url: https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/
+        kind: guide
+
+  - id: ne-storage-net
+    title: "Storage Networking: iSCSI, NVMe/TCP & RoCE"
+    summary: "Design lossless or congestion-managed storage fabrics, size queues and MTU, and isolate storage from bursty user traffic."
+    prereq_ids: [ne-dc-fabric, ne-qos]
+    resources:
+      - title: "RFC 7143: iSCSI Protocol"
+        url: https://datatracker.ietf.org/doc/html/rfc7143
+        kind: rfc
+      - title: "NVM Express: NVMe over TCP"
+        url: https://nvmexpress.org/specifications/
+        kind: doc
+
+  - id: ne-cloud-vpc
+    title: "Cloud VPC/VNet, Peering & Transit Gateways"
+    summary: "Design cloud network segmentation, route tables, security groups, private endpoints, and hub-and-spoke or transit architectures."
+    prereq_ids: [ne-ipv4, ne-bgp-basics]
+    resources:
+      - title: "AWS VPC User Guide"
+        url: https://docs.aws.amazon.com/vpc/latest/userguide/
+        kind: doc
+      - title: "Azure Virtual Network Documentation"
+        url: https://learn.microsoft.com/en-us/azure/virtual-network/
+        kind: doc
+
+  - id: ne-hybrid-cloud
+    title: "Hybrid Cloud: Direct Connect, ExpressRoute & VPN"
+    summary: "Connect on-premises and cloud with dedicated circuits, BGP, redundancy, and consistent routing and security policy."
+    prereq_ids: [ne-cloud-vpc, ne-vpn-tunnels]
+    resources:
+      - title: "AWS Direct Connect User Guide"
+        url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/
+        kind: doc
+      - title: "Azure ExpressRoute Documentation"
+        url: https://learn.microsoft.com/en-us/azure/expressroute/
+        kind: doc
+
+  - id: ne-k8s-net
+    title: "Kubernetes Networking: CNI, Services & eBPF"
+    summary: "Understand pod networking, CNI plugins, kube-proxy versus eBPF dataplanes, ingress, network policy, and service mesh."
+    prereq_ids: [ne-linux-toolbox, ne-tcp-udp]
+    resources:
+      - title: "Kubernetes: Cluster Networking"
+        url: https://kubernetes.io/docs/concepts/cluster-administration/networking/
+        kind: doc
+      - title: "Cilium Documentation"
+        url: https://docs.cilium.io/
+        kind: doc
+
+  - id: ne-edge-cdn
+    title: "Edge, CDN, DNS Traffic Management & DDoS Absorption"
+    summary: "Place caching and scrubbing close to users, steer with DNS/anycast, and understand origin shielding and cache-key behavior."
+    prereq_ids: [ne-dhcp-dns, ne-bgp-scale]
+    resources:
+      - title: "Cloudflare: What Is a CDN?"
+        url: https://www.cloudflare.com/learning/cdn/what-is-a-cdn/
+        kind: doc
+      - title: "Cloudflare: Anycast"
+        url: https://www.cloudflare.com/learning/cdn/glossary/anycast-network/
+        kind: doc
+
+  - id: ne-sec-fundamentals
+    title: "Network Security Threat Model & Attack Surface"
+    summary: "Model assets, trust boundaries, and attacker capabilities across the campus, WAN, data center, cloud, and remote access."
+    prereq_ids: [ne-tcp-udp, ne-osi-walk]
+    resources:
+      - title: "NIST Cybersecurity Framework"
+        url: https://www.nist.gov/cyberframework
+        kind: guide
+      - title: "MITRE ATT&CK"
+        url: https://attack.mitre.org/
+        kind: doc
+
+  - id: ne-acl-firewall
+    title: "ACLs, Stateful Firewalls & Security Zones"
+    summary: "Write least-privilege ACLs, reason about state and asymmetric paths, and design inside/outside/DMZ zone policy."
+    prereq_ids: [ne-sec-fundamentals, ne-vlan, ne-ipv4]
+    resources:
+      - title: "NIST SP 800-41: Firewalls and Firewall Policy"
+        url: https://csrc.nist.gov/publications/detail/sp/800-41/rev-1/final
+        kind: guide
+
+  - id: ne-aaa-nac
+    title: "AAA, RADIUS/TACACS+, 802.1X & NAC"
+    summary: "Centralize device and user authentication, deploy 802.1X/MAB with dynamic authorization, and profile and quarantine endpoints."
+    prereq_ids: [ne-l2-security, ne-sec-fundamentals, ne-pki-tls]
+    resources:
+      - title: "RFC 2865: RADIUS"
+        url: https://datatracker.ietf.org/doc/html/rfc2865
+        kind: rfc
+      - title: "Cisco: 802.1X Deployment Guide"
+        url: https://www.cisco.com/c/en/us/support/docs/lan-switching/8021x/214687-configure-802-1x.html
+        kind: guide
+
+  - id: ne-ipsec-advanced
+    title: "IPsec, IKEv2 & VPN Security Deep Dive"
+    summary: "Design IKEv2 and IPsec profiles with strong algorithms, PFS, NAT traversal, and replay protection, and troubleshoot phase and policy mismatches."
+    prereq_ids: [ne-vpn-tunnels, ne-pki-tls]
+    resources:
+      - title: "RFC 8446: TLS 1.3"
+        url: https://datatracker.ietf.org/doc/html/rfc8446
+        kind: rfc
+      - title: "RFC 7296: IKEv2"
+        url: https://datatracker.ietf.org/doc/html/rfc7296
+        kind: rfc
+
+  - id: ne-ids-ips
+    title: "IDS/IPS, NDR & Traffic Inspection"
+    summary: "Place sensors where they see meaningful traffic, tune signatures, and use flow and metadata analytics to find anomalies."
+    prereq_ids: [ne-sec-fundamentals, ne-wireshark]
+    resources:
+      - title: "Snort Documentation"
+        url: https://www.snort.org/documents
+        kind: doc
+      - title: "Zeek Documentation"
+        url: https://docs.zeek.org/
+        kind: doc
+
+  - id: ne-infra-protect
+    title: "uRPF, CoPP & IPv6 First-Hop Security"
+    summary: "Harden the control plane with unicast RPF, CoPP policy, RA Guard, DHCPv6 Guard, and neighbor-discovery inspection."
+    prereq_ids: [ne-acl-firewall, ne-l2-security]
+    resources:
+      - title: "RFC 3704: Ingress Filtering for Multihomed Networks"
+        url: https://datatracker.ietf.org/doc/html/rfc3704
+        kind: rfc
+      - title: "RFC 6105: IPv6 Router Advertisement Guard"
+        url: https://datatracker.ietf.org/doc/html/rfc6105
+        kind: rfc
+
+  - id: ne-macsec
+    title: "MACsec, TrustSec & Data-Link Encryption"
+    summary: "Protect hop-by-hop L2 with MACsec, carry group policy with TrustSec/SGT, and plan key rollover and hardware support."
+    prereq_ids: [ne-segmentation, ne-l2-security, ne-pki-tls]
+    resources:
+      - title: "IEEE 802.1AE: MAC Security"
+        url: https://standards.ieee.org/ieee/802.1AE/7255/
+        kind: doc
+      - title: "Cisco: TrustSec and Security Group Tags"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/trustsec/configuration/15-mt/trustsec-15-mt-book.html
+        kind: guide
+
+  - id: ne-segmentation
+    title: "Segmentation & Microsegmentation"
+    summary: "Move from perimeter thinking to least-privilege flow policy across users, workloads, and devices; pair it with the identity controls in the cybersecurity path."
+    prereq_ids: [ne-acl-firewall, ne-cloud-vpc]
+    resources:
+      - title: "NIST SP 800-207: Zero Trust Architecture"
+        url: https://csrc.nist.gov/publications/detail/sp/800-207/final
+        kind: guide
+      - title: "NIST SP 800-125B: Secure Virtual Network Configuration"
+        url: https://csrc.nist.gov/publications/detail/sp/800-125b/final
+        kind: guide
+    best_practices:
+      - "Default deny between segments and document every allowed flow with an owner and expiry."
+      - "Prefer identity and workload attributes over static IP-based rules."
+      - "Log denied flows centrally and review them as part of change control."
+
+  - id: ne-ddos
+    title: "DDoS Defense, RTBH & Scrubbing"
+    summary: "Detect volumetric and application attacks, use BGP blackholing/RTBH carefully, and combine on-prem and cloud scrubbing."
+    prereq_ids: [ne-edge-cdn, ne-bgp-policy]
+    resources:
+      - title: "RFC 5635: Remote Triggered Black Hole Filtering"
+        url: https://datatracker.ietf.org/doc/html/rfc5635
+        kind: rfc
+      - title: "Cloudflare: What Is a DDoS Attack?"
+        url: https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/
+        kind: doc
+
+  - id: ne-forensics
+    title: "Network Forensics & PCAP Investigation"
+    summary: "Preserve evidence, reconstruct sessions, extract files and indicators, and correlate packets with logs and flow records."
+    prereq_ids: [ne-wireshark, ne-ids-ips]
+    resources:
+      - title: "Wireshark: Network Forensics"
+        url: https://www.wireshark.org/docs/
+        kind: doc
+      - title: "NIST SP 800-86: Forensic Techniques"
+        url: https://csrc.nist.gov/publications/detail/sp/800-86/final
+        kind: guide
+
+  - id: ne-ot-iot
+    title: "OT/IoT Network Security & the Purdue Model"
+    summary: "Protect industrial and embedded networks with zones and conduits, passive monitoring, protocol-aware firewalls, and safe change windows."
+    prereq_ids: [ne-segmentation, ne-acl-firewall]
+    resources:
+      - title: "NIST SP 800-82: OT Security"
+        url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+        kind: guide
+      - title: "CISA: Industrial Control Systems"
+        url: https://www.cisa.gov/topics/industrial-control-systems
+        kind: doc
+
+  - id: ne-sec-capstone
+    title: "Security Architecture Capstone"
+    summary: "Design and defend a segmented, monitored, identity-aware network against a realistic multi-stage attack scenario."
+    prereq_ids: [ne-segmentation, ne-ddos, ne-forensics]
+    resources:
+      - title: "NIST SP 800-53: Security Controls"
+        url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+        kind: guide
+
+  - id: ne-netdevops-api
+    title: "REST, NETCONF/YANG, RESTCONF & gNMI"
+    summary: "Model network state with YANG, retrieve and change it over NETCONF/RESTCONF, and stream telemetry with gNMI."
+    prereq_ids: [ne-python-git, ne-vlan]
+    resources:
+      - title: "RFC 6241: NETCONF"
+        url: https://datatracker.ietf.org/doc/html/rfc6241
+        kind: rfc
+      - title: "RFC 7950: YANG 1.1"
+        url: https://datatracker.ietf.org/doc/html/rfc7950
+        kind: rfc
+      - title: "RFC 8040: RESTCONF"
+        url: https://datatracker.ietf.org/doc/html/rfc8040
+        kind: rfc
+
+  - id: ne-ansible
+    title: "Ansible & Jinja2 for Multi-Vendor Networks"
+    summary: "Inventory devices, template configurations, push idempotent changes, and validate results across Cisco, Juniper, Arista, and FRR."
+    prereq_ids: [ne-netdevops-api, ne-ipam]
+    resources:
+      - title: "Ansible Network Automation Guide"
+        url: https://docs.ansible.com/projects/ansible/latest/collections/ansible/netcommon/index.html
+        kind: doc
+      - title: "Jinja2 Template Documentation"
+        url: https://jinja.palletsprojects.com/
+        kind: doc
+
+  - id: ne-python-automation
+    title: "Python Automation: Netmiko, NAPALM & Nornir"
+    summary: "Build reusable collectors and change engines with structured parsing, concurrency, error handling, and dry-run safety."
+    prereq_ids: [ne-python-git, ne-netdevops-api]
+    resources:
+      - title: "Nornir Documentation"
+        url: https://nornir.readthedocs.io/
+        kind: doc
+      - title: "NAPALM Documentation"
+        url: https://napalm.readthedocs.io/
+        kind: doc
+
+  - id: ne-config-templating
+    title: "Golden Config, Templates & Compliance"
+    summary: "Define intent once, render per-device config, and continuously assert that production matches the source of truth."
+    prereq_ids: [ne-ansible, ne-python-automation, ne-ipam]
+    resources:
+      - title: "OpenConfig Documentation"
+        url: https://www.openconfig.net/docs/
+        kind: doc
+
+  - id: ne-mgmt-plane
+    title: "Management Plane: Syslog, SNMPv3, SCP & SSH"
+    summary: "Harden device management with AAA, SSH keys, SNMPv3, syslog over TLS, SCP, time synchronization, and out-of-band access."
+    prereq_ids: [ne-telemetry, ne-aaa-nac]
+    resources:
+      - title: "RFC 3414: SNMPv3 User-Based Security Model"
+        url: https://datatracker.ietf.org/doc/html/rfc3414
+        kind: rfc
+      - title: "Cisco: Management Plane Protection"
+        url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-cr-m1.html
+        kind: guide
+
+  - id: ne-telemetry
+    title: "SNMP, Streaming Telemetry, NetFlow & Observability"
+    summary: "Collect metrics, flows, logs, and traces; build dashboards and alerts that answer user-impact questions first."
+    prereq_ids: [ne-netdevops-api, ne-network-time, ne-visibility]
+    resources:
+      - title: "RFC 7011: IPFIX"
+        url: https://datatracker.ietf.org/doc/html/rfc7011
+        kind: rfc
+      - title: "Prometheus Documentation"
+        url: https://prometheus.io/docs/
+        kind: doc
+      - title: "RFC 3411: SNMP Management Frameworks"
+        url: https://datatracker.ietf.org/doc/html/rfc3411
+        kind: rfc
+
+  - id: ne-net-ci
+    title: "Network CI/CD & Validation (Batfish, pyATS)"
+    summary: "Test configurations before deployment, lint policy, simulate failures, and gate changes with automated verification."
+    prereq_ids: [ne-config-templating]
+    resources:
+      - title: "Batfish Documentation"
+        url: https://batfish.readthedocs.io/
+        kind: doc
+      - title: "pyATS Documentation"
+        url: https://developer.cisco.com/docs/pyats/
+        kind: doc
+
+  - id: ne-iac
+    title: "Infrastructure as Code for Networks (Terraform)"
+    summary: "Provision cloud and network resources declaratively with Terraform or OpenTofu, manage state safely, and review plans like code changes."
+    prereq_ids: [ne-cloud-vpc, ne-net-ci]
+    resources:
+      - title: "Terraform Documentation"
+        url: https://developer.hashicorp.com/terraform/docs
+        kind: doc
+
+  - id: ne-sdn
+    title: "Controller-Based Networking, SDN & Network Fabrics"
+    summary: "Understand centralized control, intent and assurance platforms, overlay fabrics, and the operational trade-offs of controller-based networks."
+    prereq_ids: [ne-netdevops-api, ne-dc-fabric]
+    resources:
+      - title: "Cisco Catalyst Center API Documentation"
+        url: https://developer.cisco.com/docs/dna-center/
+        kind: doc
+      - title: "Juniper Apstra Documentation"
+        url: https://www.juniper.net/documentation/us/en/software/apstra/
+        kind: doc
+
+  - id: ne-aiops
+    title: "AIOps, Anomaly Detection & Intent Verification"
+    summary: "Apply baselines, forecasting, and correlation to network telemetry, and keep humans in the loop for remediation decisions."
+    prereq_ids: [ne-telemetry]
+    resources:
+      - title: "Google SRE: Monitoring Distributed Systems"
+        url: https://sre.google/sre-book/monitoring-distributed-systems/
+        kind: guide
+      - title: "Google SRE Workbook: Alerting on SLOs"
+        url: https://sre.google/workbook/alerting-on-slos/
+        kind: guide
+
+  - id: ne-automation-capstone
+    title: "Automation Capstone: Closed-Loop Fabric"
+    summary: "Build intent templates, automated deployment, telemetry-driven validation, and rollback for a multi-device fabric."
+    prereq_ids: [ne-telemetry, ne-aiops, ne-iac, ne-net-ci, ne-sdn]
+    resources:
+      - title: "Containerlab Lab Examples"
+        url: https://containerlab.dev/lab-examples/lab-examples/
+        kind: guide
+
+  - id: ne-tshoot-method
+    title: "Structured Troubleshooting & Root Cause"
+    summary: "Apply divide-and-conquer, layer-by-layer verification, differential diagnosis, and blameless postmortems under pressure."
+    prereq_ids: [ne-l2-tshoot, ne-ospf-areas, ne-bgp-tshoot, ne-wireshark, ne-mtu, ne-visibility]
+    resources:
+      - title: "Cisco: Troubleshooting Methodology"
+        url: https://www.cisco.com/c/en/us/support/docs/availability/high-availability/15114-cef-trouble.html
+        kind: guide
+      - title: "Google SRE Book: Postmortem Culture"
+        url: https://sre.google/sre-book/postmortem-culture/
+        kind: guide
+    best_practices:
+      - "State the impact and blast radius before touching anything."
+      - "Change one variable at a time and record the result."
+      - "Write the timeline and root cause while evidence is fresh."
+
+  - id: ne-capacity
+    title: "Capacity Planning, Baselining & Performance"
+    summary: "Measure normal, forecast growth, find bottlenecks in bandwidth, PPS, sessions, and control-plane resources, and plan headroom."
+    prereq_ids: [ne-telemetry, ne-qos, ne-device-arch]
+    resources:
+      - title: "RFC 2544: Benchmarking Methodology"
+        url: https://datatracker.ietf.org/doc/html/rfc2544
+        kind: rfc
+      - title: "RFC 6349: TCP Throughput Testing Methodology"
+        url: https://datatracker.ietf.org/doc/html/rfc6349
+        kind: rfc
+      - title: "iperf3 Documentation"
+        url: https://iperf.fr/iperf-doc.php
+        kind: doc
+
+  - id: ne-change-mgmt
+    title: "Change Management, Runbooks & Documentation"
+    summary: "Plan low-risk changes, define rollback, communicate maintenance windows, and keep topology and addressing documentation current."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "ITIL 4 Change Enablement"
+        url: https://www.axelos.com/best-practice-solutions/itil
+        kind: guide
+
+  - id: ne-design-enterprise
+    title: "Enterprise Network Design & High Availability"
+    summary: "Design campus and branch hierarchies with redundant distribution, FHRP, LAG, routing boundaries, and wireless integration."
+    prereq_ids: [ne-fhrp, ne-lag, ne-stp, ne-ha-graceful, ne-vrf-lite, ne-ospf-advanced, ne-acl-firewall, ne-wireless, ne-aaa-nac, ne-qos, ne-ipv6-migration, ne-campus-fabric, ne-mgmt-plane]
+    resources:
+      - title: "Cisco: Campus Network Design Guide"
+        url: https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-sda-design-guide.html
+        kind: guide
+    best_practices:
+      - "Design for the failure you expect, then test it before users do."
+      - "Keep routing domains and policy boundaries aligned with organizational ownership."
+      - "Document physical, logical, and service views separately."
+
+  - id: ne-design-sp
+    title: "Service Provider Architecture & SLAs"
+    summary: "Design provider cores and edges for scale, fast convergence, service separation, and measurable SLA commitments."
+    prereq_ids: [ne-sp-capstone, ne-capacity, ne-mpls-oam]
+    resources:
+      - title: "MEF: Service Standards and Definitions"
+        url: https://www.mef.net/
+        kind: doc
+      - title: "NANOG: Network Design Resources"
+        url: https://www.nanog.org/resources/
+        kind: guide
+
+  - id: ne-design-dc
+    title: "Data Center & Cloud Network Design"
+    summary: "Combine Clos fabrics, EVPN-VXLAN, load balancing, storage, and hybrid-cloud connectivity into a resilient DC architecture."
+    prereq_ids: [ne-dc-evpn, ne-hybrid-cloud, ne-load-balancing]
+    resources:
+      - title: "RFC 7938: BGP in the Data Center"
+        url: https://datatracker.ietf.org/doc/html/rfc7938
+        kind: rfc
+
+  - id: ne-ipv6-migration
+    title: "IPv6 Migration & Dual-Stack Operations"
+    summary: "Plan addressing, transition mechanisms, dual-stack routing and security, and a phased migration that does not break IPv4."
+    prereq_ids: [ne-ipv6-routing]
+    resources:
+      - title: "RFC 7381: Enterprise IPv6 Deployment Guidelines"
+        url: https://datatracker.ietf.org/doc/html/rfc7381
+        kind: rfc
+      - title: "Internet Society: IPv6 Deployment"
+        url: https://www.internetsociety.org/deploy360/ipv6/
+        kind: guide
+
+  - id: ne-modernization
+    title: "MPLS→SR, SD-WAN & Cloud Migration"
+    summary: "Sequence coexistence and migration between MPLS, segment routing, SD-WAN, and cloud connectivity with rollback at every stage."
+    prereq_ids: [ne-sr-policy, ne-srv6, ne-sdwan, ne-design-sp]
+    resources:
+      - title: "RFC 8402: Segment Routing Architecture"
+        url: https://datatracker.ietf.org/doc/html/rfc8402
+        kind: rfc
+
+  - id: ne-compliance
+    title: "Compliance, Auditing & Network Assurance"
+    summary: "Map controls to PCI DSS, ISO 27001, and sector rules, collect evidence continuously, and manage exceptions and audit findings."
+    prereq_ids: [ne-segmentation, ne-change-mgmt, ne-infra-protect]
+    resources:
+      - title: "PCI Security Standards Council"
+        url: https://www.pcisecuritystandards.org/
+        kind: doc
+      - title: "ISO/IEC 27001"
+        url: https://www.iso.org/standard/27001
+        kind: doc
+
+  - id: ne-incident-response
+    title: "Incident Response & Crisis Communications"
+    summary: "Run detection, containment, eradication, and recovery for network incidents while keeping executives and customers informed."
+    prereq_ids: [ne-forensics, ne-change-mgmt, ne-ddos]
+    resources:
+      - title: "NIST SP 800-61: Incident Handling Guide"
+        url: https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final
+        kind: guide
+
+  - id: ne-vendors-certs
+    title: "Vendor Landscape & Certification Paths"
+    summary: "Compare Cisco, Juniper, Arista, Nokia, MikroTik, and cloud certifications, and choose a path aligned with the target role."
+    prereq_ids: [ne-orientation]
+    resources:
+      - title: "Cisco Certification Paths"
+        url: https://learningnetwork.cisco.com/s/
+        kind: guide
+      - title: "Juniper Certification Program"
+        url: https://www.juniper.net/us/en/training/certification/
+        kind: guide
+
+  - id: ne-career
+    title: "Portfolio, Interviews & Consulting Skills"
+    summary: "Present lab work and design decisions, handle scenario interviews, write clear assessments, and build a credible public portfolio."
+    prereq_ids: [ne-vendors-certs]
+    resources:
+      - title: "Packet Pushers: Industry and Career Resources"
+        url: https://packetpushers.net/
+        kind: guide
+
+  - id: ne-capstone-enterprise
+    title: "Capstone: Multi-Site Enterprise"
+    summary: "Deliver a resilient multi-site enterprise with dual-stack routing, wireless, segmentation, VPN, monitoring, and tested failover."
+    prereq_ids: [ne-design-enterprise, ne-ipv6-migration, ne-sec-capstone]
+    resources:
+      - title: "Containerlab Multi-Node Topologies"
+        url: https://containerlab.dev/lab-examples/lab-examples/
+        kind: guide
+
+  - id: ne-capstone-sp
+    title: "Capstone: Service Provider Core"
+    summary: "Operate a provider core with IGP/BGP, MPLS L3VPN, segment routing, QoS, peering policy, and controlled failure injection."
+    prereq_ids: [ne-design-sp, ne-modernization]
+    resources:
+      - title: "FRRouting Documentation"
+        url: https://docs.frrouting.org/
+        kind: doc
+
+  - id: ne-capstone-dc-cloud
+    title: "Capstone: Data Center + Hybrid Cloud"
+    summary: "Build an EVPN-VXLAN fabric, connect it to a cloud VPC over redundant circuits, and validate tenant, storage, and LB traffic."
+    prereq_ids: [ne-design-dc]
+    resources:
+      - title: "Nokia SR Linux Documentation"
+        url: https://documentation.nokia.com/srlinux/
+        kind: doc
+
+  - id: ne-capstone-secure-auto
+    title: "Capstone: Secure, Automated Network"
+    summary: "Combine zero-trust segmentation, continuous compliance, automated change, and incident response in one defended architecture."
+    prereq_ids: [ne-sec-capstone, ne-incident-response, ne-compliance, ne-macsec]
+    resources:
+      - title: "NIST SP 800-53: Security and Privacy Controls"
+        url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+        kind: guide
+
+  - id: ne-exit-enterprise
+    title: "Role Exit: Enterprise Network Engineer"
+    summary: "Finish the enterprise capstone and career preparation with a validated campus and branch design portfolio."
+    prereq_ids: [ne-capstone-enterprise, ne-career]
+    resources:
+      - title: "Cisco: Enterprise Network Solutions"
+        url: https://www.cisco.com/c/en/us/solutions/enterprise-networks/index.html
+        kind: doc
+
+  - id: ne-exit-sp
+    title: "Role Exit: Service Provider Network Engineer"
+    summary: "Finish the service-provider capstone and career preparation with a validated MPLS, SR, and peering portfolio."
+    prereq_ids: [ne-capstone-sp, ne-career]
+    resources:
+      - title: "NANOG: Service Provider Resources"
+        url: https://www.nanog.org/resources/
+        kind: guide
+
+  - id: ne-exit-dc-cloud
+    title: "Role Exit: Data Center & Cloud Network Engineer"
+    summary: "Finish the data-center and hybrid-cloud capstone and career preparation with a validated fabric and cloud-connectivity portfolio."
+    prereq_ids: [ne-capstone-dc-cloud, ne-career]
+    resources:
+      - title: "Cisco: Data Center Networking"
+        url: https://www.cisco.com/c/en/us/solutions/data-center-virtualization/index.html
+        kind: doc
+
+  - id: ne-exit-security
+    title: "Role Exit: Network Security Engineer"
+    summary: "Finish the secure-and-automated capstone and career preparation with a validated zero-trust and incident-response portfolio."
+    prereq_ids: [ne-capstone-secure-auto, ne-career]
+    resources:
+      - title: "NIST: Cybersecurity and Privacy Framework"
+        url: https://www.nist.gov/cyberframework
+        kind: guide
+
+  - id: ne-final-defense
+    title: "Final Defense & Continuous Learning"
+    summary: "Defend design and troubleshooting decisions before a review board, then set a specialization and recertification plan."
+    prereq_ids: [ne-capstone-enterprise, ne-capstone-sp, ne-capstone-dc-cloud, ne-capstone-secure-auto, ne-career]
+    resources:
+      - title: "RFC Editor: Current Standards"
+        url: https://www.rfc-editor.org/standards
+        kind: rfc
+      - title: "NANOG: Community and Presentations"
+        url: https://www.nanog.org/
+        kind: guide
+    best_practices:
+      - "Keep a lab journal of failures and fixes; it becomes your interview portfolio."
+      - "Revisit one production incident per month and document the causal chain."
+      - "Track IETF drafts and vendor release notes for the technologies you own."

@@ -11,7 +11,7 @@ summary: How the four major Academy paths fit together, which one to start with,
 
 # Academy Curriculum Map
 
-The Academy now has four major paths, plus three smaller specialist and legacy tracks. They share foundations but lead to different jobs. Use this map to choose a primary path, borrow the foundations you need from the others, and avoid studying the same topic three times.
+The Academy consolidates its curriculum into four comprehensive paths. They share foundations but lead to different jobs. Use this map to choose a primary path, borrow the foundations you need from the others, and avoid studying the same topic three times.
 
 ## The four major paths
 
@@ -88,11 +88,13 @@ Do not repeat an entire path to fill one gap.
 2. Systems: `cs-processes-threads` → `cs-virtual-memory` → `cs-http-web` → `cs-sql` → `cs-cap-pacelc`.
 3. AI branch: `cs-ml-math-refresher` → `cs-classical-ml` → `cs-deep-learning` → `cs-nlp-llms` → `cs-mlops` → `cs-capstone-ai`.
 
-## Specialist and legacy tracks
+## Merged specialist tracks
 
-- [MikroTik OJM 2026](/roadmaps/mikrotik-ojm-2026) is an exam-preparation track for RouterOS and OSPF troubleshooting. Use it alongside Network Engineering, not instead of it.
-- [Debian System Administrator (TKJ/PKL)](/roadmaps/debian-sysadmin-tkj) is a vocational server-administration path. It overlaps the Linux foundations in Cloud/DevOps but stays focused on Debian, Nginx, MariaDB, backups, and incident response.
-- [Network & Cyber Defense](/roadmaps/network-cyber-defense) is a small legacy sampler. For depth, use Network Engineering plus Cybersecurity; the sampler remains useful as a short orientation.
+The former standalone specialist tracks are merged directly into the four main paths so you do not have to switch roadmaps for labs:
+
+- **MikroTik OJM 2026** labs and RouterOS/OSPF resources are integrated into [Network Engineering](/roadmaps/network-engineering) (`ne-static-routing`, `ne-ospf-basics`, `ne-ospf-areas`, `ne-sp-services`).
+- **Debian System Administrator (TKJ/PKL)** labs and server-hardening resources are integrated into [Cloud, DevOps & SRE](/roadmaps/cloud-devops-sre) (`cds-linux-permissions`, `cds-linux-networking-tools`, `cds-compose`, `cds-backup-restore`) and [Cybersecurity](/roadmaps/cybersecurity) (`sec-endpoint-hardening`, `sec-linux-internals`).
+- **Network & Cyber Defense** starter labs are integrated into [Network Engineering](/roadmaps/network-engineering) and [Cybersecurity](/roadmaps/cybersecurity).
 
 ## How to study without drowning
 
