@@ -1,0 +1,9 @@
+slug: bgp-best-path-selection
+title: BGP Best-Path Selection
+mode: code
+category: Routing
+difficulty: medium
+points: 100
+tags: [bgp, routing-policy, path-selection]
+time_limit_ms: 1000
+memory_limit_mb: 128

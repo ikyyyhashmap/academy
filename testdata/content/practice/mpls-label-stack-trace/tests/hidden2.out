@@ -1,0 +1,4 @@
+PE1 swap 100->200 next P1
+P1 swap 200->300 next P2
+P2 swap 300->100 next PE1
+PE1 loop 100

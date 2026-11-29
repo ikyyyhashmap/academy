@@ -1,0 +1,9 @@
+slug: cidr-longest-prefix-match
+title: CIDR Longest Prefix Match
+mode: code
+category: Networking
+difficulty: easy
+points: 60
+tags: [cidr, bitmask, routing]
+time_limit_ms: 2000
+memory_limit_mb: 64

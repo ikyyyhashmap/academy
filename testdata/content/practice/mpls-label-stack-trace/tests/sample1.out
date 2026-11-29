@@ -1,0 +1,3 @@
+PE1 swap 100->200 next P1
+P1 swap 200->300 next P2
+P2 pop 300 deliver CE1

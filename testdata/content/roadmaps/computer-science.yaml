@@ -1,0 +1,1533 @@
+slug: computer-science
+title: "Computer Science (Zero to Advanced)"
+track: Computer Science
+description: A complete computer science path from first programs and discrete mathematics through data structures, computer architecture, operating systems, networking, databases, software engineering, compilers, distributed systems, security, and applied AI, ending in specialization-friendly capstones and a final defense.
+nodes:
+  - id: cs-orientation
+    title: "Computer Science Orientation & Career Map"
+    summary: "Map the field from programming to systems, theory, and AI, and choose the roles, languages, and study sequence that fit your goals."
+    prereq_ids: []
+    resources:
+      - title: "Teach Yourself Computer Science"
+        url: https://teachyourselfcs.com/
+        kind: guide
+      - title: "Open Source Society University: Computer Science"
+        url: https://github.com/ossu/computer-science
+        kind: guide
+
+  - id: cs-learning-method
+    title: "Deliberate Practice, Spaced Repetition & Project-Based Learning"
+    summary: "Build a weekly cadence of retrieval practice, small projects, and written retrospectives so each later node produces evidence instead of passive completion."
+    prereq_ids: [cs-orientation]
+    resources:
+      - title: "Learning How to Learn"
+        url: https://www.coursera.org/learn/learning-how-to-learn
+        kind: video
+      - title: "The Learning Scientists"
+        url: https://www.learningscientists.org/
+        kind: guide
+
+  - id: cs-ethics-profession
+    title: "Computing Ethics, Privacy & Professional Practice"
+    summary: "Apply ethical frameworks to privacy, accessibility, intellectual property, dual-use research, and professional communication, and document the trade-offs in a design review."
+    prereq_ids: [cs-orientation]
+    resources:
+      - title: "ACM Code of Ethics"
+        url: https://www.acm.org/code-of-ethics
+        kind: doc
+      - title: "IEEE Ethically Aligned Design"
+        url: https://ethicsinaction.ieee.org/
+        kind: guide
+
+  - id: cs-lab-toolchain
+    title: "Workstation, Editor, Terminal & Debugging Toolchain"
+    summary: "Set up a Linux or WSL workstation with an editor, shell, package manager, and debugger, and learn to read exit codes, logs, and stack traces."
+    prereq_ids: [cs-orientation]
+    resources:
+      - title: "The Missing Semester of Your CS Education"
+        url: https://missing.csail.mit.edu/
+        kind: guide
+      - title: "Visual Studio Code Documentation"
+        url: https://code.visualstudio.com/docs
+        kind: doc
+
+  - id: cs-git-workflow
+    title: "Git, Branching & Collaborative Change Flow"
+    summary: "Model commits, branches, merges, and rebases, then run a pull-request workflow with small commits, reviewable diffs, and clean history."
+    prereq_ids: [cs-lab-toolchain]
+    resources:
+      - title: "Pro Git Book"
+        url: https://git-scm.com/book/en/v2
+        kind: guide
+      - title: "Conventional Commits"
+        url: https://www.conventionalcommits.org/
+        kind: doc
+    best_practices:
+      - "Commit in small, buildable steps with messages that explain why, not just what."
+      - "Never rewrite history that other people have already pulled."
+      - "Keep secrets and generated artifacts out of the repository; use .gitignore and environment variables."
+
+  - id: cs-python-basics
+    title: "Python Syntax, Values & the REPL"
+    summary: "Work fluently with numbers, strings, booleans, None, variables, expressions, and the interactive interpreter before writing multi-line programs."
+    prereq_ids: [cs-git-workflow]
+    resources:
+      - title: "The Python Tutorial"
+        url: https://docs.python.org/3/tutorial/
+        kind: doc
+      - title: "Automate the Boring Stuff with Python"
+        url: https://automatetheboringstuff.com/
+        kind: guide
+
+  - id: cs-control-flow
+    title: "Control Flow, Iteration & Comprehensions"
+    summary: "Write conditionals, for and while loops, break and continue, and comprehensions, and reason about off-by-one errors and loop invariants."
+    prereq_ids: [cs-python-basics]
+    resources:
+      - title: "Python: More Control Flow Tools"
+        url: https://docs.python.org/3/tutorial/controlflow.html
+        kind: doc
+      - title: "PEP 8: Style Guide for Python Code"
+        url: https://peps.python.org/pep-0008/
+        kind: doc
+
+  - id: cs-functions
+    title: "Functions, Arguments & Scope"
+    summary: "Design small functions with clear names and contracts, and use default, keyword, variadic, and closure-scoped arguments correctly."
+    prereq_ids: [cs-control-flow]
+    resources:
+      - title: "Python: Defining Functions"
+        url: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
+        kind: doc
+      - title: "Python Execution Model: Binding and Scopes"
+        url: https://docs.python.org/3/reference/executionmodel.html
+        kind: doc
+
+  - id: cs-data-structures-python
+    title: "Lists, Tuples, Dicts, Sets & Iteration Protocols"
+    summary: "Choose the right built-in container, use slicing and unpacking, and understand mutability, aliasing, and the iterator and iterable protocol."
+    prereq_ids: [cs-functions]
+    resources:
+      - title: "Python: Data Structures"
+        url: https://docs.python.org/3/tutorial/datastructures.html
+        kind: doc
+      - title: "Python Data Model"
+        url: https://docs.python.org/3/reference/datamodel.html
+        kind: doc
+
+  - id: cs-files-errors
+    title: "Files, Exceptions & Defensive I/O"
+    summary: "Read and write text and binary files with context managers, handle encoding and paths, and raise or catch exceptions without hiding failures."
+    prereq_ids: [cs-data-structures-python]
+    resources:
+      - title: "Python: Input and Output"
+        url: https://docs.python.org/3/tutorial/inputoutput.html
+        kind: doc
+      - title: "Python: Errors and Exceptions"
+        url: https://docs.python.org/3/tutorial/errors.html
+        kind: doc
+
+  - id: cs-c-programming
+    title: "C, Pointers, Memory & Undefined Behavior"
+    summary: "Write and debug C with pointers, arrays, structs, manual allocation, the preprocessor, and a sanitizer, and recognize undefined behavior before it becomes a security bug."
+    prereq_ids: [cs-files-errors]
+    resources:
+      - title: "Beej's Guide to C Programming"
+        url: https://beej.us/guide/bgc/
+        kind: guide
+      - title: "C Reference"
+        url: https://en.cppreference.com/w/c
+        kind: doc
+
+  - id: cs-modules-env
+    title: "Modules, Packages & Virtual Environments"
+    summary: "Split code into importable modules and packages, manage dependencies with venv and pip, and keep project environments reproducible."
+    prereq_ids: [cs-files-errors]
+    resources:
+      - title: "Python: Modules"
+        url: https://docs.python.org/3/tutorial/modules.html
+        kind: doc
+      - title: "Python venv: Virtual Environments"
+        url: https://docs.python.org/3/library/venv.html
+        kind: doc
+
+  - id: cs-testing-debugging
+    title: "Unit Testing, Debugging & Failure Diagnosis"
+    summary: "Write focused pytest tests with fixtures and parametrization, reproduce bugs in isolation, and step through code with pdb and logging."
+    prereq_ids: [cs-modules-env]
+    resources:
+      - title: "pytest Documentation"
+        url: https://docs.pytest.org/
+        kind: doc
+      - title: "Python pdb: The Interactive Debugger"
+        url: https://docs.python.org/3/library/pdb.html
+        kind: doc
+    best_practices:
+      - "Write the failing test first; if you cannot reproduce it, you cannot prove you fixed it."
+      - "Prefer a deterministic unit test over a flaky integration test for pure logic."
+      - "Leave a regression test behind every production bug."
+
+  - id: cs-discrete-math
+    title: "Discrete Mathematics: Sets, Relations & Functions"
+    summary: "Use sets, relations, equivalence classes, partial orders, functions, and modular arithmetic as the vocabulary for data structures, databases, and proofs."
+    prereq_ids: [cs-learning-method]
+    resources:
+      - title: "MIT 6.042J: Mathematics for Computer Science"
+        url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
+        kind: doc
+      - title: "Book of Proof"
+        url: https://richardhammack.github.io/BookOfProof/
+        kind: doc
+
+  - id: cs-logic-proofs
+    title: "Propositional Logic, Predicates & Proof Techniques"
+    summary: "Translate claims into propositional and first-order logic, then prove them by direct argument, contradiction, contraposition, and induction."
+    prereq_ids: [cs-discrete-math]
+    resources:
+      - title: "Stanford Encyclopedia: Classical Logic"
+        url: https://plato.stanford.edu/entries/logic-classical/
+        kind: doc
+      - title: "forall x: Calgary Logic Textbook"
+        url: https://forallx.openlogicproject.org/
+        kind: doc
+
+  - id: cs-combinatorics
+    title: "Counting, Permutations & Recurrences"
+    summary: "Count arrangements and subsets with product, sum, and inclusion-exclusion rules, and solve the recurrences that describe recursive algorithms."
+    prereq_ids: [cs-discrete-math]
+    resources:
+      - title: "Mathematics for Computer Science (MCS)"
+        url: https://courses.csail.mit.edu/6.042/spring18/mcs.pdf
+        kind: doc
+      - title: "Recurrence Relation"
+        url: https://en.wikipedia.org/wiki/Recurrence_relation
+        kind: doc
+
+  - id: cs-probability-stats
+    title: "Probability, Random Variables & Statistical Inference"
+    summary: "Reason with conditional probability, distributions, expectation, variance, and confidence intervals, and distinguish correlation from causation."
+    prereq_ids: [cs-combinatorics]
+    resources:
+      - title: "MIT 6.041SC: Probabilistic Systems Analysis"
+        url: https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/
+        kind: video
+      - title: "Think Stats"
+        url: https://greenteapress.com/wp/think-stats-2e/
+        kind: guide
+
+  - id: cs-linear-algebra
+    title: "Vectors, Matrices & Linear Transformations"
+    summary: "Compute with vectors and matrices, interpret dot products, bases, eigenvalues, and projections, and connect them to graphics and machine learning."
+    prereq_ids: [cs-learning-method]
+    resources:
+      - title: "MIT 18.06: Linear Algebra"
+        url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+        kind: video
+      - title: "3Blue1Brown: Essence of Linear Algebra"
+        url: https://www.3blue1brown.com/topics/linear-algebra
+        kind: video
+
+  - id: cs-calculus-intuition
+    title: "Derivatives, Integrals & Optimization Intuition"
+    summary: "Understand rates of change, gradients, the chain rule, and convexity well enough to follow gradient descent and complexity growth arguments."
+    prereq_ids: [cs-learning-method]
+    resources:
+      - title: "MIT 18.01SC: Single Variable Calculus"
+        url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+        kind: video
+      - title: "3Blue1Brown: Essence of Calculus"
+        url: https://www.3blue1brown.com/topics/calculus
+        kind: video
+
+  - id: cs-crypto-primitives
+    title: "Cryptographic Primitives: Hashes, MACs & Public Keys"
+    summary: "Distinguish confidentiality, integrity, and authenticity, and learn how symmetric ciphers, hash functions, MACs, key exchange, and signatures are composed."
+    prereq_ids: [cs-discrete-math]
+    resources:
+      - title: "Stanford Cryptography I"
+        url: https://www.coursera.org/learn/crypto
+        kind: video
+      - title: "NIST FIPS 180-4: Secure Hash Standard"
+        url: https://csrc.nist.gov/publications/detail/fips/180/4/final
+        kind: doc
+  - id: cs-oop
+    title: "Objects, Encapsulation & Polymorphism"
+    summary: "Model state and behavior with classes, composition, inheritance, and interfaces, and recognize when a plain function or data record is the better design."
+    prereq_ids: [cs-modules-env]
+    resources:
+      - title: "Python: Classes"
+        url: https://docs.python.org/3/tutorial/classes.html
+        kind: doc
+      - title: "SOLID Principles"
+        url: https://en.wikipedia.org/wiki/SOLID
+        kind: doc
+
+  - id: cs-typing-contracts
+    title: "Static Typing, Generics & Type-Driven Design"
+    summary: "Annotate functions and data with types, use generics and unions, and make illegal states unrepresentable so the checker catches whole classes of bugs."
+    prereq_ids: [cs-oop]
+    resources:
+      - title: "Python typing Module"
+        url: https://docs.python.org/3/library/typing.html
+        kind: doc
+      - title: "mypy Documentation"
+        url: https://mypy.readthedocs.io/
+        kind: doc
+
+  - id: cs-functional-patterns
+    title: "Functional Patterns: Pure Functions, Map/Reduce & Immutability"
+    summary: "Compose pure transformations with higher-order functions, avoid shared mutable state, and use lazy iterators and folds to express data pipelines."
+    prereq_ids: [cs-functions, cs-oop]
+    resources:
+      - title: "Python: Functional Programming HOWTO"
+        url: https://docs.python.org/3/howto/functional.html
+        kind: doc
+      - title: "Python functools"
+        url: https://docs.python.org/3/library/functools.html
+        kind: doc
+
+  - id: cs-concurrency-basics
+    title: "Concurrency Basics: Threads, Async I/O & the GIL"
+    summary: "Tell concurrency from parallelism, use threads for blocking I/O and asyncio for high-fan-out I/O, and recognize race conditions before they reach production."
+    prereq_ids: [cs-modules-env]
+    resources:
+      - title: "Python threading"
+        url: https://docs.python.org/3/library/threading.html
+        kind: doc
+      - title: "Python asyncio"
+        url: https://docs.python.org/3/library/asyncio.html
+        kind: doc
+
+  - id: cs-packaging-distribution
+    title: "Packaging, Versioning & Dependency Resolution"
+    summary: "Structure a distributable package with pyproject.toml, pin and resolve dependencies, and apply semantic versioning so upgrades are predictable."
+    prereq_ids: [cs-modules-env, cs-typing-contracts]
+    resources:
+      - title: "Python Packaging User Guide"
+        url: https://packaging.python.org/
+        kind: doc
+      - title: "Semantic Versioning 2.0.0"
+        url: https://semver.org/
+        kind: doc
+
+  - id: cs-code-review
+    title: "Code Review, Diff Hygiene & Constructive Feedback"
+    summary: "Review for correctness, tests, security, and maintainability, write comments that distinguish blockers from nits, and keep changes small enough to reason about."
+    prereq_ids: [cs-testing-debugging, cs-typing-contracts]
+    resources:
+      - title: "Google Engineering Practices: Code Review"
+        url: https://google.github.io/eng-practices/review/
+        kind: guide
+      - title: "Conventional Comments"
+        url: https://conventionalcomments.org/
+        kind: guide
+    best_practices:
+      - "Review the change, not the author; separate blocking defects from optional nits."
+      - "Ask for tests when behavior changes and for a rollback plan when risk is high."
+      - "Keep pull requests under a few hundred lines where possible."
+
+  - id: cs-complexity-analysis
+    title: "Asymptotic Analysis: Time, Space & Amortization"
+    summary: "Derive Big-O, Big-Theta, and Big-Omega bounds from loops and recurrences, and account for space, constants, and amortized cost in real implementations."
+    prereq_ids: [cs-functions, cs-combinatorics]
+    resources:
+      - title: "Big-O Cheat Sheet"
+        url: https://www.bigocheatsheet.com/
+        kind: doc
+      - title: "MIT 6.006: Introduction to Algorithms"
+        url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+        kind: video
+    best_practices:
+      - "State the cost model before comparing algorithms; Big-O hides constants that matter at small n."
+      - "Measure at realistic input sizes when two candidates are within a constant factor."
+      - "Include allocation and I/O costs, not just comparisons."
+
+  - id: cs-arrays-strings
+    title: "Arrays, Strings & Two-Pointer Techniques"
+    summary: "Use contiguous storage, index arithmetic, slicing, and two-pointer or sliding-window scans to solve sequence problems in linear time."
+    prereq_ids: [cs-data-structures-python, cs-complexity-analysis]
+    resources:
+      - title: "Python Sequence Types"
+        url: https://docs.python.org/3/library/stdtypes.html
+        kind: doc
+      - title: "Python Unicode HOWTO"
+        url: https://docs.python.org/3/howto/unicode.html
+        kind: doc
+
+  - id: cs-linked-structures
+    title: "Linked Lists, Stacks & Queues"
+    summary: "Implement singly and doubly linked lists, stacks, queues, and deques, and reason about pointer updates, sentinels, and O(1) operations."
+    prereq_ids: [cs-arrays-strings]
+    resources:
+      - title: "VisuAlgo: Linked List"
+        url: https://visualgo.net/en/list
+        kind: doc
+      - title: "Python collections.deque"
+        url: https://docs.python.org/3/library/collections.html
+        kind: doc
+
+  - id: cs-recursion
+    title: "Recursion, Backtracking & Divide-and-Conquer"
+    summary: "Write base cases and recursive steps confidently, trace call stacks, prune search with backtracking, and split problems with divide-and-conquer."
+    prereq_ids: [cs-functions]
+    resources:
+      - title: "VisuAlgo: Recursion"
+        url: https://visualgo.net/en/recursion
+        kind: doc
+      - title: "Python functools.lru_cache"
+        url: https://docs.python.org/3/library/functools.html#functools.lru_cache
+        kind: doc
+
+  - id: cs-hashing
+    title: "Hash Tables, Collisions & Bloom Filters"
+    summary: "Design hash functions, resolve collisions with chaining or open addressing, and analyze load factor, clustering, and probabilistic membership structures."
+    prereq_ids: [cs-arrays-strings]
+    resources:
+      - title: "VisuAlgo: Hash Table"
+        url: https://visualgo.net/en/hashtable
+        kind: doc
+      - title: "Python: Dictionaries"
+        url: https://docs.python.org/3/tutorial/datastructures.html#dictionaries
+        kind: doc
+
+  - id: cs-trees
+    title: "Trees, BSTs & Balanced Search"
+    summary: "Traverse binary trees in order, preorder, and postorder, implement BST insertion and deletion, and understand how AVL or red-black rotations bound height."
+    prereq_ids: [cs-linked-structures]
+    resources:
+      - title: "VisuAlgo: Binary Search Tree"
+        url: https://visualgo.net/en/bst
+        kind: doc
+      - title: "Red-Black Tree"
+        url: https://en.wikipedia.org/wiki/Red%E2%80%93black_tree
+        kind: doc
+
+  - id: cs-union-find-tries
+    title: "Union-Find, Tries & Amortized Structures"
+    summary: "Implement disjoint-set union with path compression and union by rank, build prefix tries for string and routing lookups, and analyze amortized cost."
+    prereq_ids: [cs-trees, cs-hashing]
+    resources:
+      - title: "cp-algorithms: Disjoint Set Union"
+        url: https://cp-algorithms.com/data_structures/disjoint_set_union.html
+        kind: guide
+      - title: "cp-algorithms: Tries"
+        url: https://cp-algorithms.com/string/prefix-function.html
+        kind: guide
+
+  - id: cs-heaps
+    title: "Heaps, Priority Queues & Top-K Selection"
+    summary: "Maintain a partial order with binary heaps, implement heapify and sift operations, and use priority queues for scheduling, Dijkstra, and streaming top-K."
+    prereq_ids: [cs-trees]
+    resources:
+      - title: "Python heapq"
+        url: https://docs.python.org/3/library/heapq.html
+        kind: doc
+      - title: "VisuAlgo: Binary Heap"
+        url: https://visualgo.net/en/heap
+        kind: doc
+  - id: cs-graphs
+    title: "Graph Representations, Traversal & Shortest Paths"
+    summary: "Represent graphs as adjacency lists or matrices, traverse with BFS and DFS, compute shortest paths and minimum spanning trees, and know when Dijkstra fails on negative edges."
+    prereq_ids: [cs-trees, cs-hashing, cs-heaps]
+    unit_slugs: [dijkstra-routing-table]
+    resources:
+      - title: "VisuAlgo: Graph Traversal"
+        url: https://visualgo.net/en/dfsbfs
+        kind: doc
+      - title: "Dijkstra Algorithm Visualization"
+        url: https://www.cs.usfca.edu/~galles/visualization/Dijkstra.html
+        kind: doc
+
+  - id: cs-sorting-searching
+    title: "Sorting, Binary Search & Selection"
+    summary: "Compare comparison sorts by stability and complexity, implement quicksort and mergesort, and apply binary search to monotone predicates and rotated arrays."
+    prereq_ids: [cs-arrays-strings, cs-recursion, cs-complexity-analysis]
+    resources:
+      - title: "VisuAlgo: Sorting"
+        url: https://visualgo.net/en/sorting
+        kind: doc
+      - title: "Python Sorting HOWTO"
+        url: https://docs.python.org/3/howto/sorting.html
+        kind: doc
+
+  - id: cs-greedy
+    title: "Greedy Algorithms & Exchange Arguments"
+    summary: "Prove greedy choices with exchange arguments, recognize interval scheduling and Huffman-style problems, and detect when a local optimum fails globally."
+    prereq_ids: [cs-sorting-searching, cs-graphs]
+    resources:
+      - title: "Greedy Algorithm"
+        url: https://en.wikipedia.org/wiki/Greedy_algorithm
+        kind: doc
+      - title: "CP-Algorithms: Algorithmic Resources"
+        url: https://cp-algorithms.com/
+        kind: doc
+
+  - id: cs-dynamic-programming
+    title: "Dynamic Programming: Memoization & Tabulation"
+    summary: "Formulate states, transitions, and base cases, convert recursion to bottom-up tables, and optimize space for knapsack, sequence, and grid problems."
+    prereq_ids: [cs-recursion, cs-sorting-searching]
+    resources:
+      - title: "Introduction to Dynamic Programming"
+        url: https://cp-algorithms.com/dynamic_programming/intro-to-dp.html
+        kind: doc
+      - title: "Dynamic Programming"
+        url: https://en.wikipedia.org/wiki/Dynamic_programming
+        kind: doc
+    best_practices:
+      - "Define the state in one sentence before writing any transition."
+      - "Prove the base case and the order of evaluation against the recurrence."
+      - "Add memoization first, then optimize space only after the recurrence is correct."
+
+  - id: cs-randomized-approximation
+    title: "Randomized & Approximation Algorithms"
+    summary: "Use random sampling, hashing, and Monte Carlo methods for tractable solutions, and bound approximation ratios when exact optimization is intractable."
+    prereq_ids: [cs-dynamic-programming, cs-probability-stats]
+    resources:
+      - title: "Randomized Algorithm"
+        url: https://en.wikipedia.org/wiki/Randomized_algorithm
+        kind: doc
+      - title: "Approximation Algorithm"
+        url: https://en.wikipedia.org/wiki/Approximation_algorithm
+        kind: doc
+
+  - id: cs-digital-logic
+    title: "Digital Logic: Gates, Boolean Algebra & Sequential Circuits"
+    summary: "Build combinational circuits from truth tables and Karnaugh maps, then add clocks, flip-flops, registers, and finite-state machines."
+    prereq_ids: [cs-discrete-math]
+    resources:
+      - title: "nand2tetris: Building a Modern Computer"
+        url: https://www.nand2tetris.org/
+        kind: guide
+      - title: "MIT 6.004: Computation Structures"
+        url: https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/
+        kind: video
+
+  - id: cs-cpu-datapath
+    title: "CPU Datapath, Control & the Fetch-Decode-Execute Cycle"
+    summary: "Trace instructions through registers, ALU, memory, and control signals, and see how a simple single-cycle datapath becomes a programmable processor."
+    prereq_ids: [cs-digital-logic]
+    resources:
+      - title: "nand2tetris Project 5: Computer Architecture"
+        url: https://www.nand2tetris.org/project05
+        kind: doc
+      - title: "MIT 6.004: Computation Structures"
+        url: https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/
+        kind: video
+
+  - id: cs-instruction-sets
+    title: "Instruction Sets, Assembly & Calling Conventions"
+    summary: "Read and write RISC-V or x86-64 assembly, use registers and stack frames, and follow calling conventions, syscall ABIs, and compiler-generated code."
+    prereq_ids: [cs-cpu-datapath]
+    resources:
+      - title: "RISC-V Technical Specifications"
+        url: https://riscv.org/technical/specifications/
+        kind: doc
+      - title: "Compiler Explorer"
+        url: https://godbolt.org/
+        kind: doc
+
+  - id: cs-pipelining
+    title: "Pipelining, Hazards & Instruction-Level Parallelism"
+    summary: "Overlap instruction stages, identify data and control hazards, and explain forwarding, stalls, branch prediction, and superscalar execution."
+    prereq_ids: [cs-instruction-sets]
+    resources:
+      - title: "Instruction Pipelining"
+        url: https://en.wikipedia.org/wiki/Instruction_pipelining
+        kind: doc
+      - title: "Agner Fog: Optimization Resources"
+        url: https://www.agner.org/optimize/
+        kind: doc
+
+  - id: cs-caches-memory-io
+    title: "Caches, Memory Hierarchy & I/O"
+    summary: "Explain locality, cache lines, associativity, write policy, and the DRAM/SSD/network hierarchy, plus how interrupts, DMA, and buses move data between CPU and devices."
+    prereq_ids: [cs-pipelining]
+    resources:
+      - title: "What Every Programmer Should Know About Memory"
+        url: https://people.freebsd.org/~lstewart/articles/cpumemory.pdf
+        kind: doc
+      - title: "CPU Cache"
+        url: https://en.wikipedia.org/wiki/CPU_cache
+        kind: doc
+    best_practices:
+      - "Assume every memory access is a cache miss until locality proves otherwise."
+      - "Lay out hot data contiguously and avoid pointer-chasing in inner loops."
+      - "Measure the memory hierarchy before blaming the CPU."
+
+  - id: cs-parallel-gpu
+    title: "Parallel & GPU Computing"
+    summary: "Reason about SIMT execution, memory coalescing, occupancy, and roofline limits, and parallelize a workload with threads or a GPU kernel."
+    prereq_ids: [cs-concurrency-basics, cs-caches-memory-io]
+    resources:
+      - title: "CUDA C++ Programming Guide"
+        url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+        kind: doc
+      - title: "Roofline: An Insightful Visual Performance Model"
+        url: https://dl.acm.org/doi/10.1145/1498765.1498785
+        kind: doc
+
+  - id: cs-performance-engineering
+    title: "Performance Engineering & Profiling"
+    summary: "Measure before optimizing: use profilers, benchmarks, and counters to find CPU, memory, I/O, and lock bottlenecks, then verify the improvement."
+    prereq_ids: [cs-caches-memory-io, cs-complexity-analysis]
+    resources:
+      - title: "Systems Performance (2nd Edition)"
+        url: https://www.brendangregg.com/systems-performance-2nd-edition-book.html
+        kind: doc
+      - title: "perf: Linux Profiling Tools"
+        url: https://brendangregg.com/perf.html
+        kind: doc
+  - id: cs-processes-threads
+    title: "Processes, Threads & CPU Scheduling"
+    summary: "Separate address spaces from execution contexts, trace fork/exec and thread creation, and compare FIFO, round-robin, and multilevel feedback scheduling."
+    prereq_ids: [cs-caches-memory-io]
+    resources:
+      - title: "Operating Systems: Three Easy Pieces"
+        url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+        kind: doc
+      - title: "Linux clone(2) Manual Page"
+        url: https://man7.org/linux/man-pages/man2/clone.2.html
+        kind: doc
+
+  - id: cs-synchronization-deadlocks
+    title: "Synchronization, Locks & Deadlock"
+    summary: "Use mutexes, semaphores, condition variables, and atomics correctly, and prevent deadlock with lock ordering, timeouts, and starvation-aware design."
+    prereq_ids: [cs-processes-threads]
+    resources:
+      - title: "OSTEP: Concurrency"
+        url: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf
+        kind: doc
+      - title: "pthread_mutex_lock Manual Page"
+        url: https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html
+        kind: doc
+    best_practices:
+      - "Establish a global lock order and never acquire locks in the reverse order."
+      - "Hold locks for the shortest possible critical section and never across I/O."
+      - "Use timeouts and deadlock detection as a backstop, not as the design."
+
+  - id: cs-virtual-memory
+    title: "Virtual Memory, Paging & Address Translation"
+    summary: "Translate virtual to physical addresses through page tables and TLBs, handle page faults, and reason about copy-on-write, swap, and memory-mapped files."
+    prereq_ids: [cs-caches-memory-io, cs-processes-threads]
+    resources:
+      - title: "OSTEP: Virtual Memory"
+        url: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf
+        kind: doc
+      - title: "Linux mmap(2) Manual Page"
+        url: https://man7.org/linux/man-pages/man2/mmap.2.html
+        kind: doc
+
+  - id: cs-file-systems
+    title: "File Systems, Journaling & Storage Semantics"
+    summary: "Understand inodes, directories, allocation, journaling, fsync, and crash consistency, and choose file-system and durability settings deliberately."
+    prereq_ids: [cs-virtual-memory]
+    resources:
+      - title: "OSTEP: File Systems"
+        url: https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf
+        kind: doc
+      - title: "Linux Virtual File System"
+        url: https://www.kernel.org/doc/html/latest/filesystems/vfs.html
+        kind: doc
+
+  - id: cs-syscalls-linux
+    title: "System Calls, Permissions & the Linux ABI"
+    summary: "Trace user-to-kernel transitions, read the syscall table, and reason about file permissions, capabilities, SUID, seccomp, and privilege boundaries."
+    prereq_ids: [cs-processes-threads, cs-file-systems]
+    unit_slugs: [linux-privesc-suid]
+    resources:
+      - title: "Linux syscalls(2) Manual Page"
+        url: https://man7.org/linux/man-pages/man2/syscalls.2.html
+        kind: doc
+      - title: "Linux seccomp(2) Manual Page"
+        url: https://man7.org/linux/man-pages/man2/seccomp.2.html
+        kind: doc
+    best_practices:
+      - "Run services as unprivileged users and grant capabilities instead of full root."
+      - "Treat SUID binaries and world-writable paths as audited attack surface."
+      - "Deny syscalls and network access the workload does not need."
+
+  - id: cs-linux-internals
+    title: "Linux Internals: /proc, Namespaces & Service Hardening"
+    summary: "Inspect processes through /proc and cgroups, manage systemd services, and harden SSH, firewall, and intrusion-detection defaults on a real host."
+    prereq_ids: [cs-syscalls-linux]
+    unit_slugs: [ssh-ufw-fail2ban-hardening]
+    resources:
+      - title: "Linux Inside"
+        url: https://0xax.gitbooks.io/linux-insides/content/
+        kind: doc
+      - title: "Linux Kernel Documentation"
+        url: https://www.kernel.org/doc/html/latest/
+        kind: doc
+
+  - id: cs-containers-os
+    title: "Containers as OS Primitives"
+    summary: "Build a container from namespaces, chroot or pivot_root, cgroups, and capabilities, and explain why container isolation differs from a virtual machine."
+    prereq_ids: [cs-syscalls-linux, cs-file-systems]
+    resources:
+      - title: "Linux namespaces(7) Manual Page"
+        url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+        kind: doc
+      - title: "Control Group v2 Documentation"
+        url: https://docs.kernel.org/admin-guide/cgroup-v2.html
+        kind: doc
+
+  - id: cs-osi-tcpip
+    title: "OSI/TCP-IP Layering & Encapsulation"
+    summary: "Follow a request from application payload through TCP or UDP, IP, and link framing, and map each layer's responsibilities and failure modes."
+    prereq_ids: [cs-lab-toolchain]
+    resources:
+      - title: "RFC 1122: Requirements for Internet Hosts"
+        url: https://datatracker.ietf.org/doc/html/rfc1122
+        kind: rfc
+      - title: "Cloudflare: What Is the OSI Model?"
+        url: https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
+        kind: doc
+
+  - id: cs-ip-addressing
+    title: "IP Addressing, Subnetting & Longest-Prefix Match"
+    summary: "Subnet IPv4 and IPv6 networks, summarize prefixes, and prove how a router chooses the most specific route for a destination."
+    prereq_ids: [cs-osi-tcpip]
+    unit_slugs: [cidr-longest-prefix-match]
+    resources:
+      - title: "RFC 4632: Classless Inter-Domain Routing"
+        url: https://datatracker.ietf.org/doc/html/rfc4632
+        kind: rfc
+      - title: "RFC 8200: IPv6 Specification"
+        url: https://datatracker.ietf.org/doc/html/rfc8200
+        kind: rfc
+      - title: "RFC 1918: Address Allocation for Private Internets"
+        url: https://datatracker.ietf.org/doc/html/rfc1918
+        kind: rfc
+
+  - id: cs-sockets
+    title: "Sockets, Ports & Blocking/Non-Blocking I/O"
+    summary: "Write TCP and UDP clients and servers, handle partial reads and writes, and choose between blocking threads, select/poll/epoll, and async I/O."
+    prereq_ids: [cs-ip-addressing, cs-processes-threads]
+    resources:
+      - title: "Beej's Guide to Network Programming"
+        url: https://beej.us/guide/bgnet/
+        kind: guide
+      - title: "Linux socket(2) Manual Page"
+        url: https://man7.org/linux/man-pages/man2/socket.2.html
+        kind: doc
+
+  - id: cs-http-web
+    title: "HTTP, REST Semantics & Web Serving"
+    summary: "Use methods, status codes, headers, caching, and content negotiation correctly, then deploy a real web stack and test it end to end."
+    prereq_ids: [cs-sockets]
+    unit_slugs: [nginx-php-mariadb-stack]
+    resources:
+      - title: "RFC 9110: HTTP Semantics"
+        url: https://datatracker.ietf.org/doc/html/rfc9110
+        kind: rfc
+      - title: "MDN: HTTP Documentation"
+        url: https://developer.mozilla.org/en-US/docs/Web/HTTP
+        kind: doc
+
+  - id: cs-web-frontend
+    title: "HTML, CSS, JavaScript & the Browser Runtime"
+    summary: "Build accessible, responsive interfaces with semantic HTML, modern CSS, and JavaScript, then debug rendering, events, storage, and network behavior in a browser."
+    prereq_ids: [cs-http-web]
+    resources:
+      - title: "MDN: Learn Web Development"
+        url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+        kind: guide
+      - title: "web.dev: Learn Performance"
+        url: https://web.dev/learn/performance
+        kind: guide
+
+  - id: cs-dns
+    title: "DNS Resolution, Records & Caching"
+    summary: "Trace recursive and authoritative resolution, read common record types, and reason about TTLs, caching, and failure modes in name resolution."
+    prereq_ids: [cs-ip-addressing]
+    resources:
+      - title: "RFC 1035: Domain Names"
+        url: https://datatracker.ietf.org/doc/html/rfc1035
+        kind: rfc
+      - title: "Cloudflare: What Is DNS?"
+        url: https://www.cloudflare.com/learning/dns/what-is-dns/
+        kind: doc
+
+  - id: cs-tls-basics
+    title: "TLS, Certificates & Secure Transport"
+    summary: "Explain the TLS 1.3 handshake, certificate chains, hostname validation, and forward secrecy, and configure a server that passes modern client checks."
+    prereq_ids: [cs-http-web, cs-crypto-primitives]
+    resources:
+      - title: "RFC 8446: TLS 1.3"
+        url: https://datatracker.ietf.org/doc/html/rfc8446
+        kind: rfc
+      - title: "Cloudflare: What Is TLS?"
+        url: https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/
+        kind: doc
+
+  - id: cs-rpc-middleware
+    title: "RPC, Serialization & Service Contracts"
+    summary: "Compare REST, gRPC, and message-based integration, design versioned schemas, and handle deadlines, retries, and partial failure in service calls."
+    prereq_ids: [cs-http-web, cs-sockets]
+    resources:
+      - title: "gRPC Documentation"
+        url: https://grpc.io/docs/
+        kind: doc
+      - title: "Protocol Buffers Documentation"
+        url: https://protobuf.dev/
+        kind: doc
+  - id: cs-relational-modeling
+    title: "Relational Modeling, Keys & Normalization"
+    summary: "Model entities and relationships as relations, choose primary, foreign, and candidate keys, and normalize to eliminate update anomalies without over-splitting."
+    prereq_ids: [cs-discrete-math, cs-data-structures-python]
+    resources:
+      - title: "PostgreSQL: Constraints and Normalization"
+        url: https://www.postgresql.org/docs/current/ddl-constraints.html
+        kind: doc
+      - title: "PostgreSQL: Data Definition"
+        url: https://www.postgresql.org/docs/current/ddl.html
+        kind: doc
+    best_practices:
+      - "Choose stable natural or surrogate keys deliberately and enforce them in the schema."
+      - "Normalize until the anomalies disappear, then denormalize only with measured evidence."
+      - "Encode invariants as constraints so bad data cannot be written at all."
+
+  - id: cs-sql
+    title: "SQL: Queries, Joins & Aggregation"
+    summary: "Write SELECT queries with joins, subqueries, grouping, window functions, and CTEs, and predict result cardinality before running them."
+    prereq_ids: [cs-relational-modeling]
+    resources:
+      - title: "PostgreSQL: The SQL Language"
+        url: https://www.postgresql.org/docs/current/tutorial-sql.html
+        kind: doc
+      - title: "SQLBolt: Interactive SQL Lessons"
+        url: https://sqlbolt.com/
+        kind: guide
+
+  - id: cs-indexes-query-plans
+    title: "Indexes, Query Plans & Access Paths"
+    summary: "Read EXPLAIN plans, choose B-tree, hash, or covering indexes, and recognize scans, joins, and sorts that dominate query cost."
+    prereq_ids: [cs-sql, cs-trees, cs-hashing]
+    resources:
+      - title: "Use The Index, Luke"
+        url: https://use-the-index-luke.com/
+        kind: guide
+      - title: "PostgreSQL: Using EXPLAIN"
+        url: https://www.postgresql.org/docs/current/using-explain.html
+        kind: doc
+
+  - id: cs-transactions-isolation
+    title: "Transactions, Isolation Levels & Anomalies"
+    summary: "Use ACID transactions and pick isolation levels by the anomalies they permit, including dirty reads, lost updates, write skew, and phantom reads."
+    prereq_ids: [cs-sql, cs-concurrency-basics]
+    resources:
+      - title: "PostgreSQL: Transaction Isolation"
+        url: https://www.postgresql.org/docs/current/transaction-iso.html
+        kind: doc
+      - title: "A Critique of ANSI SQL Isolation Levels"
+        url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf
+        kind: doc
+    best_practices:
+      - "Pick the weakest isolation level that your anomaly analysis actually permits."
+      - "Keep transactions short and never wait on user input inside one."
+      - "Test concurrent behavior with real parallel sessions, not sequential calls."
+
+  - id: cs-replication-scaling
+    title: "Replication, Failover & Read Scaling"
+    summary: "Compare statement, row, and logical replication, reason about replication lag and failover, and route reads without breaking consistency expectations."
+    prereq_ids: [cs-transactions-isolation, cs-osi-tcpip]
+    resources:
+      - title: "PostgreSQL: High Availability, Load Balancing, and Replication"
+        url: https://www.postgresql.org/docs/current/high-availability.html
+        kind: doc
+      - title: "MySQL Replication"
+        url: https://dev.mysql.com/doc/refman/8.4/en/replication.html
+        kind: doc
+
+  - id: cs-nosql-modeling
+    title: "NoSQL Trade-offs & Access-Pattern Data Modeling"
+    summary: "Compare document, key-value, wide-column, and graph stores, and model data around query access patterns when normalization stops paying off."
+    prereq_ids: [cs-relational-modeling, cs-indexes-query-plans]
+    resources:
+      - title: "MongoDB: Data Modeling"
+        url: https://www.mongodb.com/docs/manual/data-modeling/
+        kind: doc
+      - title: "Redis: Data Types"
+        url: https://redis.io/docs/latest/develop/data-types/
+        kind: doc
+
+  - id: cs-requirements
+    title: "Requirements, User Stories & Agile Delivery"
+    summary: "Turn ambiguous goals into testable acceptance criteria, slice work into vertical increments, and run planning, review, and retrospective loops that reduce risk."
+    prereq_ids: [cs-code-review]
+    resources:
+      - title: "Atlassian: User Stories"
+        url: https://www.atlassian.com/agile/project-management/user-stories
+        kind: guide
+      - title: "Manifesto for Agile Software Development"
+        url: https://agilemanifesto.org/
+        kind: doc
+
+  - id: cs-design-patterns
+    title: "Design Patterns & Architectural Boundaries"
+    summary: "Apply creational, structural, and behavioral patterns where they reduce coupling, and separate domain logic from delivery and persistence concerns."
+    prereq_ids: [cs-oop, cs-code-review]
+    resources:
+      - title: "Refactoring Guru: Design Patterns"
+        url: https://refactoring.guru/design-patterns
+        kind: doc
+      - title: "Martin Fowler: Enterprise Application Architecture Catalog"
+        url: https://martinfowler.com/eaaCatalog/
+        kind: doc
+
+  - id: cs-api-design
+    title: "API Design: Resources, Versioning & Contracts"
+    summary: "Design predictable resource models, error formats, pagination, and versioning, and publish an OpenAPI contract that clients and tests can rely on."
+    prereq_ids: [cs-http-web, cs-design-patterns]
+    resources:
+      - title: "Google API Design Guide"
+        url: https://cloud.google.com/apis/design
+        kind: doc
+      - title: "OpenAPI Specification"
+        url: https://spec.openapis.org/oas/latest.html
+        kind: doc
+    best_practices:
+      - "Model resources and state transitions before choosing URLs or verbs."
+      - "Version breaking changes explicitly and never silently change response semantics."
+      - "Return machine-readable errors with a stable code, message, and correlation ID."
+
+  - id: cs-testing-pyramid
+    title: "Testing Pyramid: Unit, Integration & End-to-End"
+    summary: "Balance fast unit tests with fewer integration and end-to-end tests, isolate external systems with fakes, and keep the suite trustworthy and quick."
+    prereq_ids: [cs-testing-debugging, cs-code-review]
+    resources:
+      - title: "The Practical Test Pyramid"
+        url: https://martinfowler.com/articles/practical-test-pyramid.html
+        kind: guide
+      - title: "Google Testing Blog"
+        url: https://testing.googleblog.com/
+        kind: doc
+
+  - id: cs-ci-cd
+    title: "CI/CD Pipelines & Release Engineering"
+    summary: "Automate build, test, lint, artifact creation, and staged deployment, and make every pipeline run reproducible and every release reversible."
+    prereq_ids: [cs-testing-pyramid, cs-git-workflow, cs-packaging-distribution]
+    resources:
+      - title: "GitHub Actions Documentation"
+        url: https://docs.github.com/en/actions
+        kind: doc
+      - title: "Martin Fowler: Continuous Delivery"
+        url: https://martinfowler.com/bliki/ContinuousDelivery.html
+        kind: guide
+
+  - id: cs-deployment-cloud
+    title: "Deployment, Containers & Cloud Operations"
+    summary: "Package a service, deploy it behind a load balancer, manage configuration and secrets, roll out and roll back, and observe the running system."
+    prereq_ids: [cs-containers-os, cs-ci-cd]
+    resources:
+      - title: "Kubernetes Concepts"
+        url: https://kubernetes.io/docs/concepts/
+        kind: doc
+      - title: "The Twelve-Factor App"
+        url: https://12factor.net/
+        kind: guide
+
+  - id: cs-observability
+    title: "Logging, Metrics, Tracing & Alerting"
+    summary: "Instrument services with structured logs, metrics, and traces, define SLOs and actionable alerts, and debug production behavior from correlated telemetry."
+    prereq_ids: [cs-ci-cd, cs-http-web]
+    unit_slugs: [linux-backup-monitoring-troubleshooting]
+    resources:
+      - title: "Google SRE: Monitoring Distributed Systems"
+        url: https://sre.google/sre-book/monitoring-distributed-systems/
+        kind: guide
+      - title: "OpenTelemetry Documentation"
+        url: https://opentelemetry.io/docs/
+        kind: doc
+    best_practices:
+      - "Alert on symptoms users feel, not on every metric that moves."
+      - "Put a correlation or trace ID on every log line and error response."
+      - "Test restores, not just backups."
+
+  - id: cs-incident-response
+    title: "Incident Response, On-Call & Postmortems"
+    summary: "Run an on-call rotation, triage and communicate an incident, write a timeline, and turn the postmortem into tracked engineering work without blame."
+    prereq_ids: [cs-observability]
+    resources:
+      - title: "Google SRE: Managing Incidents"
+        url: https://sre.google/sre-book/managing-incidents/
+        kind: guide
+      - title: "PagerDuty Incident Response Documentation"
+        url: https://response.pagerduty.com/
+        kind: guide
+
+  - id: cs-refactoring-debt
+    title: "Refactoring, Technical Debt & Legacy Change"
+    summary: "Improve design in small behavior-preserving steps, characterize legacy code with tests, and make technical debt visible, costed, and deliberately repaid."
+    prereq_ids: [cs-design-patterns, cs-testing-pyramid]
+    resources:
+      - title: "Refactoring: Improving the Design of Existing Code"
+        url: https://refactoring.com/
+        kind: doc
+      - title: "Martin Fowler: Technical Debt"
+        url: https://martinfowler.com/bliki/TechnicalDebt.html
+        kind: guide
+  - id: cs-syntax-parsing
+    title: "Lexing, Grammars & Parsing"
+    summary: "Tokenize source text, express syntax with context-free grammars, and build recursive-descent or Pratt parsers that report useful errors."
+    prereq_ids: [cs-theory-of-computation, cs-recursion]
+    resources:
+      - title: "Crafting Interpreters"
+        url: https://craftinginterpreters.com/
+        kind: doc
+      - title: "Let's Build a Compiler"
+        url: https://compilers.iecc.com/crenshaw/
+        kind: guide
+
+  - id: cs-asts-interpreters
+    title: "ASTs, Tree-Walking Interpreters & Evaluation"
+    summary: "Represent programs as typed syntax trees, implement scopes, environments, and control flow, and evaluate a small language end to end."
+    prereq_ids: [cs-syntax-parsing]
+    resources:
+      - title: "Python ast Module"
+        url: https://docs.python.org/3/library/ast.html
+        kind: doc
+      - title: "Crafting Interpreters: Evaluating Expressions"
+        url: https://craftinginterpreters.com/evaluating-expressions.html
+        kind: doc
+
+  - id: cs-type-systems
+    title: "Type Systems & Semantic Analysis"
+    summary: "Implement name resolution and type checking, reason about soundness and inference, and use types to reject invalid programs before runtime."
+    prereq_ids: [cs-asts-interpreters, cs-typing-contracts]
+    resources:
+      - title: "Types and Programming Languages"
+        url: https://www.cis.upenn.edu/~bcpierce/tapl/
+        kind: doc
+      - title: "TypeScript Handbook: Types"
+        url: https://www.typescriptlang.org/docs/handbook/2/types-from-types.html
+        kind: doc
+    best_practices:
+      - "Make illegal states unrepresentable instead of validating the same rules everywhere."
+      - "Prefer explicit types at module boundaries and inference inside small functions."
+      - "Treat type errors as design feedback, not as obstacles to silence."
+
+  - id: cs-code-generation
+    title: "Code Generation, Bytecode & Optimization"
+    summary: "Lower an AST to bytecode or machine code, manage registers and calling conventions, and apply constant folding, dead-code elimination, and inlining."
+    prereq_ids: [cs-type-systems, cs-instruction-sets]
+    resources:
+      - title: "LLVM Kaleidoscope Tutorial"
+        url: https://llvm.org/docs/tutorial/
+        kind: doc
+      - title: "Crafting Interpreters: Chunks of Bytecode"
+        url: https://craftinginterpreters.com/chunks-of-bytecode.html
+        kind: doc
+
+  - id: cs-memory-gc-language-design
+    title: "Memory Management, Garbage Collection & Language Design"
+    summary: "Compare manual memory, reference counting, tracing GC, and ownership, and relate those choices to safety, latency, and the ergonomics of a language."
+    prereq_ids: [cs-virtual-memory, cs-code-generation]
+    resources:
+      - title: "The Garbage Collection Handbook"
+        url: https://gchandbook.org/
+        kind: doc
+      - title: "The Rust Book: Understanding Ownership"
+        url: https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html
+        kind: doc
+
+  - id: cs-cap-pacelc
+    title: "CAP, PACELC & Consistency Trade-offs"
+    summary: "Separate partition tolerance from consistency and availability, then use PACELC to reason about latency trade-offs even when the network is healthy."
+    prereq_ids: [cs-replication-scaling, cs-transactions-isolation]
+    resources:
+      - title: "CAP Twelve Years Later"
+        url: https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/
+        kind: doc
+      - title: "PACELC Theorem"
+        url: https://en.wikipedia.org/wiki/PACELC_theorem
+        kind: doc
+
+  - id: cs-replication-consistency
+    title: "Replication Models & Consistency Guarantees"
+    summary: "Compare single-leader, multi-leader, and leaderless replication, and specify linearizable, sequential, causal, or eventual reads per use case."
+    prereq_ids: [cs-cap-pacelc]
+    resources:
+      - title: "Jepsen: Consistency Models"
+        url: https://jepsen.io/consistency
+        kind: doc
+      - title: "PostgreSQL: Logical Replication"
+        url: https://www.postgresql.org/docs/current/logical-replication.html
+        kind: doc
+
+  - id: cs-partitioning-sharding
+    title: "Partitioning, Sharding & Rebalancing"
+    summary: "Split data by key or range, avoid hotspots and cross-shard transactions, and rebalance without dropping requests or corrupting routing metadata."
+    prereq_ids: [cs-cap-pacelc, cs-replication-scaling]
+    resources:
+      - title: "Vitess: Sharding"
+        url: https://vitess.io/docs/
+        kind: doc
+      - title: "Amazon Dynamo Paper: Partitioning and Replication"
+        url: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+        kind: doc
+
+  - id: cs-consensus
+    title: "Consensus, Raft & Paxos"
+    summary: "Explain quorums, leader election, log replication, and commit rules, and identify the safety and liveness assumptions behind Raft and Paxos."
+    prereq_ids: [cs-replication-consistency, cs-synchronization-deadlocks]
+    resources:
+      - title: "The Raft Consensus Algorithm"
+        url: https://raft.github.io/raft.pdf
+        kind: doc
+      - title: "Paxos Made Simple"
+        url: https://lamport.azurewebsites.net/pubs/paxos-simple.pdf
+        kind: doc
+    best_practices:
+      - "A leader must commit only after a quorum durably acknowledges the entry."
+      - "Keep the state machine deterministic; move clocks, randomness, and I/O outside it."
+      - "Test partitions, crashes, and message reordering before trusting a consensus implementation."
+
+  - id: cs-queues-streams
+    title: "Queues, Streams & Event-Driven Delivery"
+    summary: "Choose between work queues and append-only logs, handle ordering, consumer groups, backpressure, and replay when downstream consumers fall behind."
+    prereq_ids: [cs-rpc-middleware, cs-replication-consistency]
+    resources:
+      - title: "Apache Kafka Documentation"
+        url: https://kafka.apache.org/documentation/
+        kind: doc
+      - title: "RabbitMQ Tutorials"
+        url: https://www.rabbitmq.com/tutorials
+        kind: doc
+
+  - id: cs-caching
+    title: "Caching Strategies, Invalidation & Stampedes"
+    summary: "Place caches at the right layer, choose TTL, write-through, or write-behind policies, and prevent stale reads, thundering herds, and hot-key collapse."
+    prereq_ids: [cs-indexes-query-plans, cs-partitioning-sharding]
+    resources:
+      - title: "AWS: Caching Best Practices"
+        url: https://aws.amazon.com/caching/best-practices/
+        kind: guide
+      - title: "Cloudflare: What Is Caching?"
+        url: https://www.cloudflare.com/learning/cdn/what-is-caching/
+        kind: doc
+    best_practices:
+      - "Name the source of truth and the maximum acceptable staleness for every cache."
+      - "Add jitter to TTLs and single-flight to prevent synchronized expiry stampedes."
+      - "Design invalidation before adding the cache, not after stale data appears."
+
+  - id: cs-idempotency-failures
+    title: "Idempotency, Retries & Failure Handling"
+    summary: "Make retried operations safe with idempotency keys and deduplication, and design timeouts, circuit breakers, and compensation for partial failure."
+    prereq_ids: [cs-api-design, cs-replication-consistency]
+    resources:
+      - title: "AWS Builders' Library: Idempotent APIs"
+        url: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+        kind: guide
+      - title: "Stripe: Idempotent Requests"
+        url: https://docs.stripe.com/api/idempotent_requests
+        kind: doc
+
+  - id: cs-distributed-observability
+    title: "Distributed Tracing & Cross-Service Debugging"
+    summary: "Propagate trace context across services and queues, correlate logs and metrics by trace ID, and diagnose latency from the client to the deepest dependency."
+    prereq_ids: [cs-observability, cs-rpc-middleware]
+    resources:
+      - title: "OpenTelemetry: Traces"
+        url: https://opentelemetry.io/docs/concepts/signals/traces/
+        kind: doc
+      - title: "Jaeger Documentation"
+        url: https://www.jaegertracing.io/docs/
+        kind: doc
+  - id: cs-threat-modeling
+    title: "Threat Modeling & Attack Surface Analysis"
+    summary: "Enumerate assets, trust boundaries, entry points, and attacker capabilities, then rank mitigations with STRIDE and a documented data-flow diagram."
+    prereq_ids: [cs-osi-tcpip, cs-code-review]
+    resources:
+      - title: "OWASP: Threat Modeling"
+        url: https://owasp.org/www-community/Threat_Modeling
+        kind: doc
+      - title: "Microsoft: STRIDE Threat Model"
+        url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+        kind: doc
+
+  - id: cs-authn-authz
+    title: "Authentication, Authorization & Session Security"
+    summary: "Implement password hashing, MFA, OAuth/OIDC flows, session cookies, and role- or attribute-based authorization without confused-deputy or fixation flaws."
+    prereq_ids: [cs-threat-modeling, cs-http-web]
+    resources:
+      - title: "OWASP Authentication Cheat Sheet"
+        url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+        kind: guide
+      - title: "RFC 6749: The OAuth 2.0 Authorization Framework"
+        url: https://datatracker.ietf.org/doc/html/rfc6749
+        kind: rfc
+
+  - id: cs-crypto-applied
+    title: "Applied Cryptography: Key Management & Protocols"
+    summary: "Choose vetted algorithms and modes, manage key rotation and storage, and avoid nonce reuse, weak randomness, and home-grown protocol design."
+    prereq_ids: [cs-crypto-primitives, cs-tls-basics]
+    resources:
+      - title: "NIST SP 800-57: Key Management"
+        url: https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final
+        kind: doc
+      - title: "OWASP Cryptographic Storage Cheat Sheet"
+        url: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+        kind: guide
+
+  - id: cs-web-security
+    title: "Web Security: Injection, XSS, CSRF & Access Control"
+    summary: "Defend against the OWASP Top 10 with parameterized queries, output encoding, CSRF tokens, same-site cookies, and server-side authorization checks."
+    prereq_ids: [cs-http-web, cs-authn-authz]
+    resources:
+      - title: "OWASP Top 10"
+        url: https://owasp.org/www-project-top-ten/
+        kind: doc
+      - title: "OWASP Cheat Sheet Series"
+        url: https://cheatsheetseries.owasp.org/
+        kind: guide
+    best_practices:
+      - "Authenticate and authorize on the server for every request; never trust hidden UI."
+      - "Use parameterized queries and context-aware output encoding, never string concatenation."
+      - "Treat all request data, headers, and file uploads as hostile input."
+
+  - id: cs-supply-chain
+    title: "Software Supply Chain Security"
+    summary: "Pin and verify dependencies, generate SBOMs and provenance, sign artifacts, and gate releases on vulnerability and license policy."
+    prereq_ids: [cs-ci-cd, cs-packaging-distribution]
+    resources:
+      - title: "SLSA: Supply-chain Levels for Software Artifacts"
+        url: https://slsa.dev/
+        kind: doc
+      - title: "Sigstore"
+        url: https://www.sigstore.dev/
+        kind: doc
+    best_practices:
+      - "Pin dependencies with a lockfile and review transitive additions."
+      - "Generate an SBOM and verify artifact signatures before deployment."
+      - "Automate vulnerability scanning, but gate on exploitability and exposure, not raw counts."
+
+  - id: cs-secure-coding
+    title: "Secure Coding, Input Validation & Least Privilege"
+    summary: "Validate at trust boundaries, encode output for its context, run with minimal privileges, and review code against CWE patterns before release."
+    prereq_ids: [cs-web-security, cs-supply-chain]
+    resources:
+      - title: "OWASP Proactive Controls"
+        url: https://owasp.org/www-project-proactive-controls/
+        kind: guide
+      - title: "CWE Top 25 Most Dangerous Software Weaknesses"
+        url: https://cwe.mitre.org/top25/
+        kind: doc
+
+  - id: cs-ml-math-refresher
+    title: "ML Math Refresher: Vectors, Gradients & Probability"
+    summary: "Refresh the linear algebra, calculus, and probability needed to read ML papers: matrix products, gradients, expectations, and maximum likelihood."
+    prereq_ids: [cs-linear-algebra, cs-probability-stats, cs-calculus-intuition]
+    resources:
+      - title: "Mathematics for Machine Learning"
+        url: https://mml-book.github.io/
+        kind: doc
+      - title: "3Blue1Brown: Neural Networks"
+        url: https://www.3blue1brown.com/topics/neural-networks
+        kind: video
+
+  - id: cs-classical-ml
+    title: "Classical Machine Learning: Regression, Trees & Ensembles"
+    summary: "Train linear and logistic regression, decision trees, random forests, and gradient boosting, and tune them with honest cross-validation."
+    prereq_ids: [cs-ml-math-refresher, cs-data-structures-python]
+    resources:
+      - title: "scikit-learn User Guide"
+        url: https://scikit-learn.org/stable/user_guide.html
+        kind: doc
+      - title: "An Introduction to Statistical Learning"
+        url: https://www.statlearning.com/
+        kind: doc
+
+  - id: cs-ml-evaluation
+    title: "Model Evaluation, Leakage & Error Analysis"
+    summary: "Split data without leakage, choose metrics that match the decision, calibrate probabilities, and inspect confusion matrices and slices instead of one aggregate score."
+    prereq_ids: [cs-classical-ml]
+    resources:
+      - title: "scikit-learn: Model Selection and Evaluation"
+        url: https://scikit-learn.org/stable/model_selection.html
+        kind: doc
+      - title: "Google: Rules of Machine Learning"
+        url: https://developers.google.com/machine-learning/guides/rules-of-ml
+        kind: guide
+    best_practices:
+      - "Split by time or entity, not randomly, when leakage across samples is possible."
+      - "Choose the metric from the cost of false positives versus false negatives."
+      - "Report per-slice results and confidence intervals, not only the headline average."
+
+  - id: cs-deep-learning
+    title: "Neural Networks, Backpropagation & Training"
+    summary: "Build and train feed-forward and convolutional networks, implement backpropagation, and diagnose underfitting, overfitting, and unstable learning rates."
+    prereq_ids: [cs-classical-ml, cs-calculus-intuition]
+    resources:
+      - title: "Deep Learning Book"
+        url: https://www.deeplearningbook.org/
+        kind: doc
+      - title: "PyTorch Tutorials"
+        url: https://pytorch.org/tutorials/
+        kind: doc
+
+  - id: cs-nlp-llms
+    title: "NLP, Transformers & Large Language Models"
+    summary: "Move from tokenization and embeddings to attention and transformer blocks, then evaluate, prompt, and fine-tune language models responsibly."
+    prereq_ids: [cs-deep-learning]
+    resources:
+      - title: "Speech and Language Processing"
+        url: https://web.stanford.edu/~jurafsky/slp3/
+        kind: doc
+      - title: "Hugging Face NLP Course"
+        url: https://huggingface.co/learn/nlp-course
+        kind: guide
+
+  - id: cs-vector-search
+    title: "Embeddings & Vector Search (ANN, HNSW, Hybrid)"
+    summary: "Represent items as embeddings, choose exact or approximate nearest-neighbor indexes, and combine dense and lexical retrieval with reranking and recall evaluation."
+    prereq_ids: [cs-indexes-query-plans, cs-nlp-llms]
+    resources:
+      - title: "Faiss Documentation"
+        url: https://github.com/facebookresearch/faiss
+        kind: doc
+      - title: "Pinecone: Vector Database Learning Center"
+        url: https://www.pinecone.io/learn/
+        kind: guide
+
+  - id: cs-llm-app-engineering
+    title: "LLM Applications: RAG, Tool Use & Evaluation"
+    summary: "Build retrieval-augmented generation with tool calling, guardrails, evaluation harnesses, and cost and latency budgets, and measure quality against a fixed test set."
+    prereq_ids: [cs-nlp-llms, cs-http-web, cs-vector-search]
+    resources:
+      - title: "OpenAI Cookbook"
+        url: https://github.com/openai/openai-cookbook
+        kind: guide
+      - title: "Prompt Engineering Guide"
+        url: https://www.promptingguide.ai/
+        kind: guide
+
+  - id: cs-mlops
+    title: "MLOps: Pipelines, Serving & Monitoring"
+    summary: "Version data and models, automate training and evaluation, deploy predictions behind a stable interface, and monitor drift and data quality in production."
+    prereq_ids: [cs-ml-evaluation, cs-ci-cd]
+    resources:
+      - title: "Google: MLOps Continuous Delivery Pipelines"
+        url: https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+        kind: guide
+      - title: "MLflow Documentation"
+        url: https://mlflow.org/docs/latest/
+        kind: doc
+
+  - id: cs-responsible-ai
+    title: "Responsible AI: Fairness, Privacy & Governance"
+    summary: "Measure bias across groups, apply privacy-preserving techniques, document model limits with model cards, and map systems to risk-management obligations."
+    prereq_ids: [cs-ml-evaluation, cs-ethics-profession]
+    resources:
+      - title: "NIST AI Risk Management Framework"
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+        kind: guide
+      - title: "OECD AI Principles"
+        url: https://oecd.ai/en/ai-principles
+        kind: doc
+
+  - id: cs-ml-project
+    title: "Applied ML Project: Problem to Deployed Baseline"
+    summary: "Frame a real problem, build a reproducible dataset and baseline, evaluate against a clear metric, and ship a documented, monitored model."
+    prereq_ids: [cs-deep-learning, cs-mlops]
+    resources:
+      - title: "Kaggle Learn"
+        url: https://www.kaggle.com/learn
+        kind: guide
+      - title: "Full Stack Deep Learning"
+        url: https://fullstackdeeplearning.com/
+        kind: guide
+  - id: cs-computer-graphics
+    title: "Computer Graphics: Rasterization, Shading & Ray Tracing"
+    summary: "Transform geometry through the graphics pipeline, implement lighting and texture mapping, and trace rays to render reflections and shadows."
+    prereq_ids: [cs-linear-algebra, cs-calculus-intuition]
+    resources:
+      - title: "LearnOpenGL"
+        url: https://learnopengl.com/
+        kind: guide
+      - title: "Ray Tracing in One Weekend"
+        url: https://raytracing.github.io/
+        kind: doc
+
+  - id: cs-hci
+    title: "Human-Computer Interaction & Usability Evaluation"
+    summary: "Apply interaction design principles, run usability tests and heuristic evaluations, and measure task success, error rate, and time on task."
+    prereq_ids: [cs-requirements]
+    resources:
+      - title: "Nielsen Norman Group: UX Articles"
+        url: https://www.nngroup.com/articles/
+        kind: doc
+      - title: "Apple Human Interface Guidelines"
+        url: https://developer.apple.com/design/human-interface-guidelines
+        kind: doc
+
+  - id: cs-embedded-systems
+    title: "Embedded Systems & Real-Time Constraints"
+    summary: "Program microcontrollers with interrupts, timers, and peripherals, and reason about memory limits, power, and real-time scheduling deadlines."
+    prereq_ids: [cs-instruction-sets, cs-caches-memory-io]
+    resources:
+      - title: "FreeRTOS: The RTOS Book"
+        url: https://www.freertos.org/Documentation/RTOS_book.html
+        kind: doc
+      - title: "Arm Developer Documentation"
+        url: https://developer.arm.com/documentation/
+        kind: doc
+
+  - id: cs-data-engineering
+    title: "Data Engineering: Ingestion, Warehouses & Orchestration"
+    summary: "Build batch and streaming pipelines into a warehouse or lakehouse, enforce schemas and quality checks, and schedule idempotent transformations."
+    prereq_ids: [cs-sql, cs-nosql-modeling]
+    resources:
+      - title: "Data Engineering Zoomcamp"
+        url: https://github.com/DataTalksClub/data-engineering-zoomcamp
+        kind: guide
+      - title: "Apache Airflow Documentation"
+        url: https://airflow.apache.org/docs/
+        kind: doc
+
+  - id: cs-theory-of-computation
+    title: "Theory of Computation: Automata, Decidability & Complexity"
+    summary: "Relate regular languages, context-free grammars, and Turing machines to decidability, then separate those limits from the P/NP complexity question."
+    prereq_ids: [cs-logic-proofs, cs-discrete-math]
+    resources:
+      - title: "MIT 18.404J: Theory of Computation"
+        url: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/
+        kind: video
+      - title: "Computational Complexity Theory"
+        url: https://en.wikipedia.org/wiki/Computational_complexity_theory
+        kind: doc
+
+  - id: cs-np-completeness
+    title: "NP-Completeness, Reductions & Intractability"
+    summary: "Prove problems NP-complete by reduction, distinguish decidability from complexity, and choose exact, heuristic, or approximation strategies for intractable inputs."
+    prereq_ids: [cs-theory-of-computation, cs-dynamic-programming]
+    resources:
+      - title: "MIT 6.046J: Design and Analysis of Algorithms"
+        url: https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/
+        kind: doc
+      - title: "Kleinberg & Tardos: Algorithm Design"
+        url: https://www.cs.princeton.edu/~wayne/kleinberg-tardos/
+        kind: guide
+
+  - id: cs-compilers-advanced
+    title: "Advanced Compilers: SSA, Dataflow & Optimization Passes"
+    summary: "Convert to SSA form, run dataflow analyses, and implement loop and interprocedural optimizations while preserving semantics and debuggability."
+    prereq_ids: [cs-code-generation, cs-type-systems, cs-np-completeness]
+    resources:
+      - title: "Static Single Assignment Form"
+        url: https://en.wikipedia.org/wiki/Static_single-assignment_form
+        kind: doc
+      - title: "Writing an LLVM Optimization Pass"
+        url: https://llvm.org/docs/WritingAnLLVMPass.html
+        kind: doc
+
+  - id: cs-portfolio
+    title: "Portfolio: Project Narratives & Technical Writing"
+    summary: "Package three projects with problem statements, architecture diagrams, benchmarks, and honest trade-offs, and write READMEs a reviewer can skim in five minutes."
+    prereq_ids: [cs-code-review, cs-git-workflow]
+    resources:
+      - title: "GitHub Pages"
+        url: https://docs.github.com/en/pages
+        kind: doc
+      - title: "Awesome README"
+        url: https://github.com/matiassingers/awesome-readme
+        kind: guide
+
+  - id: cs-open-source
+    title: "Open Source Contribution & Maintainership"
+    summary: "Find a project that matches your skills, read contribution guides, land small reviewed patches, and practice issue triage and maintainer communication."
+    prereq_ids: [cs-code-review, cs-ci-cd]
+    resources:
+      - title: "Open Source Guides"
+        url: https://opensource.guide/
+        kind: guide
+      - title: "First Contributions"
+        url: https://github.com/firstcontributions/first-contributions
+        kind: guide
+
+  - id: cs-system-design-interviews
+    title: "System Design Interviews & Architecture Communication"
+    summary: "Drive a design interview from requirements to capacity estimates, API, data model, and failure analysis, and defend trade-offs under questioning."
+    prereq_ids: [cs-api-design, cs-cap-pacelc, cs-caching, cs-indexes-query-plans]
+    resources:
+      - title: "The System Design Primer"
+        url: https://github.com/donnemartin/system-design-primer
+        kind: guide
+      - title: "Google SRE Book"
+        url: https://sre.google/sre-book/table-of-contents/
+        kind: doc
+
+  - id: cs-capstone-software
+    title: "Capstone: Full-Stack Software Product"
+    summary: "Ship a tested, observable, secure application with a documented API, automated CI/CD, and a deployment you can roll back."
+    prereq_ids: [cs-api-design, cs-testing-pyramid, cs-observability, cs-secure-coding, cs-refactoring-debt, cs-sql, cs-web-frontend, cs-deployment-cloud, cs-ethics-profession]
+    resources:
+      - title: "The Twelve-Factor App"
+        url: https://12factor.net/
+        kind: guide
+      - title: "OWASP Application Security Verification Standard"
+        url: https://owasp.org/www-project-application-security-verification-standard/
+        kind: doc
+
+  - id: cs-capstone-systems
+    title: "Capstone: Distributed Systems Service"
+    summary: "Build a replicated, partitioned service with consensus or a managed equivalent, idempotent retries, queue-based work, and end-to-end tracing under injected failures."
+    prereq_ids: [cs-consensus, cs-distributed-observability, cs-idempotency-failures, cs-partitioning-sharding, cs-ethics-profession]
+    resources:
+      - title: "Jepsen: Analyses"
+        url: https://jepsen.io/analyses
+        kind: doc
+      - title: "AWS Builders' Library"
+        url: https://aws.amazon.com/builders-library/
+        kind: guide
+
+  - id: cs-capstone-ai
+    title: "Capstone: Applied AI/ML System"
+    summary: "Take a model from data collection through training, evaluation, serving, and monitoring, and document its limitations, risks, and operating cost."
+    prereq_ids: [cs-ml-project, cs-responsible-ai, cs-deployment-cloud]
+    resources:
+      - title: "Hugging Face Papers"
+        url: https://huggingface.co/papers
+        kind: doc
+      - title: "Model Cards"
+        url: https://modelcards.withgoogle.com/about
+        kind: doc
+
+  - id: cs-exit-software
+    title: "Role Exit: Software Engineer"
+    summary: "Finish the software capstone, portfolio, and system-design practice with a shippable full-stack product and a clear architecture narrative."
+    prereq_ids: [cs-capstone-software, cs-portfolio, cs-system-design-interviews]
+    resources:
+      - title: "The System Design Primer"
+        url: https://github.com/donnemartin/system-design-primer
+        kind: guide
+
+  - id: cs-exit-systems
+    title: "Role Exit: Systems / Infrastructure Engineer"
+    summary: "Finish the distributed-systems capstone, portfolio, and system-design practice with a replicated service and failure-analysis evidence."
+    prereq_ids: [cs-capstone-systems, cs-portfolio, cs-system-design-interviews]
+    resources:
+      - title: "Jepsen: Distributed Systems Analyses"
+        url: https://jepsen.io/analyses
+        kind: doc
+
+  - id: cs-exit-ai
+    title: "Role Exit: AI / ML Engineer"
+    summary: "Finish the applied AI capstone, portfolio, and system-design practice with a trained, evaluated, deployed model and a responsible-AI review."
+    prereq_ids: [cs-capstone-ai, cs-portfolio, cs-system-design-interviews]
+    resources:
+      - title: "Hugging Face Papers"
+        url: https://huggingface.co/papers
+        kind: doc
+
+  - id: cs-final-defense
+    title: "Final Defense & Continuous Learning Plan"
+    summary: "Defend your capstone decisions before a review panel, then set a twelve-month specialization plan with reading, projects, and community participation."
+    prereq_ids: [cs-capstone-software, cs-capstone-systems, cs-capstone-ai, cs-system-design-interviews, cs-open-source, cs-portfolio]
+    resources:
+      - title: "ACM Code of Ethics"
+        url: https://www.acm.org/code-of-ethics
+        kind: doc
+      - title: "arXiv: Recent Computer Science Papers"
+        url: https://arxiv.org/list/cs/recent
+        kind: doc

@@ -1,0 +1,5 @@
+3
+PE1 100 swap 200 P1
+P1 200 swap 300 P2
+P2 300 swap 100 PE1
+PE1 100

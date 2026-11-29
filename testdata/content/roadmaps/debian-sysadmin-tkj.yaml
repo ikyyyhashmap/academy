@@ -5,21 +5,49 @@ description: Kurikulum administrasi server Debian berbasis Jobsheet PT Forit Ast
 nodes:
   - id: linux-perms
     title: Linux Permissions & SUID Audit
+    summary: Audit users, groups, modes, SUID/SGID bits, ACLs, and capabilities, then explain the privilege boundary each one creates.
     prereq_ids: []
     unit_slugs: [linux-privesc-suid]
-    resources: []
+    resources:
+      - title: Linux Capabilities Manual
+        url: https://man7.org/linux/man-pages/man7/capabilities.7.html
+        kind: doc
+      - title: Linux Permissions and umask
+        url: https://man7.org/linux/man-pages/man1/umask.1p.html
+        kind: doc
   - id: ssh-ufw-f2b
     title: SSH, UFW & Fail2Ban Hardening
+    summary: Disable weak SSH authentication, restrict management access with UFW, and add Fail2Ban with tested bans and safe allowlists.
     prereq_ids: [linux-perms]
     unit_slugs: [ssh-ufw-fail2ban-hardening]
-    resources: []
+    resources:
+      - title: OpenSSH Server Manual
+        url: https://man.openbsd.org/sshd_config
+        kind: doc
+      - title: UFW Documentation
+        url: https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html
+        kind: doc
   - id: web-db-stack
     title: Nginx, PHP-FPM & MariaDB Stack
+    summary: Deploy a Debian web stack with separate service accounts, TLS, a least-privilege database user, and a verified backup path.
     prereq_ids: [ssh-ufw-f2b]
     unit_slugs: [nginx-php-mariadb-stack]
-    resources: []
+    resources:
+      - title: Nginx Documentation
+        url: https://nginx.org/en/docs/
+        kind: doc
+      - title: MariaDB Documentation
+        url: https://mariadb.com/kb/en/documentation/
+        kind: doc
   - id: backup-ops
     title: Backup, Monitoring & Troubleshooting
+    summary: Schedule and restore backups, collect service and host metrics, and troubleshoot a failed stack from logs and service state.
     prereq_ids: [web-db-stack]
     unit_slugs: [linux-backup-monitoring-troubleshooting]
-    resources: []
+    resources:
+      - title: Debian Administrator's Handbook
+        url: https://debian-handbook.info/
+        kind: guide
+      - title: systemd Journal Documentation
+        url: https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
+        kind: doc

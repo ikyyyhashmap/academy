@@ -12,14 +12,17 @@ import (
 type ResourceLink struct {
 	Title string `yaml:"title" json:"title"`
 	URL   string `yaml:"url" json:"url"`
+	Kind  string `yaml:"kind,omitempty" json:"kind,omitempty"`
 }
 
 type RoadmapNode struct {
-	ID        string         `yaml:"id" json:"id"`
-	Title     string         `yaml:"title" json:"title"`
-	PrereqIDs []string       `yaml:"prereq_ids" json:"prereqIds"`
-	UnitSlugs []string       `yaml:"unit_slugs" json:"unitSlugs"`
-	Resources []ResourceLink `yaml:"resources" json:"resources"`
+	ID            string         `yaml:"id" json:"id"`
+	Title         string         `yaml:"title" json:"title"`
+	Summary       string         `yaml:"summary,omitempty" json:"summary,omitempty"`
+	PrereqIDs     []string       `yaml:"prereq_ids" json:"prereq_ids"`
+	UnitSlugs     []string       `yaml:"unit_slugs" json:"unit_slugs"`
+	Resources     []ResourceLink `yaml:"resources" json:"resources"`
+	BestPractices []string       `yaml:"best_practices,omitempty" json:"best_practices,omitempty"`
 }
 
 type RoadmapSpec struct {
@@ -55,6 +58,7 @@ type UnitSpec struct {
 	TopologyYAML  string            `yaml:"-" json:"topologyYaml,omitempty"`
 	Templates     map[string]string `yaml:"-" json:"templates,omitempty"`
 	Tests         []CodeTestCase    `yaml:"-" json:"tests,omitempty"`
+	HiddenTests   int               `yaml:"-" json:"hiddenTestCount,omitempty"`
 }
 
 type ExamTask struct {
@@ -324,12 +328,16 @@ func loadUnitDir(dir, source, courseName, mdName string) (UnitSpec, error) {
 			inBytes, errIn := os.ReadFile(filepath.Join(dir, "tests", te.Name()))
 			outBytes, errOut := os.ReadFile(filepath.Join(dir, "tests", base+".out"))
 			if errIn == nil && errOut == nil {
+				hidden := strings.HasPrefix(base, "hidden")
 				spec.Tests = append(spec.Tests, CodeTestCase{
 					Name:           base,
 					Input:          string(inBytes),
 					ExpectedOutput: string(outBytes),
-					IsHidden:       strings.HasPrefix(base, "hidden"),
+					IsHidden:       hidden,
 				})
+				if hidden {
+					spec.HiddenTests++
+				}
 			}
 		}
 	}

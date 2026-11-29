@@ -18,6 +18,7 @@ import type {
   BlogPost,
   Classroom,
   CodeLanguage,
+  CodeSpec,
   Course,
   Exam,
   LabSession,
@@ -382,10 +383,10 @@ $$(x \\gg (32 - p)) = (n \\gg (32 - p))$$
 (with special care for default route $p = 0$).`,
     code: {
       languages: ['python', 'go', 'cpp'],
-      timeLimitMs: 800,
+      timeLimitMs: 2000,
       memoryLimitMb: 64,
-      hiddenTestCount: 8,
-      constraints: ['1 <= R <= 5,000', '1 <= Q <= 10,000', '0 <= p <= 32'],
+      hiddenTestCount: 2,
+      constraints: ['1 <= R <= 100,000', '1 <= Q <= 100,000', '0 <= p <= 32'],
       sampleTests: [
         {
           id: 'cidr-1',
@@ -1793,8 +1794,8 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
             if (seen.has(id)) return 0;
             seen.add(id);
             const n = rawNodes.find((x) => x.id === id);
-            const d = n?.prereq_ids?.length
-              ? Math.max(...n.prereq_ids.map((pid) => getDepth(pid, seen) + 1))
+            const d = n?.prereq_ids?.length || n?.prereqIds?.length
+              ? Math.max(...(n.prereq_ids ?? n.prereqIds ?? []).map((pid) => getDepth(pid, seen) + 1))
               : 0;
             depthMap.set(id, d);
             return d;
@@ -1810,14 +1811,14 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
               summary: n.summary ?? `${n.title} module`,
               x: 40 + d * 280,
               y: 60 + row * 170,
-              prereqIds: n.prereq_ids ?? [],
-              unitSlugs: n.unit_slugs ?? [],
+              prereqIds: n.prereq_ids ?? n.prereqIds ?? [],
+              unitSlugs: n.unit_slugs ?? n.unitSlugs ?? [],
               resources: (n.resources ?? []).map((r) => ({
                 title: r.title,
                 url: r.url,
-                kind: (r.kind as 'doc' | 'rfc' | 'guide' | 'video') ?? 'doc'
+                kind: (r.kind as 'doc' | 'rfc' | 'guide' | 'video') || 'doc'
               })),
-              bestPractices: []
+              bestPractices: n.best_practices ?? n.bestPractices ?? []
             };
           });
           const edges = nodes.flatMap((n) =>
@@ -1840,11 +1841,43 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
 
     if (unitRes.status === 'fulfilled' && unitRes.value.length > 0) {
       for (const apiU of unitRes.value) {
+        const codeSpec: CodeSpec | undefined = apiU.spec
+          ? (() => {
+              const sourceTemplates = apiU.spec?.templates ?? {};
+              const templates: Record<CodeLanguage, string> = {
+                python: sourceTemplates.python ?? '',
+                cpp: sourceTemplates.cpp ?? '',
+                go: sourceTemplates.go ?? '',
+                bash: sourceTemplates.bash ?? ''
+              };
+              const languages = (['python', 'cpp', 'go', 'bash'] as CodeLanguage[]).filter((lang) =>
+                Boolean(templates[lang])
+              );
+              if (languages.length === 0) languages.push('python');
+              return {
+                languages,
+                templates,
+                constraints: [],
+                timeLimitMs: apiU.spec?.timeLimitMs ?? 1000,
+                memoryLimitMb: apiU.spec?.memoryLimitMb ?? 128,
+                sampleTests: (apiU.spec?.tests ?? []).map((tc, idx) => ({
+                  id: `${apiU.slug}-sample-${idx}`,
+                  name: tc.name ?? `sample${idx + 1}`,
+                  input: tc.input,
+                  expectedOutput: tc.expectedOutput,
+                  isHidden: false
+                })),
+                hiddenTestCount: apiU.spec?.hiddenTestCount ?? 0
+              } satisfies CodeSpec;
+            })()
+          : undefined;
+
         const existing = this.units.find((u) => u.slug === apiU.slug);
         if (existing) {
           existing.title = apiU.title;
           existing.points = apiU.points;
           if (apiU.markdown) existing.markdown = apiU.markdown;
+          if (codeSpec) existing.code = codeSpec;
         } else {
           this.units = [
             ...this.units,
@@ -1858,7 +1891,8 @@ Maintain a \`deque<int>\` of failure timestamps per source IP. As timestamps arr
               difficulty: apiU.difficulty,
               points: apiU.points,
               tags: apiU.tags,
-              markdown: apiU.markdown
+              markdown: apiU.markdown,
+              code: codeSpec
             }
           ];
         }

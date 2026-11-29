@@ -4,8 +4,10 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -14,10 +16,40 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDirectory failed: %v", err)
 	}
-	if len(b.Roadmaps) != 3 || len(b.Units) != 9 || len(b.Exams) != 2 || len(b.BlogPosts) != 4 {
+	if len(b.Roadmaps) != 7 || len(b.Units) != 12 || len(b.Exams) != 2 || len(b.BlogPosts) != 5 {
 		t.Fatalf("unexpected fixture counts: roadmaps=%d units=%d exams=%d blog=%d",
 			len(b.Roadmaps), len(b.Units), len(b.Exams), len(b.BlogPosts))
 	}
+	wantUnits := map[string]struct {
+		tests  int
+		hidden int
+	}{
+		"dijkstra-routing-table":    {tests: 1, hidden: 0},
+		"cidr-longest-prefix-match": {tests: 3, hidden: 2},
+		"bgp-best-path-selection":   {tests: 4, hidden: 3},
+		"mpls-label-stack-trace":    {tests: 4, hidden: 3},
+	}
+	seenUnits := make(map[string]bool, len(wantUnits))
+	for _, u := range b.Units {
+		want, ok := wantUnits[u.Slug]
+		if !ok {
+			continue
+		}
+		seenUnits[u.Slug] = true
+		if len(u.Tests) != want.tests || u.HiddenTests != want.hidden {
+			t.Fatalf("unit %s: tests=%d hidden=%d, want tests=%d hidden=%d",
+				u.Slug, len(u.Tests), u.HiddenTests, want.tests, want.hidden)
+		}
+		if u.Templates["python"] == "" {
+			t.Fatalf("unit %s: missing python starter template", u.Slug)
+		}
+	}
+	for slug := range wantUnits {
+		if !seenUnits[slug] {
+			t.Fatalf("unit %s not found in fixture bundle", slug)
+		}
+	}
+
 	var foundDijkstra bool
 	for _, u := range b.Units {
 		if u.Slug == "dijkstra-routing-table" {
@@ -32,6 +64,26 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	}
 	if !foundDijkstra {
 		t.Fatal("dijkstra-routing-table not found in fixture bundle")
+	}
+}
+
+func TestRoadmapNodeJSONContract(t *testing.T) {
+	node := RoadmapNode{
+		ID:            "a",
+		Title:         "A",
+		Summary:       "summary",
+		PrereqIDs:     []string{"b"},
+		UnitSlugs:     []string{"u"},
+		BestPractices: []string{"practice"},
+	}
+	raw, err := json.Marshal(node)
+	if err != nil {
+		t.Fatalf("marshal node: %v", err)
+	}
+	for _, want := range []string{`"prereq_ids":["b"]`, `"unit_slugs":["u"]`, `"best_practices":["practice"]`, `"summary":"summary"`} {
+		if !strings.Contains(string(raw), want) {
+			t.Fatalf("expected %s in %s", want, string(raw))
+		}
 	}
 }
 

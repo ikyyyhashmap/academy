@@ -70,7 +70,11 @@ export interface ApiRoadmap {
       title: string;
       summary?: string;
       prereq_ids?: string[];
+      prereqIds?: string[];
       unit_slugs?: string[];
+      unitSlugs?: string[];
+      best_practices?: string[];
+      bestPractices?: string[];
       resources?: Array<{ title: string; url: string; kind?: string }>;
     }>;
   };
@@ -87,6 +91,13 @@ export interface ApiUnit {
   points: number;
   tags: string[];
   markdown: string;
+  spec?: {
+    timeLimitMs?: number;
+    memoryLimitMb?: number;
+    hiddenTestCount?: number;
+    templates?: Record<string, string>;
+    tests?: Array<{ name?: string; input: string; expectedOutput: string; isHidden?: boolean }>;
+  };
   commitSha: string;
 }
 

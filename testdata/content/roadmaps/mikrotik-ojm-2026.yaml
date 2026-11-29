@@ -1,29 +1,47 @@
 slug: mikrotik-ojm-2026
 title: MikroTik OJM 2026 & Service Provider Track
-track: Networking & Routing
+track: Networking
 description: Jalur persiapan Olimpiade Jaringan MikroTik (OJM 2026) dari static/recursive routing, OSPF troubleshooting, hingga arsitektur cluster 224 router.
 nodes:
   - id: static-recursive
     title: Static, Recursive Failover & PBR
+    summary: Build deterministic static and recursive routes, floating failover, and policy routing, then prove the active path with RouterOS tools.
     prereq_ids: []
     unit_slugs: [routeros-static-recursive-routing]
     resources:
-      - title: MikroTik RouterOS IP Routing Docs
-        url: https://wiki.mikrotik.com/wiki/Manual:IP/Route
+      - title: MikroTik RouterOS IP Routing
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/328084/IP%2BRouting
+        kind: doc
   - id: ospf-neighbor
     title: OSPF Neighbor & Adjacency Debugging
+    summary: Diagnose OSPF neighbor states, MTU and authentication mismatches, passive interfaces, and area parameters before touching a working path.
     prereq_ids: [static-recursive]
     unit_slugs: [ospf-neighbor-troubleshooting]
     resources:
       - title: RFC 2328 OSPF Version 2
         url: https://datatracker.ietf.org/doc/html/rfc2328
+        kind: rfc
+      - title: MikroTik OSPF Documentation
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/98625554/OSPF
+        kind: doc
   - id: ospf-area0
     title: OSPF Area 0 Lab Repair
+    summary: Repair a broken Area 0 adjacency and verify that the expected LSAs, routes, and next hops return without leaking a bad default route.
     prereq_ids: [ospf-neighbor]
     unit_slugs: [ospf-area0-repair]
-    resources: []
+    resources:
+      - title: RFC 2328 OSPF Areas and LSAs
+        url: https://datatracker.ietf.org/doc/html/rfc2328
+        kind: rfc
   - id: cluster-arch
     title: Service Provider Cluster (BGP + WireGuard)
+    summary: Assemble a multi-router provider cluster with BGP peering, WireGuard transport, loopback addressing, and controlled failover.
     prereq_ids: [ospf-area0]
     unit_slugs: [mikrotik-cluster-architecture]
-    resources: []
+    resources:
+      - title: MikroTik BGP Documentation
+        url: https://help.mikrotik.com/docs/spaces/ROS/pages/139526225/BGP
+        kind: doc
+      - title: WireGuard Protocol
+        url: https://www.wireguard.com/papers/wireguard.pdf
+        kind: doc
