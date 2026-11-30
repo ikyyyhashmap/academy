@@ -1,0 +1,7 @@
+slug: x509-chain-expiry-checker
+title: X.509 Certificate Chain & Expiry Checker
+mode: code
+category: Cryptography
+difficulty: easy
+points: 80
+tags: [x509, pki, tls, cryptography]

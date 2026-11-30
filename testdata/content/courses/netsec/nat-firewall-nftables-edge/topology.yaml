@@ -1,0 +1,32 @@
+nodes:
+  - id: lan-host
+    label: LAN-Host
+    kind: pc
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.10.20.10/24
+  - id: fw-edge
+    label: FW-Edge
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.10.20.1/24
+  - id: wan-srv
+    label: WAN-Server
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 203.0.113.2/30
+links:
+  - id: l-lan-fw
+    a: lan-host:eth1
+    b: fw-edge:eth1
+    subnet: 10.10.20.0/24
+  - id: l-fw-wan
+    a: fw-edge:eth2
+    b: wan-srv:eth1
+    subnet: 203.0.113.0/30
+objectives:
+  - id: obj-nat-masquerade
+    description: LAN-Host reaches WAN-Server via FW-Edge source NAT (masquerade)
+    weight: 50
+  - id: obj-stateful-drop
+    description: FW-Edge drops unsolicited WAN-to-LAN traffic while allowing established/related
+    weight: 50

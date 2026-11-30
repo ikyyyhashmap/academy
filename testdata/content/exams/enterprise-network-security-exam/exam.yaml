@@ -1,0 +1,12 @@
+slug: enterprise-network-security-exam
+title: Enterprise Network & Security Exam
+description: Timed 90-minute assessment covering VLAN trunking and STP repair, BGP peering route filtering, and nftables edge NAT/firewall configuration.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: vlan-trunking-stp-repair
+    points: 30
+  - unit_slug: bgp-peering-route-filtering
+    points: 40
+  - unit_slug: nat-firewall-nftables-edge
+    points: 30

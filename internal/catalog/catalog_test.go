@@ -16,7 +16,7 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDirectory failed: %v", err)
 	}
-	if len(b.Roadmaps) != 4 || len(b.Units) != 28 || len(b.Exams) != 5 || len(b.BlogPosts) != 10 {
+	if len(b.Roadmaps) != 4 || len(b.Units) != 40 || len(b.Exams) != 7 || len(b.BlogPosts) != 14 {
 		t.Fatalf("unexpected fixture counts: roadmaps=%d units=%d exams=%d blog=%d",
 			len(b.Roadmaps), len(b.Units), len(b.Exams), len(b.BlogPosts))
 	}
@@ -42,7 +42,11 @@ func TestLoadFixtureDirectory(t *testing.T) {
 		"log-anomaly-detector":      {tests: 4, hidden: 3},
 		"slo-error-budget-burn":     {tests: 4, hidden: 3},
 		"lru-cache-engine":          {tests: 4, hidden: 3},
-		"dag-topological-scheduler": {tests: 4, hidden: 3},
+		"dag-topological-scheduler":    {tests: 4, hidden: 3},
+		"rate-limiter-token-bucket":    {tests: 4, hidden: 3},
+		"firewall-acl-evaluator":       {tests: 4, hidden: 3},
+		"consistent-hashing-ring":      {tests: 4, hidden: 3},
+		"x509-chain-expiry-checker":    {tests: 4, hidden: 3},
 	}
 	seenUnits := make(map[string]bool, len(wantUnits))
 	for _, u := range b.Units {

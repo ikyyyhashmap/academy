@@ -236,6 +236,7 @@ nodes:
   - Verify TLS, Certificates & PKI hands-on in a lab or minimal reproducible example and record one common failure mode.
   unit_slugs:
   - tls-pki-certificate-audit
+  - x509-chain-expiry-checker
 - id: cds-virtualization
   title: Virtualization, KVM & Cloud Instances
   summary: Compare hypervisors and microVMs, launch and size a KVM guest, and connect the abstraction to the instance types
@@ -1021,6 +1022,8 @@ nodes:
   - Require locking and versioning on the state bucket before the first apply.
   - Inspect every plan that proposes destroy or replace on a stateful resource.
   phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  unit_slugs:
+  - terraform-iac-drift-recovery
 - id: cds-terraform-modules
   title: Terraform Modules & Composition
   summary: Extract reusable modules with clear inputs and outputs, version them, test examples in isolation, and avoid hidden
@@ -1271,6 +1274,8 @@ nodes:
   - Explain Prometheus, Exporters & PromQL in your own words and trace how it interacts with adjacent layers.
   - Verify Prometheus, Exporters & PromQL hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - prometheus-grafana-alerting
 - id: cds-logging
   title: Structured Logging & Log Pipelines
   summary: Emit structured JSON logs with stable fields and correlation IDs, ship them through an agent, and set retention
@@ -1346,6 +1351,8 @@ nodes:
   - Explain Alert Design, Routing & Runbooks in your own words and trace how it interacts with adjacent layers.
   - Verify Alert Design, Routing & Runbooks hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - prometheus-grafana-alerting
 - id: cds-slo-sli
   title: SLIs, SLOs & Error Budgets
   summary: Define SLIs from real user journeys, set SLO targets with error budgets, and use burn-rate policy to trade release

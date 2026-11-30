@@ -462,6 +462,7 @@ nodes:
   phase: 'Phase 3: Network, Web & Cloud Security'
   unit_slugs:
   - tls-pki-certificate-audit
+  - x509-chain-expiry-checker
 - id: sec-key-management
   title: Key Management, HSMs & Secrets Hygiene
   summary: Separate data keys from wrapping keys, rotate and destroy them on schedule, and keep secrets out of Git, images,
@@ -611,6 +612,9 @@ nodes:
   - Default deny with an explicit rule for every permitted flow, owner, and expiry.
   - Log denies at the zone boundary and review the noise as part of change control.
   phase: 'Phase 2: Cryptography, Identity & Host Security'
+  unit_slugs:
+  - firewall-acl-evaluator
+  - nat-firewall-nftables-edge
 - id: sec-segmentation
   title: Network Segmentation & Microsegmentation
   summary: Bound blast radius with VLANs, VRFs, security groups, and workload identity policy, then verify that east-west
@@ -1025,6 +1029,8 @@ nodes:
   - Explain Authentication, Session & Token Security in your own words and trace how it interacts with adjacent layers.
   - Verify Authentication, Session & Token Security hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - jwt-oauth-session-audit
 - id: sec-file-upload-deserialization
   title: File Upload, Deserialization & Parser Risks
   summary: Constrain content type, storage location, and execution, avoid native deserialization of untrusted data, and treat
@@ -1691,6 +1697,8 @@ nodes:
   - Explain Memory Forensics & Live Response in your own words and trace how it interacts with adjacent layers.
   - Verify Memory Forensics & Live Response hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - linux-forensics-memory-triage
 - id: sec-network-forensics
   title: Network Forensics & PCAP Investigation
   summary: Preserve captures, reconstruct sessions and files, and correlate packets with flow, DNS, proxy, and identity logs.

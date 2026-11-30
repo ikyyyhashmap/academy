@@ -1,0 +1,7 @@
+slug: consistent-hashing-ring
+title: Consistent Hashing Ring with Virtual Nodes
+mode: code
+category: Distributed Systems
+difficulty: hard
+points: 120
+tags: [consistent-hashing, distributed-systems, fnv1a, sharding]

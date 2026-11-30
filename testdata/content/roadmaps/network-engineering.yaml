@@ -508,6 +508,8 @@ nodes:
   - Explain DHCP, DNS & the Resolution Path in your own words and trace how it interacts with adjacent layers.
   - Verify DHCP, DNS & the Resolution Path hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - dns-dhcp-enterprise-services
 - id: ne-nat
   title: NAT, PAT, CGNAT & Hairpinning
   summary: Understand translation order, ALGs, port exhaustion, deterministic NAT, and why NAT breaks certain protocols and
@@ -525,6 +527,8 @@ nodes:
   best_practices:
   - Explain NAT, PAT, CGNAT & Hairpinning in your own words and trace how it interacts with adjacent layers.
   - Verify NAT, PAT, CGNAT & Hairpinning hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - nat-firewall-nftables-edge
 - id: ne-fhrp
   title: 'First-Hop Redundancy: VRRP, HSRP & GLBP'
   summary: Provide resilient default gateways, tune preemption and tracking, and avoid asymmetric forwarding and split-brain.
@@ -1603,6 +1607,9 @@ nodes:
   - Explain ACLs, Stateful Firewalls & Security Zones in your own words and trace how it interacts with adjacent layers.
   - Verify ACLs, Stateful Firewalls & Security Zones hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - nat-firewall-nftables-edge
+  - firewall-acl-evaluator
 - id: ne-aaa-nac
   title: AAA, RADIUS/TACACS+, 802.1X & NAC
   summary: Centralize device and user authentication, deploy 802.1X/MAB with dynamic authorization, and profile and quarantine

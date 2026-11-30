@@ -1,0 +1,5 @@
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openvswitch-switch iproute2 tcpdump iputils-ping bash \
+ && rm -rf /var/lib/apt/lists/*
+CMD ["/bin/bash"]

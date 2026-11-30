@@ -1,0 +1,7 @@
+slug: rate-limiter-token-bucket
+title: Token Bucket Rate Limiter
+mode: code
+category: Systems
+difficulty: medium
+points: 100
+tags: [rate-limiting, token-bucket, systems, algorithms]

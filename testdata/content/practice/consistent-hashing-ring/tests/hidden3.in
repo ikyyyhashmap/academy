@@ -1,0 +1,8 @@
+2
+6
+ADD s1
+ADD s2
+ADD s1
+GET k1
+REMOVE s3
+GET k2

@@ -1,0 +1,9 @@
+slug: nat-firewall-nftables-edge
+title: Edge NAT & Stateful Firewalling with nftables
+mode: network
+category: Security
+difficulty: medium
+points: 100
+tags: [nftables, nat, firewall, linux, netsec]
+topology: topology.yaml
+grader: grade.sh

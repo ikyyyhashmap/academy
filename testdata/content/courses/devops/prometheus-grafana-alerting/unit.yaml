@@ -1,0 +1,7 @@
+slug: prometheus-grafana-alerting
+title: Prometheus PromQL & Grafana Alerting Triage
+mode: ctf
+category: Observability
+difficulty: medium
+points: 100
+tags: [prometheus, promql, grafana, alerting, observability, devops]

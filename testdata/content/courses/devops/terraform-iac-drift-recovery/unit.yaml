@@ -1,0 +1,7 @@
+slug: terraform-iac-drift-recovery
+title: Terraform IaC State Drift & Recovery
+mode: ctf
+category: Infrastructure as Code
+difficulty: medium
+points: 100
+tags: [terraform, iac, state, drift, devops]

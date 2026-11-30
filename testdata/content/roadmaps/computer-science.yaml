@@ -443,6 +443,9 @@ nodes:
   - 'Explain Concurrency Basics: Threads, Async I/O & the GIL in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Concurrency Basics: Threads, Async I/O & the GIL hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - tcp-socket-server-concurrency
+  - rate-limiter-token-bucket
 - id: cs-packaging-distribution
   title: Packaging, Versioning & Dependency Resolution
   summary: Structure a distributable package with pyproject.toml, pin and resolve dependencies, and apply semantic versioning
@@ -572,6 +575,8 @@ nodes:
   - Explain Hash Tables, Collisions & Bloom Filters in your own words and trace how it interacts with adjacent layers.
   - Verify Hash Tables, Collisions & Bloom Filters hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - consistent-hashing-ring
 - id: cs-trees
   title: Trees, BSTs & Balanced Search
   summary: Traverse binary trees in order, preorder, and postorder, implement BST insertion and deletion, and understand how
@@ -1055,6 +1060,8 @@ nodes:
   - Explain Sockets, Ports & Blocking/Non-Blocking I/O in your own words and trace how it interacts with adjacent layers.
   - Verify Sockets, Ports & Blocking/Non-Blocking I/O hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - tcp-socket-server-concurrency
 - id: cs-http-web
   title: HTTP, REST Semantics & Web Serving
   summary: Use methods, status codes, headers, caching, and content negotiation correctly, then deploy a real web stack and
@@ -1608,6 +1615,9 @@ nodes:
   - Keep the state machine deterministic; move clocks, randomness, and I/O outside it.
   - Test partitions, crashes, and message reordering before trusting a consensus implementation.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - distributed-raft-consensus
+  - consistent-hashing-ring
 - id: cs-queues-streams
   title: Queues, Streams & Event-Driven Delivery
   summary: Choose between work queues and append-only logs, handle ordering, consumer groups, backpressure, and replay when

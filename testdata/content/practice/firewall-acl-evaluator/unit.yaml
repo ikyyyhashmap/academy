@@ -1,0 +1,7 @@
+slug: firewall-acl-evaluator
+title: Stateless Firewall ACL Evaluator
+mode: code
+category: Network Security
+difficulty: medium
+points: 100
+tags: [firewall, acl, cidr, networking, security]

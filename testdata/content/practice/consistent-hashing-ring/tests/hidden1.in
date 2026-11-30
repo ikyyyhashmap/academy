@@ -1,0 +1,7 @@
+5
+5
+GET empty-key
+ADD cache-1
+GET empty-key
+REMOVE cache-1
+GET empty-key

@@ -1,0 +1,9 @@
+3
+7
+ADD node-a
+ADD node-b
+GET user:101
+GET user:202
+REMOVE node-a
+GET user:101
+GET user:202

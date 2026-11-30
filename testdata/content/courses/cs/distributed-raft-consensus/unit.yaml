@@ -1,0 +1,7 @@
+slug: distributed-raft-consensus
+title: Distributed Raft Consensus, Leader Election & Split-Brain
+mode: ctf
+category: Distributed Systems
+difficulty: hard
+points: 120
+tags: [raft, consensus, distributed-systems, quorum, leader-election]

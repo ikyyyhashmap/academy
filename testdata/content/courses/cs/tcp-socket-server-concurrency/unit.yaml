@@ -1,0 +1,7 @@
+slug: tcp-socket-server-concurrency
+title: TCP Socket Server Concurrency & epoll Backpressure
+mode: ctf
+category: Systems
+difficulty: medium
+points: 100
+tags: [linux, tcp, sockets, epoll, concurrency, systems]

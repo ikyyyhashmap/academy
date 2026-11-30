@@ -1,0 +1,7 @@
+slug: jwt-oauth-session-audit
+title: JWT & OAuth2 Session Security Audit
+mode: ctf
+category: AppSec
+difficulty: medium
+points: 100
+tags: [jwt, oauth2, appsec, authentication, pkce, security]

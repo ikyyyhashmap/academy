@@ -1,0 +1,12 @@
+slug: fullstack-distributed-sre-exam
+title: Fullstack Distributed Systems & SRE Exam
+description: Timed 90-minute assessment covering token bucket rate limiting, consistent hashing with virtual nodes, and Terraform IaC drift recovery.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: rate-limiter-token-bucket
+    points: 30
+  - unit_slug: consistent-hashing-ring
+    points: 40
+  - unit_slug: terraform-iac-drift-recovery
+    points: 30

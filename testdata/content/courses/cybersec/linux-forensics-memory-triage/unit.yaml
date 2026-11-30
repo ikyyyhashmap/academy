@@ -1,0 +1,7 @@
+slug: linux-forensics-memory-triage
+title: Linux Forensics, Persistence & Memory Triage
+mode: ctf
+category: Forensics
+difficulty: hard
+points: 120
+tags: [forensics, dfir, linux, persistence, procfs, triage]

@@ -1,0 +1,9 @@
+slug: dns-dhcp-enterprise-services
+title: Enterprise DNS & DHCP Services (dnsmasq / BIND9)
+mode: network
+category: Core Services
+difficulty: medium
+points: 100
+tags: [dns, dhcp, dnsmasq, core-services, netsec]
+topology: topology.yaml
+grader: grade.sh

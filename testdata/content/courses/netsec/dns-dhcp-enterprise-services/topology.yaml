@@ -1,0 +1,32 @@
+nodes:
+  - id: svc-core
+    label: Core-DNS-DHCP
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.30.10/24
+  - id: client-a
+    label: Client-A
+    kind: pc
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.30.11/24
+  - id: client-b
+    label: Client-B
+    kind: pc
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.30.12/24
+links:
+  - id: l-svc-ca
+    a: svc-core:eth1
+    b: client-a:eth1
+    subnet: 10.20.30.0/24
+  - id: l-svc-cb
+    a: svc-core:eth2
+    b: client-b:eth1
+    subnet: 10.20.30.0/24
+objectives:
+  - id: obj-dhcp-lease
+    description: Client-A and Client-B obtain DHCPv4 leases from Core-DNS-DHCP
+    weight: 50
+  - id: obj-dns-resolve
+    description: Clients resolve portal.corp.lan to 10.20.30.10 via Core-DNS-DHCP
+    weight: 50
