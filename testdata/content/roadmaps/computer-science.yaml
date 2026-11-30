@@ -874,6 +874,8 @@ nodes:
   - Explain Processes, Threads & CPU Scheduling in your own words and trace how it interacts with adjacent layers.
   - Verify Processes, Threads & CPU Scheduling hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - linux-process-memory-internals
 - id: cs-synchronization-deadlocks
   title: Synchronization, Locks & Deadlock
   summary: Use mutexes, semaphores, condition variables, and atomics correctly, and prevent deadlock with lock ordering, timeouts,
@@ -911,6 +913,8 @@ nodes:
   - Explain Virtual Memory, Paging & Address Translation in your own words and trace how it interacts with adjacent layers.
   - Verify Virtual Memory, Paging & Address Translation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - linux-process-memory-internals
 - id: cs-file-systems
   title: File Systems, Journaling & Storage Semantics
   summary: Understand inodes, directories, allocation, journaling, fsync, and crash consistency, and choose file-system and
@@ -1203,6 +1207,8 @@ nodes:
   - Explain Indexes, Query Plans & Access Paths in your own words and trace how it interacts with adjacent layers.
   - Verify Indexes, Query Plans & Access Paths hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - postgres-indexing-query-plans
 - id: cs-transactions-isolation
   title: Transactions, Isolation Levels & Anomalies
   summary: Use ACID transactions and pick isolation levels by the anomalies they permit, including dirty reads, lost updates,

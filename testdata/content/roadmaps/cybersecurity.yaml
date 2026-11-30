@@ -460,6 +460,8 @@ nodes:
   - Automate certificate inventory and expiry monitoring; expired certificates are outages.
   - Pin or constrain trust deliberately and document the recovery path if a CA is distrusted.
   phase: 'Phase 3: Network, Web & Cloud Security'
+  unit_slugs:
+  - tls-pki-certificate-audit
 - id: sec-key-management
   title: Key Management, HSMs & Secrets Hygiene
   summary: Separate data keys from wrapping keys, rotate and destroy them on schedule, and keep secrets out of Git, images,
@@ -904,6 +906,8 @@ nodes:
   best_practices:
   - Explain Container & Image Security in your own words and trace how it interacts with adjacent layers.
   - Verify Container & Image Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - rootless-podman-hardening
 - id: sec-mobile-security
   title: Mobile & BYOD Security
   summary: Apply MDM and MAM policy, app vetting, OS update guarantees, and data-loss controls to phones and tablets that
@@ -1247,6 +1251,8 @@ nodes:
   - Disable anonymous API access and bind every service account to the minimum verbs and resources.
   - Apply default-deny network policy per namespace before onboarding production workloads.
   phase: 'Phase 4: SOC, Detection & Incident Response'
+  unit_slugs:
+  - kubernetes-pod-troubleshooting
 - id: sec-cicd-supply-chain
   title: CI/CD & Software Supply Chain Security
   summary: Protect build systems, pin and verify dependencies, sign artifacts and provenance, and gate deployment on policy
@@ -1470,6 +1476,7 @@ nodes:
     mode.
   unit_slugs:
   - log-anomaly-detector
+  - soc-siem-incident-triage
 - id: sec-mitre-attack
   title: MITRE ATT&CK & Adversary Tradecraft
   summary: Map real intrusions to tactics and techniques, use the Navigator to find coverage gaps, and translate techniques
@@ -1605,6 +1612,8 @@ nodes:
   - Explain IR Triage, Scoping & Containment in your own words and trace how it interacts with adjacent layers.
   - Verify IR Triage, Scoping & Containment hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - soc-siem-incident-triage
 - id: sec-ir-eradication-recovery
   title: Eradication, Recovery & Post-Incident Review
   summary: Remove persistence and root cause, restore from a trusted state, validate monitoring, and run a blameless review

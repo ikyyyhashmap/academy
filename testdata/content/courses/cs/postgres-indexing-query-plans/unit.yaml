@@ -1,0 +1,7 @@
+slug: postgres-indexing-query-plans
+title: PostgreSQL Indexing & Query Plan Optimization
+mode: ctf
+category: Databases
+difficulty: medium
+points: 100
+tags: [postgresql, sql, explain, indexing, btree, gin]

@@ -467,6 +467,8 @@ nodes:
   - Explain IPv6 Addressing, SLAAC, ND & DHCPv6 in your own words and trace how it interacts with adjacent layers.
   - Verify IPv6 Addressing, SLAAC, ND & DHCPv6 hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ipv6-dualstack-ndp-routing
 - id: ne-arp-icmp
   title: ARP, ICMP & Address Resolution
   summary: Explain ARP, proxy and gratuitous ARP, ICMP error handling, and how L2 resolution feeds IPv4 forwarding.
@@ -781,6 +783,8 @@ nodes:
   - Explain BGP Fundamentals, Peering & State Machine in your own words and trace how it interacts with adjacent layers.
   - Verify BGP Fundamentals, Peering & State Machine hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - bgp-peering-route-filtering
 - id: ne-ipv6-routing
   title: IPv6 Routing, 6PE/6VPE & NAT64
   summary: Run OSPFv3 and IS-IS multi-topology, carry IPv6 in BGP, extend it over MPLS with 6PE/6VPE, and translate at the
@@ -801,6 +805,8 @@ nodes:
   - Explain IPv6 Routing, 6PE/6VPE & NAT64 in your own words and trace how it interacts with adjacent layers.
   - Verify IPv6 Routing, 6PE/6VPE & NAT64 hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ipv6-dualstack-ndp-routing
 - id: ne-bgp-attributes
   title: BGP Attributes & Best-Path Selection
   summary: Walk the decision process from weight and local preference through AS-path, origin, MED, eBGP preference, IGP metric,
@@ -840,6 +846,8 @@ nodes:
   - 'Explain BGP Policy: Prefix Lists, Communities & AS-Path in your own words and trace how it interacts with adjacent layers.'
   - 'Verify BGP Policy: Prefix Lists, Communities & AS-Path hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - bgp-peering-route-filtering
 - id: ne-bgp-scale
   title: 'BGP Scaling: RR, Confederations, RPKI & Max-Prefix'
   summary: Scale iBGP with route reflectors or confederations, protect sessions with max-prefix limits, and validate origins

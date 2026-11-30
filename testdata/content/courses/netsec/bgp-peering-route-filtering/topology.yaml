@@ -1,0 +1,35 @@
+nodes:
+  - id: r1
+    label: R1-Customer
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 172.30.12.1/30
+  - id: r2
+    label: R2-ISP
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 172.30.12.2/30
+  - id: r3
+    label: R3-Peer
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 172.30.23.2/30
+links:
+  - id: l-r1-r2
+    a: r1:eth1
+    b: r2:eth1
+    subnet: 172.30.12.0/30
+  - id: l-r2-r3
+    a: r2:eth2
+    b: r3:eth1
+    subnet: 172.30.23.0/30
+objectives:
+  - id: obj-ebgp-established
+    description: All eBGP sessions (R1-R2 and R2-R3) reach Established state
+    weight: 40
+  - id: obj-prefix-filtering
+    description: R2-ISP filters unauthorized prefixes and accepts 198.51.100.0/24
+    weight: 40
+  - id: obj-end-to-end-reachability
+    description: R1-Customer can reach 198.51.100.1 via BGP-learned route
+    weight: 20

@@ -1,0 +1,7 @@
+slug: kubernetes-pod-troubleshooting
+title: Kubernetes Pod & Networking Troubleshooting
+mode: ctf
+category: Kubernetes
+difficulty: hard
+points: 120
+tags: [kubernetes, k8s, kubectl, crashloopbackoff, dns, probes]

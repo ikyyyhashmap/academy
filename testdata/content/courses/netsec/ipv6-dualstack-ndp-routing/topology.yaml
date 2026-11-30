@@ -1,0 +1,35 @@
+nodes:
+  - id: r1
+    label: R1-Edge
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 172.30.12.1/30
+  - id: r2
+    label: R2-Core
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 172.30.12.2/30
+  - id: srv1
+    label: SRV1-DualStack
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.0.10/24
+links:
+  - id: l-r1-r2
+    a: r1:eth1
+    b: r2:eth1
+    subnet: 172.30.12.0/30
+  - id: l-r2-srv1
+    a: r2:eth2
+    b: srv1:eth0
+    subnet: 10.20.0.0/24
+objectives:
+  - id: obj-ndp-neighbors
+    description: IPv6 NDP neighbor resolution succeeds on transit and LAN links
+    weight: 30
+  - id: obj-ospfv3-full
+    description: R1-Edge and R2-Core reach OSPFv3 Full state
+    weight: 40
+  - id: obj-dualstack-ping
+    description: R1-Edge reaches SRV1-DualStack over both IPv4 and IPv6
+    weight: 30

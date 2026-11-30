@@ -1,0 +1,12 @@
+slug: cybersec-soc-appsec-exam
+title: Cybersecurity SOC & AppSec Practical Exam
+description: Timed 90-minute assessment combining SQL injection authentication bypass analysis, log anomaly detection, and SOC SIEM incident triage.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: web-sqli-auth-bypass
+    points: 35
+  - unit_slug: log-anomaly-detector
+    points: 35
+  - unit_slug: soc-siem-incident-triage
+    points: 30

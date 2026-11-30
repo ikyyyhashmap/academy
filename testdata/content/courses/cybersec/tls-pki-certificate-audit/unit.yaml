@@ -1,0 +1,7 @@
+slug: tls-pki-certificate-audit
+title: TLS & PKI Certificate Chain Auditing
+mode: ctf
+category: Cryptography
+difficulty: medium
+points: 100
+tags: [tls, pki, x509, openssl, certificates, crypto]

@@ -234,6 +234,8 @@ nodes:
   best_practices:
   - Explain TLS, Certificates & PKI in your own words and trace how it interacts with adjacent layers.
   - Verify TLS, Certificates & PKI hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - tls-pki-certificate-audit
 - id: cds-virtualization
   title: Virtualization, KVM & Cloud Instances
   summary: Compare hypervisors and microVMs, launch and size a KVM guest, and connect the abstraction to the instance types
@@ -476,6 +478,8 @@ nodes:
   best_practices:
   - Explain Docker & Podman in Practice in your own words and trace how it interacts with adjacent layers.
   - Verify Docker & Podman in Practice hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - rootless-podman-hardening
 - id: cds-container-images
   title: Dockerfiles & Image Security
   summary: Write multi-stage, layer-cached Dockerfiles with non-root users, pinned bases, and a minimal runtime, and explain
@@ -769,6 +773,8 @@ nodes:
   - Explain Kubernetes Troubleshooting & Debugging in your own words and trace how it interacts with adjacent layers.
   - Verify Kubernetes Troubleshooting & Debugging hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - kubernetes-pod-troubleshooting
 - id: cds-helm-kustomize
   title: Helm, Kustomize & Manifest Management
   summary: Package reusable charts with Helm 4 values and schema validation, or compose environment overlays with Kustomize,

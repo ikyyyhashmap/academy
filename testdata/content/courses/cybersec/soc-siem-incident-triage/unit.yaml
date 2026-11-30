@@ -1,0 +1,7 @@
+slug: soc-siem-incident-triage
+title: SOC & SIEM Incident Triage
+mode: ctf
+category: SOC & IR
+difficulty: medium
+points: 100
+tags: [soc, siem, incident-response, logs, jq, triage]

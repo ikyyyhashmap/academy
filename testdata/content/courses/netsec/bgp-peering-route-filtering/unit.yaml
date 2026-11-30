@@ -1,0 +1,9 @@
+slug: bgp-peering-route-filtering
+title: BGP Peering & Route Filtering (FRR)
+mode: network
+category: Routing
+difficulty: hard
+points: 120
+tags: [frr, bgp, ebgp, route-map, prefix-list, veth]
+topology: topology.yaml
+grader: grade.sh

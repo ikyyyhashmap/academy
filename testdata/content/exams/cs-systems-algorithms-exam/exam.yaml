@@ -1,0 +1,12 @@
+slug: cs-systems-algorithms-exam
+title: CS Systems & Algorithms Practical Exam
+description: Timed 90-minute assessment covering O(1) LRU cache design, DAG topological scheduling, and Linux process memory internals.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: lru-cache-engine
+    points: 35
+  - unit_slug: dag-topological-scheduler
+    points: 35
+  - unit_slug: linux-process-memory-internals
+    points: 30

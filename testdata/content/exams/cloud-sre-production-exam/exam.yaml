@@ -1,0 +1,12 @@
+slug: cloud-sre-production-exam
+title: Cloud & SRE Production Incident Exam
+description: Timed 90-minute assessment covering systemd service recovery, SLO error budget burn analysis, and Kubernetes pod troubleshooting.
+duration_minutes: 90
+pin_commit_sha: true
+tasks:
+  - unit_slug: systemd-service-recovery
+    points: 35
+  - unit_slug: slo-error-budget-burn
+    points: 35
+  - unit_slug: kubernetes-pod-troubleshooting
+    points: 30

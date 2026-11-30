@@ -1,0 +1,7 @@
+slug: rootless-podman-hardening
+title: Rootless Podman & Container Hardening
+mode: ctf
+category: Containers
+difficulty: medium
+points: 100
+tags: [podman, containers, rootless, capabilities, seccomp, selinux]
