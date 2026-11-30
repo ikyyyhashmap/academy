@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"os/exec"
 	"os/signal"
 	"strings"
 	"syscall"
@@ -24,6 +25,7 @@ func main() {
 	controlURL := strings.TrimRight(os.Getenv("CONTROL_PLANE_URL"), "/")
 	token := os.Getenv("RUNNER_AUTH_TOKEN")
 	labs := runner.NewLabManager()
+	topos := runner.NewTopologyManager()
 
 	if err := runner.CheckNsjail(); err != nil {
 		log.Printf("WARNING: Tier 1 code grader disabled: %v (never mocking sandbox)", err)
@@ -33,9 +35,12 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		_, podmanErr := exec.LookPath("podman")
 		writeJSON(w, http.StatusOK, map[string]any{
 			"status": "ok",
 			"nsjail": runner.CheckNsjail() == nil,
+			"podman": podmanErr == nil,
+			"tier3":  podmanErr == nil,
 		})
 	})
 
@@ -110,6 +115,63 @@ func main() {
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"passed": ok, "output": out})
+	}))
+
+	mux.Handle("POST /network/start", requireToken(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			ID     string              `json:"id"`
+			Spec   runner.TopologySpec `json:"spec"`
+			TTLMin int                 `json:"ttlMinutes"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.ID == "" {
+			http.Error(w, "invalid json or missing id", http.StatusBadRequest)
+			return
+		}
+		inst, err := topos.StartTopology(r.Context(), body.ID, body.Spec, time.Duration(body.TTLMin)*time.Minute)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, http.StatusCreated, inst)
+	}))
+
+	mux.Handle("POST /network/stop", requireToken(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			ID string `json:"id"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.ID == "" {
+			http.Error(w, "invalid json or missing id", http.StatusBadRequest)
+			return
+		}
+		if err := topos.StopTopology(r.Context(), body.ID); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+	}))
+
+	mux.Handle("GET /network/{id}/{node}/ws", requireToken(func(w http.ResponseWriter, r *http.Request) {
+		topos.AttachNodePTY(w, r, r.PathValue("id"), r.PathValue("node"))
+	}))
+
+	mux.Handle("POST /network/pcap", requireToken(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Container string `json:"container"`
+			Iface     string `json:"iface"`
+			Count     int    `json:"count"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Iface == "" {
+			http.Error(w, "invalid json or missing iface", http.StatusBadRequest)
+			return
+		}
+		pcap, err := runner.CaptureLinkPCAP(r.Context(), body.Container, body.Iface, body.Count)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Content-Type", "application/vnd.tcpdump.pcap")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(pcap)
 	}))
 
 	srv := &http.Server{

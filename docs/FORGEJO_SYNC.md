@@ -15,7 +15,7 @@ git push -u forgejo main
 
 In the Academy server Nomad job (`deploy/nomad/academy-server.nomad.hcl`), set:
 
-- `CONTENT_REPO_URL`: `http://172.16.1.52:3000/academy/content.git` (or SSH/token-authenticated clone URL)
+- `CONTENT_GIT_URL`: `http://172.16.1.52:3000/academy/content.git` (or SSH/token-authenticated clone URL)
 - `FORGEJO_WEBHOOK_SECRET`: a high-entropy random secret shared with Forgejo
 
 Example using `openssl rand -hex 32`:

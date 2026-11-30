@@ -57,3 +57,13 @@ func TestGradeCodeEmptyTestsFailsClosed(t *testing.T) {
 		t.Fatalf("expected non-AC verdict when no tests are configured, got %+v", res)
 	}
 }
+
+func TestVethPairNames(t *testing.T) {
+	a, b := VethPairNames("topo-1234", "link-1")
+	if a == b {
+		t.Fatalf("expected distinct veth names, got %q", a)
+	}
+	if len(a) > 15 || len(b) > 15 {
+		t.Fatalf("veth names exceed IFNAMSIZ (15): %q (%d), %q (%d)", a, len(a), b, len(b))
+	}
+}

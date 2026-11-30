@@ -42,3 +42,16 @@ func PullGitRepo(ctx context.Context, gitURL, dir string) (string, error) {
 	}
 	return strings.TrimSpace(string(out)), nil
 }
+
+// ResolveContentRoot returns dir/testdata/content when dir is a monorepo root,
+// or dir itself when dir already contains roadmaps/.
+func ResolveContentRoot(dir string) string {
+	if _, err := os.Stat(filepath.Join(dir, "roadmaps")); err == nil {
+		return dir
+	}
+	nested := filepath.Join(dir, "testdata", "content")
+	if _, err := os.Stat(filepath.Join(nested, "roadmaps")); err == nil {
+		return nested
+	}
+	return dir
+}

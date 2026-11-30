@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"os/exec"
+	"strings"
 	"sync"
 	"time"
 
@@ -60,7 +61,7 @@ func (m *LabManager) StartLab(ctx context.Context, id, userID, unitSlug, image, 
 	}
 	if flag != "" {
 		cmd := exec.CommandContext(ctx, "podman", "exec", "-i", name, "sh", "-c", "cat > /root/flag.txt && chmod 0400 /root/flag.txt")
-		cmd.Stdin = nil
+		cmd.Stdin = strings.NewReader(flag + "\n")
 		_ = cmd.Run()
 	}
 

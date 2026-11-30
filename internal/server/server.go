@@ -1530,8 +1530,10 @@ func (s *Server) handleForgejoWebhook(w http.ResponseWriter, r *http.Request) {
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()
 
+			contentDir := s.cfg.ContentDir
 			if s.cfg.ContentGitURL != "" {
-				pulledSHA, err := catalog.PullGitRepo(ctx, s.cfg.ContentGitURL, s.cfg.ContentDir)
+				repoDir := "/tmp/academy-content-repo"
+				pulledSHA, err := catalog.PullGitRepo(ctx, s.cfg.ContentGitURL, repoDir)
 				if err != nil {
 					log.Printf("webhook git pull failed: %v", err)
 					_ = s.q.InsertSyncRun(ctx, db.InsertSyncRunParams{
@@ -1542,12 +1544,13 @@ func (s *Server) handleForgejoWebhook(w http.ResponseWriter, r *http.Request) {
 					})
 					return
 				}
+				contentDir = catalog.ResolveContentRoot(repoDir)
 				if sha == "" {
 					sha = pulledSHA
 				}
 			}
 
-			bundle, err := catalog.LoadDirectory(s.cfg.ContentDir)
+			bundle, err := catalog.LoadDirectory(contentDir)
 			if err != nil {
 				log.Printf("webhook catalog load failed: %v", err)
 				_ = s.q.InsertSyncRun(ctx, db.InsertSyncRunParams{
