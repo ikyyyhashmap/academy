@@ -102,6 +102,11 @@ func main() {
 
 	mux.Handle("POST /network/grade", requireToken(func(w http.ResponseWriter, r *http.Request) {
 		var body struct {
+			// `script` is the grade.sh body sent by the control plane from the
+			// synced content repo (instructor-authored, validated at sync). It is
+			// never sourced from a student request. `scriptPath` is kept for
+			// backward compatibility; supplying both or neither is rejected.
+			Script     string `json:"script"`
 			ScriptPath string `json:"scriptPath"`
 			LabPrefix  string `json:"labPrefix"`
 		}
@@ -109,7 +114,7 @@ func main() {
 			http.Error(w, "invalid json", http.StatusBadRequest)
 			return
 		}
-		ok, out, err := runner.RunHostGrader(r.Context(), body.ScriptPath, body.LabPrefix)
+		ok, out, err := runner.RunHostGrader(r.Context(), body.Script, body.ScriptPath, body.LabPrefix)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return

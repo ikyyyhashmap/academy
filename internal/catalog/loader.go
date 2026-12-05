@@ -42,24 +42,28 @@ type CodeTestCase struct {
 }
 
 type UnitSpec struct {
-	Slug          string            `yaml:"slug" json:"slug"`
-	Title         string            `yaml:"title" json:"title"`
-	Source        string            `yaml:"-" json:"source"`
-	CourseName    string            `yaml:"-" json:"courseName"`
-	Mode          string            `yaml:"mode" json:"mode"`
-	Category      string            `yaml:"category" json:"category"`
-	Difficulty    string            `yaml:"difficulty" json:"difficulty"`
-	Points        int               `yaml:"points" json:"points"`
-	Tags          []string          `yaml:"tags" json:"tags"`
-	TopologyFile  string            `yaml:"topology" json:"topologyFile,omitempty"`
-	GraderFile    string            `yaml:"grader" json:"graderFile,omitempty"`
-	TimeLimitMs   int               `yaml:"time_limit_ms" json:"timeLimitMs,omitempty"`
-	MemoryLimitMb int               `yaml:"memory_limit_mb" json:"memoryLimitMb,omitempty"`
-	Markdown      string            `yaml:"-" json:"markdown"`
-	TopologyYAML  string            `yaml:"-" json:"topologyYaml,omitempty"`
-	Templates     map[string]string `yaml:"-" json:"templates,omitempty"`
-	Tests         []CodeTestCase    `yaml:"-" json:"tests,omitempty"`
-	HiddenTests   int               `yaml:"-" json:"hiddenTestCount,omitempty"`
+	Slug          string   `yaml:"slug" json:"slug"`
+	Title         string   `yaml:"title" json:"title"`
+	Source        string   `yaml:"-" json:"source"`
+	CourseName    string   `yaml:"-" json:"courseName"`
+	Mode          string   `yaml:"mode" json:"mode"`
+	Category      string   `yaml:"category" json:"category"`
+	Difficulty    string   `yaml:"difficulty" json:"difficulty"`
+	Image         string   `yaml:"image,omitempty" json:"image,omitempty"`
+	Points        int      `yaml:"points" json:"points"`
+	Tags          []string `yaml:"tags" json:"tags"`
+	TopologyFile  string   `yaml:"topology" json:"topologyFile,omitempty"`
+	GraderFile    string   `yaml:"grader" json:"graderFile,omitempty"`
+	TimeLimitMs   int      `yaml:"time_limit_ms" json:"timeLimitMs,omitempty"`
+	MemoryLimitMb int      `yaml:"memory_limit_mb" json:"memoryLimitMb,omitempty"`
+	Markdown      string   `yaml:"-" json:"markdown"`
+	TopologyYAML  string   `yaml:"-" json:"topologyYaml,omitempty"`
+	// GraderScript holds the grade.sh contents. It is only ever sent to runnerd
+	// (instructor-authored, from the content repo) and is stripped from the public unit API.
+	GraderScript string            `yaml:"-" json:"graderScript,omitempty"`
+	Templates    map[string]string `yaml:"-" json:"templates,omitempty"`
+	Tests        []CodeTestCase    `yaml:"-" json:"tests,omitempty"`
+	HiddenTests  int               `yaml:"-" json:"hiddenTestCount,omitempty"`
 }
 
 type ExamTask struct {
@@ -300,6 +304,13 @@ func loadUnitDir(dir, source, courseName, mdName string) (UnitSpec, error) {
 			return UnitSpec{}, fmt.Errorf("unit %s missing topology %s: %w", spec.Slug, spec.TopologyFile, err)
 		}
 		spec.TopologyYAML = string(topoBytes)
+	}
+	if spec.GraderFile != "" {
+		graderBytes, err := os.ReadFile(filepath.Join(dir, spec.GraderFile))
+		if err != nil {
+			return UnitSpec{}, fmt.Errorf("unit %s missing grader %s: %w", spec.Slug, spec.GraderFile, err)
+		}
+		spec.GraderScript = string(graderBytes)
 	}
 
 	if tmplEntries, err := os.ReadDir(filepath.Join(dir, "template")); err == nil {

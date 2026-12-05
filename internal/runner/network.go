@@ -6,7 +6,9 @@ import (
 	"encoding/hex"
 	"fmt"
 	"net/http"
+	"os"
 	"os/exec"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -194,10 +196,56 @@ func (m *TopologyManager) AttachNodePTY(w http.ResponseWriter, r *http.Request, 
 	lm.AttachPTY(w, r, fmt.Sprintf("acad-net-%s-%s", id, nodeID))
 }
 
-// RunHostGrader executes grade.sh strictly host-side on runnerd (never inside student containers).
-func RunHostGrader(ctx context.Context, scriptPath, labPrefix string) (bool, string, error) {
-	if scriptPath == "" {
-		return false, "", fmt.Errorf("grader script path is required")
+// gradeScriptRe constrains the lab prefix passed as $1 to grade.sh. It must
+// match runnerd's own container naming (acad-net-<topologyID>-<nodeID>) so the
+// argument can never smuggle shell metacharacters into a grader.
+var gradeLabPrefixRe = regexp.MustCompile(`^acad-net-[a-z0-9][a-z0-9-]{0,63}$`)
+
+// ValidateGradeArgs enforces that a grader is invoked with EITHER an inline
+// script body or a host script path, never both or neither, and that the lab
+// prefix is well-formed. The inline body comes from the control plane (the
+// synced, instructor-authored content repo) — never from a student — so the
+// trust boundary is identical to a path-based script.
+func ValidateGradeArgs(script, scriptPath, labPrefix string) error {
+	if (script == "") == (scriptPath == "") {
+		return fmt.Errorf("exactly one of script or scriptPath is required")
+	}
+	if !gradeLabPrefixRe.MatchString(labPrefix) {
+		return fmt.Errorf("invalid labPrefix")
+	}
+	if script != "" && strings.TrimSpace(script) == "" {
+		return fmt.Errorf("grader script is empty")
+	}
+	return nil
+}
+
+// RunHostGrader executes grade.sh strictly host-side on runnerd (never inside
+// student containers). Exactly one of script (inline body) or scriptPath
+// (pre-staged file on the runner host) must be provided; the script receives
+// the lab prefix as $1.
+func RunHostGrader(ctx context.Context, script, scriptPath, labPrefix string) (bool, string, error) {
+	if err := ValidateGradeArgs(script, scriptPath, labPrefix); err != nil {
+		return false, "", err
+	}
+	if script != "" {
+		f, err := os.CreateTemp("", "acad-grade-*.sh")
+		if err != nil {
+			return false, "", fmt.Errorf("create grader temp file: %w", err)
+		}
+		tmpPath := f.Name()
+		defer os.Remove(tmpPath)
+		if err := f.Chmod(0o500); err != nil {
+			f.Close()
+			return false, "", fmt.Errorf("chmod grader temp file: %w", err)
+		}
+		if _, err := f.WriteString(script); err != nil {
+			f.Close()
+			return false, "", fmt.Errorf("write grader temp file: %w", err)
+		}
+		if err := f.Close(); err != nil {
+			return false, "", fmt.Errorf("close grader temp file: %w", err)
+		}
+		scriptPath = tmpPath
 	}
 	cmd := exec.CommandContext(ctx, "/bin/bash", scriptPath, labPrefix)
 	out, err := cmd.CombinedOutput()

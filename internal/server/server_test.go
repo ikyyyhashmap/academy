@@ -11,6 +11,7 @@ import (
 
 	"academy/internal/auth"
 	"academy/internal/db"
+	"academy/internal/runner"
 )
 
 func TestHealthAndAuthGuards(t *testing.T) {
@@ -155,5 +156,140 @@ func TestValidateExamWindow(t *testing.T) {
 	}
 	if _, code, _ := validateExamWindow(start, false, 90, start.Add(45*time.Minute)); code != 0 {
 		t.Fatalf("expected 0 for valid window, got %d", code)
+	}
+}
+
+func TestIsValidLabImage(t *testing.T) {
+	cases := []struct {
+		ref  string
+		want bool
+	}{
+		{"docker.io/library/alpine:latest", true},
+		{"docker.io/library/academy-ctf.web_x:1.0", true},
+		{"ghcr.io/academy/owasp-juice-shop:2.1", true},
+		{"docker.io/library/alpine", false},                 // missing tag
+		{"docker.io/library/Alpine:latest", false},          // uppercase
+		{"docker.io/library/alpine:latest;rm -rf /", false}, // shell metachar
+		{"docker.io/library/alpine:$(id)", false},           // substitution
+		{"docker.io/library/alpine:latest\n", false},        // trailing newline before trim check
+		{"docker.io/library/a/b:tag", false},                // nested path
+		{"ghcr.io/academy/x@sha256:abc", false},             // digest form
+		{"forgejo.lan/academy/frr-lab:10.1", false},         // topology-only registry
+		{"", false},
+	}
+	for _, tc := range cases {
+		if got := isValidLabImage(tc.ref); got != tc.want {
+			t.Errorf("isValidLabImage(%q) = %v, want %v", tc.ref, got, tc.want)
+		}
+	}
+}
+
+func TestIsValidTopologyImage(t *testing.T) {
+	cases := []struct {
+		ref  string
+		want bool
+	}{
+		{"forgejo.lan/academy/frr-lab:10.1", true},
+		{"forgejo.lan/academy/debian_base-x:1", true},
+		{"docker.io/library/alpine:latest", false}, // CTF registry is not a topology registry
+		{"ghcr.io/academy/frr:1", false},
+		{"forgejo.lan/academy/frr-lab", false},   // missing tag
+		{"forgejo.lan/academy/FRR-LAB:1", false}, // uppercase
+		{"forgejo.lan/academy/a b:1", false},     // space
+		{"forgejo.lan/academy/frr:1;id", false},  // metachar
+		{"forgejo.lan/academy/a/b:1", false},     // nested path
+		{"forgejo.lan/other/frr-lab:1", false},   // outside the academy namespace
+		{"forgejo.lan.evil/academy/frr-lab:1", false},
+		{"forgejo.lan/academy/frr-lab:1\n", false},
+		{"", false},
+	}
+	for _, tc := range cases {
+		if got := isValidTopologyImage(tc.ref); got != tc.want {
+			t.Errorf("isValidTopologyImage(%q) = %v, want %v", tc.ref, got, tc.want)
+		}
+	}
+}
+
+func TestParseTopologyYAML(t *testing.T) {
+	valid := `
+nodes:
+  - id: r1
+    label: R1-Edge
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.0.11/24
+  - id: r2
+    label: R2-Core
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.0.12/24
+links:
+  - id: l1
+    a: r1:eth1
+    b: r2:eth1
+    subnet: 172.30.12.0/30
+objectives:
+  - id: obj-ospf-full
+    description: R1-Edge and R2-Core reach OSPF FULL state on Area 0
+    weight: 50
+`
+	spec, err := parseTopologyYAML(valid)
+	if err != nil {
+		t.Fatalf("valid topology rejected: %v", err)
+	}
+	if len(spec.Nodes) != 2 || spec.Nodes[0].ID != "r1" || spec.Nodes[1].Label != "R2-Core" {
+		t.Fatalf("unexpected nodes: %+v", spec.Nodes)
+	}
+	if len(spec.Links) != 1 || spec.Links[0].A != "r1:eth1" {
+		t.Fatalf("unexpected links: %+v", spec.Links)
+	}
+	objs := topologyObjectives(valid)
+	if len(objs) != 1 || objs[0].ID != "obj-ospf-full" || objs[0].Weight != 50 {
+		t.Fatalf("unexpected objectives: %+v", objs)
+	}
+
+	for name, raw := range map[string]string{
+		"no nodes":        "nodes: []",
+		"bad node id":     "nodes:\n  - id: ../x\n    image: forgejo.lan/academy/frr-lab:1\n",
+		"dupe node id":    "nodes:\n  - {id: r1, image: a:1}\n  - {id: r1, image: a:1}\n",
+		"dangling link":   "nodes:\n  - {id: r1, image: a:1}\nlinks:\n  - {id: l1, a: r1:eth1, b: ghost:eth1}\n",
+		"not yaml":        ":::not yaml[",
+		"unknown field":   "nodes:\n  - {id: r1, image: a:1, privileged: true}\n",
+		"missing img":     "nodes:\n  - {id: r1}\n",
+		"uppercase id":    "nodes:\n  - {id: R1, image: a:1}\n",
+		"metachar in id":  "nodes:\n  - {id: 'r1;id', image: a:1}\n",
+		"leading dash id": "nodes:\n  - {id: '-r1', image: a:1}\n",
+	} {
+		if _, err := parseTopologyYAML(raw); err == nil {
+			t.Errorf("expected %s topology to be rejected", name)
+		}
+	}
+}
+
+func TestLabSessionStateHelpers(t *testing.T) {
+	netState := networkSessionState(runner.TopologySpec{Nodes: []runner.TopologyNode{{ID: "r1"}, {ID: "r2"}}})
+	if !isNetworkSession(netState) {
+		t.Fatal("network state not detected")
+	}
+	if !sessionHasNode(netState, "r2") || sessionHasNode(netState, "r3") {
+		t.Fatal("node membership check wrong")
+	}
+	ctfState := ctfSessionState("docker.io/library/alpine:latest")
+	if isNetworkSession(ctfState) {
+		t.Fatal("ctf state misdetected as network")
+	}
+	if sessionHasNode(ctfState, "r1") || sessionHasNode([]byte("not json"), "r1") {
+		t.Fatal("ctf/corrupt state must not grant node access")
+	}
+}
+
+func TestSanitizeUnitSpecJSONDropsGraderScript(t *testing.T) {
+	spec := `{"slug":"ospf","graderScript":"echo OK","topologyYaml":"nodes: []"}`
+	raw, err := json.Marshal(toUnitDTO(db.Unit{Slug: "ospf", Mode: "network", SpecJson: []byte(spec)}))
+	if err != nil {
+		t.Fatalf("marshal dto: %v", err)
+	}
+	if strings.Contains(string(raw), "graderScript") {
+		t.Fatalf("grader script leaked to public DTO: %s", string(raw))
 	}
 }

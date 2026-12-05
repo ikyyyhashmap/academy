@@ -67,3 +67,28 @@ func TestVethPairNames(t *testing.T) {
 		t.Fatalf("veth names exceed IFNAMSIZ (15): %q (%d), %q (%d)", a, len(a), b, len(b))
 	}
 }
+
+func TestValidateGradeArgs(t *testing.T) {
+	cases := []struct {
+		name       string
+		script     string
+		scriptPath string
+		labPrefix  string
+		wantErr    bool
+	}{
+		{"inline script", "echo OK", "", "acad-net-lab-1", false},
+		{"host script path", "", "/srv/grade.sh", "acad-net-lab-1", false},
+		{"both", "echo OK", "/srv/grade.sh", "acad-net-lab-1", true},
+		{"neither", "", "", "acad-net-lab-1", true},
+		{"bad prefix", "echo OK", "", "acad-net-lab-1;id", true},
+		{"wrong prefix", "echo OK", "", "acad-lab-1", true},
+		{"empty prefix", "echo OK", "", "", true},
+		{"blank script", "   \n", "", "acad-net-lab-1", true},
+	}
+	for _, tc := range cases {
+		err := ValidateGradeArgs(tc.script, tc.scriptPath, tc.labPrefix)
+		if (err != nil) != tc.wantErr {
+			t.Errorf("%s: ValidateGradeArgs() = %v, want err=%v", tc.name, err, tc.wantErr)
+		}
+	}
+}

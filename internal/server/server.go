@@ -82,6 +82,8 @@ func (s *Server) routes() {
 	s.mux.Handle("POST /api/labs/{slug}/stop", auth.RequireAuth(http.HandlerFunc(s.handleStopLab)))
 	s.mux.Handle("POST /api/labs/{slug}/extend", auth.RequireAuth(http.HandlerFunc(s.handleExtendLab)))
 	s.mux.Handle("GET /api/labs/{slug}/ws", auth.RequireAuth(http.HandlerFunc(s.handleLabWS)))
+	s.mux.Handle("GET /api/labs/{slug}/nodes/{node}/ws", auth.RequireAuth(http.HandlerFunc(s.handleLabNodeWS)))
+	s.mux.Handle("POST /api/labs/{slug}/grade", s.rl.Middleware(20, time.Minute)(auth.RequireAuth(http.HandlerFunc(s.handleGradeLab))))
 
 	s.mux.Handle("POST /api/exams/{id}/start", auth.RequireAuth(http.HandlerFunc(s.handleStartExam)))
 	s.mux.Handle("POST /api/exams/{id}/submit", auth.RequireAuth(http.HandlerFunc(s.handleSubmitExam)))
@@ -287,9 +289,16 @@ func sanitizeUnitSpecJSON(raw []byte) json.RawMessage {
 	if err := json.Unmarshal(raw, &spec); err != nil {
 		return json.RawMessage(raw)
 	}
+	// The host-side grader body is only ever sent to runnerd; it must not be
+	// served by the public catalog API.
+	delete(spec, "graderScript")
 	testsRaw, ok := spec["tests"]
 	if !ok {
-		return json.RawMessage(raw)
+		encoded, err := json.Marshal(spec)
+		if err != nil {
+			return json.RawMessage(raw)
+		}
+		return encoded
 	}
 	var tests []map[string]json.RawMessage
 	if err := json.Unmarshal(testsRaw, &tests); err != nil {
@@ -1353,20 +1362,42 @@ func (s *Server) handleStartLab(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	u, _ := auth.UserFromContext(r.Context())
-	slug := r.PathValue("slug")
+	row, spec, ok := s.resolveLabUnit(w, r)
+	if !ok {
+		return
+	}
+	slug := row.Slug
 	labID := newID("lab")
 	ttlMin := 45
+	runnerURL := strings.TrimRight(s.cfg.RunnerURL, "/")
+
+	if spec.Mode == "network" {
+		s.startNetworkLab(w, r, u.ID, row, spec, labID, ttlMin)
+		return
+	}
+
+	// CTF (and any non-network lab): per-unit image when declared, else the
+	// pinned default. The ref is validated against a strict allowlist before it
+	// is ever handed to runnerd.
+	image := defaultLabImage
+	if spec.Image != "" {
+		if !isValidLabImage(spec.Image) {
+			writeErr(w, http.StatusBadRequest, "invalid lab image")
+			return
+		}
+		image = spec.Image
+	}
 	flag := grading.GenerateDynamicFlag(s.cfg.FlagHMACSecret, "FLAG{", u.ID, slug, labID)
 
 	payload, _ := json.Marshal(map[string]any{
 		"id":         labID,
 		"userId":     u.ID,
 		"unitSlug":   slug,
-		"image":      "docker.io/library/alpine:latest",
+		"image":      image,
 		"flag":       flag,
 		"ttlMinutes": ttlMin,
 	})
-	req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, strings.TrimRight(s.cfg.RunnerURL, "/")+"/labs/start", bytes.NewReader(payload))
+	req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, runnerURL+"/labs/start", bytes.NewReader(payload))
 	req.Header.Set("Authorization", "Bearer "+s.cfg.RunnerAuthToken)
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := (&http.Client{Timeout: 20 * time.Second}).Do(req)
@@ -1390,13 +1421,86 @@ func (s *Server) handleStartLab(w http.ResponseWriter, r *http.Request) {
 		Status:       "running",
 		TargetIp:     "127.0.0.1",
 		TtlExpiresAt: pgtype.Timestamptz{Time: expires, Valid: true},
-		StateJson:    []byte("{}"),
+		StateJson:    ctfSessionState(image),
 	})
 	writeJSON(w, http.StatusOK, map[string]any{
 		"id":         labID,
 		"status":     "running",
 		"targetIp":   "127.0.0.1",
 		"ttlSeconds": ttlMin * 60,
+		"mode":       spec.Mode,
+		"image":      image,
+		"nodes":      []any{},
+	})
+}
+
+// resolveLabUnit loads the unit row and its stored spec for a lab request.
+func (s *Server) resolveLabUnit(w http.ResponseWriter, r *http.Request) (db.Unit, catalog.UnitSpec, bool) {
+	row, err := s.q.GetUnit(r.Context(), r.PathValue("slug"))
+	if errors.Is(err, pgx.ErrNoRows) {
+		writeErr(w, http.StatusNotFound, "unit not found")
+		return db.Unit{}, catalog.UnitSpec{}, false
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return db.Unit{}, catalog.UnitSpec{}, false
+	}
+	var spec catalog.UnitSpec
+	if len(row.SpecJson) > 0 {
+		if err := json.Unmarshal(row.SpecJson, &spec); err != nil {
+			writeErr(w, http.StatusInternalServerError, "invalid unit spec")
+			return db.Unit{}, catalog.UnitSpec{}, false
+		}
+	}
+	spec.Slug, spec.Mode = row.Slug, row.Mode
+	return row, spec, true
+}
+
+// startNetworkLab launches a mode:network unit's topology.yaml on runnerd
+// (Tier 3) and records the session with its node ids in state_json.
+func (s *Server) startNetworkLab(w http.ResponseWriter, r *http.Request, userID string, row db.Unit, spec catalog.UnitSpec, labID string, ttlMin int) {
+	if spec.TopologyYAML == "" {
+		writeErr(w, http.StatusBadRequest, "unit declares no topology")
+		return
+	}
+	topo, err := parseTopologyYAML(spec.TopologyYAML)
+	if err != nil {
+		writeErr(w, http.StatusBadRequest, "invalid topology: "+err.Error())
+		return
+	}
+	for _, n := range topo.Nodes {
+		if !isValidTopologyImage(n.Image) {
+			writeErr(w, http.StatusBadRequest, "invalid topology image")
+			return
+		}
+	}
+	state := networkSessionState(topo)
+	payload, _ := json.Marshal(networkStartRequest{ID: labID, Spec: topo, TTLMinutes: ttlMin})
+	if resp, err := s.postRunner(r, "/network/start", payload, 120*time.Second); err != nil {
+		writeErr(w, http.StatusBadGateway, "runnerd error: "+err.Error())
+		return
+	} else {
+		resp.Body.Close()
+	}
+
+	expires := time.Now().Add(time.Duration(ttlMin) * time.Minute)
+	_ = s.q.UpsertLabSession(r.Context(), db.UpsertLabSessionParams{
+		ID:           labID,
+		UserID:       userID,
+		UnitSlug:     row.Slug,
+		WorkerNode:   "thinkstation1",
+		Status:       "running",
+		TargetIp:     "127.0.0.1",
+		TtlExpiresAt: pgtype.Timestamptz{Time: expires, Valid: true},
+		StateJson:    state,
+	})
+	writeJSON(w, http.StatusOK, labStartResponse{
+		ID:         labID,
+		Status:     "running",
+		TargetIp:   "127.0.0.1",
+		TTLSeconds: ttlMin * 60,
+		Mode:       "network",
+		Nodes:      topo.Nodes,
 	})
 }
 
@@ -1410,9 +1514,13 @@ func (s *Server) handleStopLab(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 		return
 	}
+	stopPath := "/labs/stop"
+	if isNetworkSession(sess.StateJson) {
+		stopPath = "/network/stop"
+	}
 	if s.cfg.RunnerURL != "" && s.cfg.RunnerAuthToken != "" {
 		payload, _ := json.Marshal(map[string]string{"id": sess.ID})
-		req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, strings.TrimRight(s.cfg.RunnerURL, "/")+"/labs/stop", bytes.NewReader(payload))
+		req, _ := http.NewRequestWithContext(r.Context(), http.MethodPost, strings.TrimRight(s.cfg.RunnerURL, "/")+stopPath, bytes.NewReader(payload))
 		req.Header.Set("Authorization", "Bearer "+s.cfg.RunnerAuthToken)
 		req.Header.Set("Content-Type", "application/json")
 		if resp, err := (&http.Client{Timeout: 10 * time.Second}).Do(req); err == nil {
@@ -1443,24 +1551,10 @@ func (s *Server) handleExtendLab(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
-func (s *Server) handleLabWS(w http.ResponseWriter, r *http.Request) {
-	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
-		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
-		return
-	}
-	u, _ := auth.UserFromContext(r.Context())
-	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
-		UserID:   u.ID,
-		UnitSlug: r.PathValue("slug"),
-	})
-	if err != nil || sess.Status != "running" {
-		writeErr(w, http.StatusNotFound, "no running lab session")
-		return
-	}
-
+func (s *Server) proxyLabWebSocket(w http.ResponseWriter, r *http.Request, upstreamPath string) {
 	wsBase := strings.Replace(strings.TrimRight(s.cfg.RunnerURL, "/"), "http://", "ws://", 1)
 	wsBase = strings.Replace(wsBase, "https://", "wss://", 1)
-	upstream, _, err := websocket.Dial(r.Context(), wsBase+"/labs/"+sess.ID+"/ws", &websocket.DialOptions{
+	upstream, _, err := websocket.Dial(r.Context(), wsBase+upstreamPath, &websocket.DialOptions{
 		HTTPHeader: http.Header{"Authorization": []string{"Bearer " + s.cfg.RunnerAuthToken}},
 	})
 	if err != nil {
@@ -1500,6 +1594,121 @@ func (s *Server) handleLabWS(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 	}
+}
+
+func (s *Server) handleLabWS(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
+		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
+		return
+	}
+	u, _ := auth.UserFromContext(r.Context())
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil || sess.Status != "running" {
+		writeErr(w, http.StatusNotFound, "no running lab session")
+		return
+	}
+
+	s.proxyLabWebSocket(w, r, "/labs/"+sess.ID+"/ws")
+}
+
+// handleLabNodeWS proxies a browser WebSocket to one node's PTY of a running
+// network lab. The node id is checked against the session's persisted node list
+// so a student can only reach containers of their own topology.
+func (s *Server) handleLabNodeWS(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
+		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
+		return
+	}
+	u, _ := auth.UserFromContext(r.Context())
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: r.PathValue("slug"),
+	})
+	if err != nil || sess.Status != "running" {
+		writeErr(w, http.StatusNotFound, "no running lab session")
+		return
+	}
+	node := r.PathValue("node")
+	if !sessionHasNode(sess.StateJson, node) {
+		writeErr(w, http.StatusNotFound, "unknown topology node")
+		return
+	}
+
+	s.proxyLabWebSocket(w, r, nodeWSPath(sess.ID, node))
+}
+
+// handleGradeLab runs the unit's host-side grade.sh against the caller's
+// running network lab ("Check Results"). The script body originates from the
+// synced content repo (instructor-authored) and never from the request, so
+// the grader trust boundary is unchanged from a CTF flag check.
+func (s *Server) handleGradeLab(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.RunnerURL == "" || s.cfg.RunnerAuthToken == "" {
+		writeErr(w, http.StatusServiceUnavailable, "runnerd not configured")
+		return
+	}
+	u, _ := auth.UserFromContext(r.Context())
+	row, spec, ok := s.resolveLabUnit(w, r)
+	if !ok {
+		return
+	}
+	if spec.Mode != "network" {
+		writeErr(w, http.StatusBadRequest, "unit is not a network lab")
+		return
+	}
+	sess, err := s.q.GetLabSession(r.Context(), db.GetLabSessionParams{
+		UserID:   u.ID,
+		UnitSlug: row.Slug,
+	})
+	if err != nil || sess.Status != "running" {
+		writeErr(w, http.StatusNotFound, "no running lab session")
+		return
+	}
+	if spec.GraderScript == "" {
+		writeErr(w, http.StatusBadRequest, "unit declares no grader script")
+		return
+	}
+	// labPrefix matches runner.TopologyManager's container naming:
+	// acad-net-<topologyID>-<nodeID>.
+	payload, _ := json.Marshal(networkGradeRequest{
+		Script:    spec.GraderScript,
+		LabPrefix: "acad-net-" + sess.ID,
+	})
+	resp, err := s.postRunner(r, "/network/grade", payload, 120*time.Second)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "runnerd error: "+err.Error())
+		return
+	}
+	defer resp.Body.Close()
+	var res struct {
+		Passed bool   `json:"passed"`
+		Output string `json:"output"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&res); err != nil {
+		writeErr(w, http.StatusBadGateway, "invalid runnerd grade response")
+		return
+	}
+	if res.Passed {
+		// Same ledger as a verified CTF flag: UpsertUserUnitSolve.
+		if err := s.q.UpsertUserUnitSolve(r.Context(), db.UpsertUserUnitSolveParams{
+			UserID:       u.ID,
+			UnitSlug:     row.Slug,
+			PointsEarned: row.Points,
+			Detail:       "Network objectives graded host-side (grade.sh)",
+		}); err != nil {
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+	}
+	objectives := topologyObjectives(spec.TopologyYAML)
+	writeJSON(w, http.StatusOK, labGradeResponse{
+		Passed:     res.Passed,
+		Output:     res.Output,
+		Objectives: objectives,
+		Points:     row.Points,
+	})
 }
 
 func (s *Server) handleForgejoWebhook(w http.ResponseWriter, r *http.Request) {
