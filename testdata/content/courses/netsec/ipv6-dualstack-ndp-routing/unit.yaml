@@ -1,7 +1,7 @@
 slug: ipv6-dualstack-ndp-routing
 title: IPv6 Dual-Stack, NDP & Static/OSPFv3 Routing
 mode: network
-category: IPv6
+category: Routing
 difficulty: medium
 points: 100
 tags: [ipv6, ndp, ospfv3, dual-stack, frr, veth]

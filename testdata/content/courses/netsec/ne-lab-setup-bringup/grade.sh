@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Grader for ne-lab-setup-bringup. Runs HOST-SIDE on runnerd; never mounted into containers.
-PREFIX="acad-net-${1:?lab id required}"
+PREFIX="${1:?lab id required}"
 FAILS=0
 
 pe() { timeout 10 podman exec "$PREFIX-$1" "${@:2}"; }

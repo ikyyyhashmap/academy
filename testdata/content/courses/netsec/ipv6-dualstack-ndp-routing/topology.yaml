@@ -21,8 +21,8 @@ links:
     subnet: 172.30.12.0/30
   - id: l-r2-srv1
     a: r2:eth2
-    b: srv1:eth0
-    subnet: 10.20.0.0/24
+    b: srv1:eth1
+    subnet: 172.30.20.0/30
 objectives:
   - id: obj-ndp-neighbors
     description: IPv6 NDP neighbor resolution succeeds on transit and LAN links

@@ -4,7 +4,7 @@ nodes:
     kind: router
     image: forgejo.lan/academy/frr-lab:10.1
     mgmt_ip: 10.20.1.1/24
-  - id: isp-a
+  - id: ispa
     label: ISP-Primary
     kind: router
     image: forgejo.lan/academy/frr-lab:10.1
@@ -12,7 +12,7 @@ nodes:
 links:
   - id: l1
     a: r1:eth1
-    b: isp-a:eth1
+    b: ispa:eth1
     subnet: 172.30.1.0/30
 objectives:
   - id: obj-recursive

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Host-side grader for cds-capstone-architecture-lab. Verifies configured outcome only.
 set -euo pipefail
-PREFIX="acad-net-${1:?lab id required}"
+PREFIX="${1:?lab id required}"
 STATUS=0
 
 # sh_in <node> <shell-cmd> -> prints stdout (empty on failure), never aborts the grader

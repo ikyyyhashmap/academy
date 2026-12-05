@@ -1,28 +1,28 @@
 nodes:
-  - id: lan-host
+  - id: lan
     label: LAN-Host
     kind: pc
     image: forgejo.lan/academy/alpine-net:latest
-    mgmt_ip: 10.10.20.10/24
-  - id: fw-edge
+    mgmt_ip: 10.20.30.10/24
+  - id: fw
     label: FW-Edge
     kind: router
     image: forgejo.lan/academy/frr-lab:10.1
-    mgmt_ip: 10.10.20.1/24
-  - id: wan-srv
+    mgmt_ip: 10.20.30.1/24
+  - id: wan
     label: WAN-Server
     kind: server
     image: forgejo.lan/academy/alpine-net:latest
-    mgmt_ip: 203.0.113.2/30
+    mgmt_ip: 172.30.113.2/30
 links:
   - id: l-lan-fw
-    a: lan-host:eth1
-    b: fw-edge:eth1
-    subnet: 10.10.20.0/24
+    a: lan:eth1
+    b: fw:eth1
+    subnet: 10.20.30.0/30
   - id: l-fw-wan
-    a: fw-edge:eth2
-    b: wan-srv:eth1
-    subnet: 203.0.113.0/30
+    a: fw:eth2
+    b: wan:eth1
+    subnet: 172.30.113.0/30
 objectives:
   - id: obj-nat-masquerade
     description: LAN-Host reaches WAN-Server via FW-Edge source NAT (masquerade)

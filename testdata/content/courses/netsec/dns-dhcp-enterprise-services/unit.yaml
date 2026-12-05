@@ -1,7 +1,7 @@
 slug: dns-dhcp-enterprise-services
 title: Enterprise DNS & DHCP Services (dnsmasq / BIND9)
 mode: network
-category: Core Services
+category: Network Design
 difficulty: medium
 points: 100
 tags: [dns, dhcp, dnsmasq, core-services, netsec]

@@ -1,6 +1,6 @@
 # OSPF Area 0 Adjacency Repair
 
-## Tujuan Pembelajaran
+## Objectives
 - Mendiagnosis kegagalan pembentukan neighbor **OSPFv2 (Area 0)** pada **FRRouting (`vtysh`)**.
 - Memahami dampak `passive-interface` pada link transit point-to-point.
 - Memverifikasi konvergensi routing table (`O>*`) dan konektivitas end-to-end antar subnet.
@@ -13,7 +13,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `R1-Edge` | Border Router | `eth1` | `172.30.12.1/30` | `0.0.0.0` |
 | `R2-Core` | Core Router | `eth1` | `172.30.12.2/30` | `0.0.0.0` |
-| `R1-Edge` | Loopback/LAN | `eth0` | `10.20.1.1/24` | `0.0.0.0` |
+| `R2-Core` | Loopback | `lo` | `10.20.2.2/32` | `0.0.0.0` |
+| `R1-Edge` | Loopback/LAN | `lo` | `10.20.1.1/32` | `0.0.0.0` |
 
 ---
 
@@ -48,7 +49,7 @@ R2-Core# write memory
 
 ---
 
-## 4. Verifikasi & Penilaian (`grade.sh`)
+## Verification
 Setelah perbaikan, kedua router akan bertransisi `INIT -> 2WAY -> EXSTART -> EXCHANGE -> FULL`:
 
 ```text
@@ -57,7 +58,11 @@ Neighbor ID     Pri State           Dead Time Address         Interface
 2.2.2.2           1 Full/Backup     00:00:34  172.30.12.2     eth1:172.30.12.1
 
 R1-Edge# show ip route ospf
-O>* 10.20.2.0/24 [110/20] via 172.30.12.2, eth1
+O>* 10.20.2.2/32 [110/20] via 172.30.12.2, eth1
 ```
+
+R1 juga harus mengadvertise LAN loopback-nya (`network 10.20.1.1/32 area 0`) agar `R2-Core` memiliki rute `O>* 10.20.1.1/32` dan bisa `ping 10.20.1.1`. Alamat loopback: `ip addr add 10.20.1.1/32 dev lo` (R1), `ip addr add 10.20.2.2/32 dev lo` (R2); `sysctl -w net.ipv4.ip_forward=1` di kedua router.
+
+Grader host-side memeriksa: ping dua arah di link, state **Full** di **kedua** router, Area `0.0.0.0` di `eth1`, rute OSPF `10.20.1.0/24`-setara (`10.20.1.1/32`) di R2, dan ping `10.20.1.1` dari R2.
 
 Grader host-side (`grade.sh`) memverifikasi bahwa `show ip ospf neighbor` pada `R1-Edge` menampilkan state **`Full`**.
