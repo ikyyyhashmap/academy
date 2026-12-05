@@ -1,0 +1,9 @@
+1 suid /bin/bash 88
+2 capability /usr/bin/python3 68
+3 suid /usr/bin/vim 58
+4 cron /etc/cron.d/backup 56
+5 path-script /usr/local/bin 49
+HARDEN suid
+HARDEN capability
+HARDEN cron
+HARDEN path-script

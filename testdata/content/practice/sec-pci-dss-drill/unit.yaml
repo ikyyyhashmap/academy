@@ -1,0 +1,9 @@
+slug: sec-pci-dss-drill
+title: PCI DSS Cardholder Data Environment Scoping
+mode: code
+category: GRC & Privacy
+difficulty: medium
+points: 100
+tags: [pci-dss, scoping, segmentation, cde]
+time_limit_ms: 2000
+memory_limit_mb: 128

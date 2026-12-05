@@ -1,0 +1,12 @@
+2
+billing 2000 4096 10
+shop 500 1024 4
+2
+db-pass billing
+tls-shared shared
+5
+web shop 100 128 2 registry.internal/team/web:v1.2.0 tls-shared 0 0
+worker billing 256 512 3 registry.internal/w:latest - 0 0
+api shop 200 256 3 registry.internal/api:v3 db-pass 0 0
+cron billing 0 64 1 registry.internal/cron:v2 tls-shared 0 1
+batch billing 700 1024 3 registry.internal/batch:v2 - 0 0

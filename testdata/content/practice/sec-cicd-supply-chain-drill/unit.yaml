@@ -1,0 +1,9 @@
+slug: sec-cicd-supply-chain-drill
+title: CI/CD Pipeline Supply-Chain Gate Evaluator
+mode: code
+category: CI/CD & GitOps
+difficulty: medium
+points: 100
+tags: [ci-cd, supply-chain, pinning, provenance]
+time_limit_ms: 2000
+memory_limit_mb: 128

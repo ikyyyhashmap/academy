@@ -1,0 +1,9 @@
+slug: sec-ad-attacks-drill
+title: Active Directory Attack Path Scoring from ACL and Trust Edges
+mode: code
+category: Offensive Security
+difficulty: hard
+points: 150
+tags: [active-directory, attack-path, acl, kerberos]
+time_limit_ms: 3000
+memory_limit_mb: 128

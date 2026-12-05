@@ -1,0 +1,9 @@
+slug: sec-hybrid-multicloud-drill
+title: Multi-Cloud Baseline Control Consistency Report
+mode: code
+category: Cloud Security
+difficulty: medium
+points: 100
+tags: [multicloud, baseline, compliance, inventory]
+time_limit_ms: 2000
+memory_limit_mb: 128

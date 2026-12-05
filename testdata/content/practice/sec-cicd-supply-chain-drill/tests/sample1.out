@@ -1,0 +1,4 @@
+FAIL checkout unpinned-action
+FAIL build undigested-image
+PASS deploy-prod
+GATE block

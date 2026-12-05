@@ -1,0 +1,9 @@
+slug: sec-adversary-emulation-drill
+title: ATT&CK Technique Emulation Plan Scheduler
+mode: code
+category: SOC & Detection
+difficulty: medium
+points: 100
+tags: [adversary-emulation, attack, atomic-tests, planning]
+time_limit_ms: 2000
+memory_limit_mb: 128

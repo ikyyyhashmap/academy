@@ -1,0 +1,9 @@
+slug: sec-ir-eradication-recovery-drill
+title: Eradication Ordering from a Persistence Dependency Graph
+mode: code
+category: Incident Response
+difficulty: hard
+points: 150
+tags: [eradication, persistence, recovery, incident-response]
+time_limit_ms: 3000
+memory_limit_mb: 128

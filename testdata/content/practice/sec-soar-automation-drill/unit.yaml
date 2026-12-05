@@ -1,0 +1,9 @@
+slug: sec-soar-automation-drill
+title: SOAR Playbook Enrichment and Approval Gate
+mode: code
+category: SOC & Detection
+difficulty: medium
+points: 100
+tags: [soar, automation, playbook, triage]
+time_limit_ms: 2000
+memory_limit_mb: 128

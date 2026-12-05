@@ -1,0 +1,7 @@
+logging 50%
+encryption 50%
+mfa 75%
+c1 azure encryption
+c2 onprem logging,mfa
+c3 aws logging,encryption
+COMPLIANT 1

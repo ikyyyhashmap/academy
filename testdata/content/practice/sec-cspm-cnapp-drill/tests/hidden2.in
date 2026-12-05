@@ -1,0 +1,8 @@
+exceptions=none
+6
+c1|a|low|no|no|public
+b2|b|high|yes|no|internal
+a3|c|high|no|yes|internal
+d4|d|medium|yes|yes|restricted
+e5|e|critical|no|no|restricted
+f6|f|low|yes|yes|restricted

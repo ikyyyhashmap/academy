@@ -1,0 +1,9 @@
+2026-02-01 09:58:00 C C:/win/notes.txt
+2026-02-01 09:59:00 M C:/win/notes.txt
+2026-02-01 10:00:02 C C:/win/bad.exe
+2026-02-01 10:00:05 M C:/win/bad.exe
+2026-02-01 10:00:05 E C:/win/bad.exe
+2026-02-01 10:00:05 E C:/win/notes.txt
+2026-02-01 10:00:05 A C:/win/notes.txt
+FIRST C:/win/notes.txt
+LAST C:/win/notes.txt

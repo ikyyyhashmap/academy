@@ -1,0 +1,3 @@
+VIOLATION pub mgmt crosses-trust
+VIOLATION mgmt pub over-class
+TOTAL ok 0 violated 2

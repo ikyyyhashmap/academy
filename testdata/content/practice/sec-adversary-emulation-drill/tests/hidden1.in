@@ -1,0 +1,7 @@
+4
+a|windows|20|T1059
+b|windows|10|T1059,T1055
+c|linux|10|T1053
+d|aws|5|T1078
+platforms=windows,linux,aws
+30

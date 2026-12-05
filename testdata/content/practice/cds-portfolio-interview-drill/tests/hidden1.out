@@ -1,0 +1,12 @@
+b-1 not-superseded
+b-2 not-superseded
+b-3 not-superseded
+c-1 unknown-ref
+c-1 self-supersede
+c-1 stale-accepted
+c-2 bad-status
+c-3 missing-backref
+b-1 cycle
+b-2 cycle
+b-3 cycle
+order=none

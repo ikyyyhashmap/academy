@@ -1,0 +1,71 @@
+8
+team-0 2457 1255 5
+team-1 673 2502 6
+team-2 2007 3767 8
+team-3 1015 3505 7
+team-4 1742 1170 6
+team-5 1382 3639 10
+team-6 2145 3985 12
+team-7 2444 2547 12
+10
+s0 team-4
+s1 team-0
+s2 shared
+s3 team-6
+s4 team-2
+s5 team-3
+s6 shared
+s7 shared
+s8 shared
+s9 team-5
+50
+w0 team-2 262 872 3 reg.io/svc:v2 s7 0 0
+w1 team-5 132 796 4 reg.io/svc:v2 s7 0 0
+w2 team-3 192 576 4 reg.io/svc:v2 s7 0 0
+w3 team-5 282 423 4 reg.io/svc:v2 - 0 0
+w4 team-7 387 396 2 reg.io/svc:v2 s7 0 0
+w5 team-2 187 380 4 reg.io/svc:v2 s9 0 0
+w6 team-6 156 588 4 reg.io/svc:v2 s4 0 0
+w7 team-1 54 826 2 reg.io/svc:v2 s5 0 0
+w8 team-0 14 938 1 reg.io/a s9 0 0
+w9 team-3 66 435 1 reg.io/a:v1 s6 0 0
+w10 team-3 62 181 1 reg.io/svc:v2 - 0 0
+w11 team-0 60 325 3 reg.io/svc:v2 s0 0 0
+w12 team-2 44 667 1 reg.io/a:latest s8 1 1
+w13 ghost 2 1024 0 reg.io/a:latest s2 1 1
+w14 team-1 222 95 4 reg.io/svc:v2 s4 0 0
+w15 team-0 255 548 2 reg.io/svc:v2 s4 0 0
+w16 team-1 211 88 1 reg.io/svc:v2 - 0 0
+w17 team-2 349 562 4 reg.io/svc:v2 s8 0 0
+w18 team-2 182 684 3 reg.io/svc:v2 s5 0 0
+w19 team-0 121 323 1 reg.io/svc:v2 s8 0 0
+w20 ghost 6 584 1 reg.io/a:latest s2 0 0
+w21 team-0 169 139 4 reg.io/svc:v2 s3 0 0
+w22 team-3 234 764 3 reg.io:5000/a: s9 0 0
+w23 team-0 68 482 4 reg.io/svc:v2 s2 0 0
+w24 team-1 101 250 1 reg.io/a:latest s1 0 0
+w25 team-1 62 528 4 reg.io/svc:v2 s3 0 0
+w26 team-6 400 810 2 reg.io/svc:v2 s3 0 0
+w27 team-6 60 966 1 reg.io/svc:v2 s8 0 0
+w28 team-2 389 438 4 reg.io/svc:v2 s1 0 0
+w29 ghost 23 379 1 reg.io/a:v1 s9 1 1
+w30 ghost 6 924 1 reg.io:5000/a:2.0 s1 0 0
+w31 team-0 80 716 4 reg.io/svc:v2 s7 0 0
+w32 team-3 364 69 1 reg.io/svc:v2 s9 0 0
+w33 team-5 162 260 4 reg.io/a s1 0 0
+w34 team-5 29 468 2 reg.io:5000/a:2.0 nope 1 1
+w35 team-4 112 695 1 reg.io/svc:v2 s1 0 0
+w36 team-6 103 697 1 reg.io/svc:v2 s3 0 0
+w37 team-0 198 532 3 reg.io/svc:v2 s7 0 0
+w38 team-5 33 1018 4 reg.io/a s7 1 1
+w39 team-4 168 564 2 reg.io/svc:v2 s6 0 0
+w40 team-6 93 136 1 reg.io/svc:v2 - 0 0
+w41 team-2 84 997 1 reg.io/svc:v2 s6 0 0
+w42 team-0 201 301 4 reg.io/svc:v2 s2 0 0
+w43 team-5 138 178 3 reg.io/svc:v2 s7 0 0
+w44 team-6 314 796 2 reg.io/a:v1 s5 0 0
+w45 team-2 286 477 2 reg.io/svc:v2 s2 0 0
+w46 team-5 124 515 4 reg.io/svc:v2 s9 0 0
+w47 team-6 251 558 1 reg.io/svc:v2 s2 0 0
+w48 team-4 291 624 3 reg.io:5000/a:2.0 - 0 0
+w49 team-1 322 476 2 reg.io/svc:v2 s3 0 0

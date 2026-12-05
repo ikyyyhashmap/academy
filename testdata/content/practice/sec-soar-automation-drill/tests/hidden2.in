@@ -1,0 +1,4 @@
+3
+H1|domain|a.example|low|0
+H2|ip|10.0.0.1|medium|1
+H3|hash|cafe|medium|5

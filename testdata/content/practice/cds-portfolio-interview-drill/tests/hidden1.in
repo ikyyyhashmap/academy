@@ -1,0 +1,10 @@
+9
+a-1 superseded ; 1
+a-2 superseded a-1 ; 1
+a-3 accepted a-2 ; 2
+b-1 accepted b-2 ; 1
+b-2 proposed b-3 ; 1
+b-3 deprecated b-1 ; 1
+c-1 accepted c-9 c-1 ; 0
+c-2 propozed c-1 ; 2
+c-3 superseded c-2 ; 0

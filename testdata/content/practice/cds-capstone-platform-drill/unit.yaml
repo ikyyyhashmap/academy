@@ -1,0 +1,9 @@
+slug: cds-capstone-platform-drill
+title: "Capstone Platform: Admission, Secrets and Quota Evaluator"
+mode: code
+category: Capstone
+difficulty: medium
+points: 100
+tags: [capstone, admission-control, multi-tenancy, secrets, resource-quota]
+time_limit_ms: 2000
+memory_limit_mb: 128

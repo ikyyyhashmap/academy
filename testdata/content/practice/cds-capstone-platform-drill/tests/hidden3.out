@@ -1,0 +1,58 @@
+w0 DENY quota-memory
+w1 ALLOW
+w2 ALLOW
+w3 DENY secret-scope
+w4 ALLOW
+w5 ALLOW
+w6 DENY host-network,privileged
+w7 ALLOW
+w8 DENY quota-cpu
+w9 DENY secret-scope
+w10 DENY secret-scope,tenant-unknown
+w11 DENY image-tag
+w12 DENY quota-cpu
+w13 DENY secret-scope
+w14 DENY quota-memory
+w15 DENY quota-cpu
+w16 ALLOW
+w17 DENY secret-scope
+w18 ALLOW
+w19 DENY secret-scope
+w20 ALLOW
+w21 ALLOW
+w22 DENY secret-scope
+w23 DENY secret-scope
+w24 DENY secret-scope
+w25 ALLOW
+w26 DENY secret-scope
+w27 DENY image-tag,secret-scope
+w28 DENY secret-scope
+w29 ALLOW
+w30 DENY image-tag,secret-scope,tenant-unknown
+w31 DENY secret-scope
+w32 DENY image-tag,tenant-unknown
+w33 ALLOW
+w34 DENY secret-scope
+w35 DENY quota-cpu
+w36 DENY secret-scope
+w37 DENY secret-scope
+w38 DENY quota-cpu
+w39 DENY quota-cpu
+w40 ALLOW
+w41 DENY host-network,privileged,tenant-unknown
+w42 DENY image-tag
+w43 DENY secret-scope
+w44 ALLOW
+w45 DENY quota-cpu
+w46 DENY secret-scope
+w47 DENY image-tag,secret-scope,tenant-unknown
+w48 DENY quota-memory
+w49 ALLOW
+tenant team-0 cpu=898/987 mem=2559/3451 pods=7/12
+tenant team-1 cpu=474/767 mem=1065/2539 pods=3/11
+tenant team-2 cpu=1734/1781 mem=3089/3403 pods=5/5
+tenant team-3 cpu=345/1740 mem=77/1077 pods=1/11
+tenant team-4 cpu=640/1031 mem=2433/3280 pods=3/7
+tenant team-5 cpu=752/892 mem=2870/3961 pods=6/11
+tenant team-6 cpu=1338/1607 mem=2868/3275 pods=6/11
+tenant team-7 cpu=165/1313 mem=98/3641 pods=1/6

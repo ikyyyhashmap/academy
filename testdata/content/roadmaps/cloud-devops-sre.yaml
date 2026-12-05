@@ -1809,6 +1809,8 @@ nodes:
   - 'Explain Capstone: Production-Grade Internal Platform in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: Production-Grade Internal Platform hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cds-capstone-platform-drill
 - id: cds-capstone-sre
   title: 'Capstone: SRE Incident & DR Exercise'
   summary: Operate a service under load, define its SLOs, inject failures, lead a simulated incident, restore from backup,
@@ -1835,6 +1837,8 @@ nodes:
   - 'Explain Capstone: SRE Incident & DR Exercise in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: SRE Incident & DR Exercise hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cds-capstone-sre-drill
 - id: cds-capstone-architecture
   title: 'Capstone: Multi-Region Cloud Architecture'
   summary: Design and defend a hybrid, multi-region architecture covering identity, network segmentation, data residency,
@@ -1860,6 +1864,8 @@ nodes:
   - 'Explain Capstone: Multi-Region Cloud Architecture in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: Multi-Region Cloud Architecture hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cds-capstone-architecture-lab
 - id: cds-certifications
   title: 'Certification Map: AWS, Azure, GCP, CKA & Terraform'
   summary: Compare associate and professional cloud certifications, CKA/CKAD/CKS for Kubernetes, and Terraform or OpenTofu
@@ -1904,3 +1910,5 @@ nodes:
     layers.'
   - 'Verify Final Defense: Portfolio, Design Reviews & Interviews hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cds-portfolio-interview-drill

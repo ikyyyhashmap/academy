@@ -1,0 +1,6 @@
+5
+suid|/bin/bash|yes|0|0
+capability|/usr/bin/python3
+cron|/etc/cron.d/backup
+path-script|/usr/local/bin
+suid|/usr/bin/vim|no|0|0

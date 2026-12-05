@@ -1,0 +1,5 @@
+PASS a
+FAIL b privileged-step
+PASS c
+PASS d
+GATE block

@@ -1,0 +1,9 @@
+slug: sec-tabletop-exercises-drill
+title: Tabletop Exercise Inject Sequencer and AAR Gap Tracker
+mode: code
+category: Incident Response
+difficulty: easy
+points: 60
+tags: [tabletop, crisis, decision, after-action]
+time_limit_ms: 1000
+memory_limit_mb: 128

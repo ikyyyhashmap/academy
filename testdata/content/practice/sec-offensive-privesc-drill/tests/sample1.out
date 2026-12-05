@@ -1,0 +1,4 @@
+1 writable-service backup.service 77
+2 suid /usr/bin/find 58
+HARDEN writable-service
+HARDEN suid

@@ -1,0 +1,59 @@
+nodes:
+  - id: edge
+    label: Edge-Core
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.0.11/24
+  - id: rea
+    label: Region-A-GW
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.0.12/24
+  - id: reb
+    label: Region-B-GW
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.0.13/24
+  - id: pca
+    label: RegionA-App
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.0.14/24
+  - id: pcb
+    label: RegionB-App
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.0.15/24
+links:
+  - id: l-edge-rea
+    a: edge:eth1
+    b: rea:eth1
+    subnet: 172.30.31.0/30
+  - id: l-edge-reb
+    a: edge:eth2
+    b: reb:eth1
+    subnet: 172.30.32.0/30
+  - id: l-rea-lan
+    a: rea:eth2
+    b: pca:eth1
+    subnet: 10.20.10.0/24
+  - id: l-reb-lan
+    a: reb:eth2
+    b: pcb:eth1
+    subnet: 10.20.20.0/24
+objectives:
+  - id: obj-bgp-sessions
+    description: Edge-Core has BGP sessions Established with Region-A-GW (172.30.31.2) and Region-B-GW (172.30.32.2)
+    weight: 20
+  - id: obj-anycast-primary
+    description: Edge-Core's best path to 10.20.10.0/24 is via Region-A-GW (local-pref higher than Region-B)
+    weight: 25
+  - id: obj-anycast-standby
+    description: Region-B-GW also advertises 10.20.10.0/24 so the standby path exists in Edge-Core's BGP table
+    weight: 20
+  - id: obj-residency
+    description: Region B's internal subnet 10.20.20.0/24 is NOT reachable from Region-A-App (no leaked route)
+    weight: 15
+  - id: obj-dataplane
+    description: Edge-Core reaches the anycast 10.20.10.10 and Region B's app 10.20.20.10; both apps reach the edge loopback 10.20.0.1
+    weight: 20

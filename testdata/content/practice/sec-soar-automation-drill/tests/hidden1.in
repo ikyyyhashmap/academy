@@ -1,0 +1,5 @@
+4
+C1|domain|evil.example|medium|2
+C2|ip|10.0.0.9|critical|4
+C3|ip|10.0.0.10|critical|3
+C4|hash|deadbeef|high|6

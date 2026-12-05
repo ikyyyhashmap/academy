@@ -1,0 +1,8 @@
+budget=10.1
+downtime=90
+exhausted_at=110
+remaining=over
+mttr=45.00
+incident 1 start=100 end=130 dur=30
+incident 2 start=600 end=660 dur=60
+dr=fail

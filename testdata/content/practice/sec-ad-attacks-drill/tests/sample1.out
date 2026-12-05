@@ -1,0 +1,4 @@
+COST 9
+PATH alice bob admins da
+HOPS 4
+WITHIN-BUDGET no

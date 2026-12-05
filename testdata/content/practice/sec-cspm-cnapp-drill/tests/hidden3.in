@@ -1,0 +1,6 @@
+exceptions=e5,f6
+4
+e5|x|critical|yes|yes|restricted
+f6|y|low|no|no|public
+a1|z|high|yes|no|confidential
+b1|w|high|yes|no|confidential

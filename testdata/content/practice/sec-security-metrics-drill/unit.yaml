@@ -1,0 +1,9 @@
+slug: sec-security-metrics-drill
+title: MTTD, MTTR and Patch Latency from an Incident Register
+mode: code
+category: SOC & Detection
+difficulty: medium
+points: 100
+tags: [metrics, mttd, mttr, reporting]
+time_limit_ms: 2000
+memory_limit_mb: 128

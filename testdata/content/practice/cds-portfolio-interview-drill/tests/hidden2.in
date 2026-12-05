@@ -1,0 +1,25 @@
+24
+d00 proposed  ; 0
+d01 accepted d05 d23 ; 1
+d02 propozed d19 d06 ; 0
+d03 superseded d21 d05 d13 d20 ; 2
+d04 deprecated d11 d17 d14 d16 ; 0
+d05 deprecated  ; 1
+d06 propozed d12 d13 ; 0
+d07 accepted d05 d07 d07 d00 ; 1
+d08 propozed d04 ; 2
+d09 propozed d16 d21 ; 0
+d10 deprecated d13 d23 d16 ; 2
+d11 accepted d11 d14 ; 1
+d12 superseded d20 d16 d07 ; 1
+d13 accepted d16 d16 d11 ; 1
+d14 propozed d11 d18 d23 ; 2
+d15 deprecated d15 d21 d07 ; 2
+d16 deprecated d19 ; 1
+d17 propozed d09 d22 ; 2
+d18 superseded d16 d20 d19 d18 ; 1
+d19 propozed d15 ; 1
+d20 accepted d02 d10 d23 d00 ; 2
+d21 proposed  ; 2
+d22 deprecated  ; 2
+d23 proposed d21 ; 2

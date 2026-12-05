@@ -1,0 +1,6 @@
+2
+p1|high|deny|size gt 100
+p2|low|audit|size gt abc
+2
+x|acct|size=500
+y|acct|size=oops

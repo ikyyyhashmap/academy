@@ -1,0 +1,5 @@
+4
+path-script|/opt/tools
+capability|/usr/bin/ping
+suid|/usr/bin/env|yes|0|0
+suid|/usr/bin/sudo|no|0|0

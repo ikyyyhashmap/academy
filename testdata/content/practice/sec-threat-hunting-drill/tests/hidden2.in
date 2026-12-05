@@ -1,0 +1,13 @@
+3
+a|enabled|T1003
+b|enabled|T1110,T1110.001
+c|disabled|T1218
+2
+logs|T1003,T1218
+net|T1572
+5
+T1110.001
+T1218
+T1572
+T9999
+T1003

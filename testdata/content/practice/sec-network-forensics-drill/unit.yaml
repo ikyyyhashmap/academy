@@ -1,0 +1,9 @@
+slug: sec-network-forensics-drill
+title: PCAP Flow Reassembly and Beacon Detection
+mode: code
+category: Forensics
+difficulty: hard
+points: 150
+tags: [pcap, network-forensics, beaconing, flows]
+time_limit_ms: 3000
+memory_limit_mb: 128

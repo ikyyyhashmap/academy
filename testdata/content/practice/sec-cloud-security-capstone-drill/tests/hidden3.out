@@ -1,0 +1,3 @@
+FINDING x p1 high deny
+ACCOUNT acct deny 1 audit 0
+BLOCK-DEPLOY acct

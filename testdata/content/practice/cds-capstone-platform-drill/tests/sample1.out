@@ -1,0 +1,7 @@
+web ALLOW
+worker DENY image-tag
+api DENY secret-scope
+cron DENY resources,privileged
+batch DENY quota-cpu
+tenant billing cpu=0/2000 mem=0/4096 pods=0/10
+tenant shop cpu=200/500 mem=256/1024 pods=2/4

@@ -1,0 +1,7 @@
+3 3
+gw|dmz|confidential
+app|internal|confidential
+db|restricted|restricted
+gw app confidential yes
+app db confidential yes
+db app restricted no

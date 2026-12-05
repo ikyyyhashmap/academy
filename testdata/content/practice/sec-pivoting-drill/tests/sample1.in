@@ -1,0 +1,6 @@
+4 4
+edge core 10 1000
+core db 20 500
+edge db 60 5000
+core db 5 100
+edge db 500

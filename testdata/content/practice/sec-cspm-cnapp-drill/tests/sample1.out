@@ -1,0 +1,5 @@
+f2 vm-db 80
+f1 bucket-a 75
+f3 log-group 10
+EXCLUDED 0
+OVER60 2

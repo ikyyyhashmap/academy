@@ -1,0 +1,9 @@
+slug: cds-capstone-sre-drill
+title: "Capstone SRE: Error Budget, Incident Timeline and Recovery"
+mode: code
+category: Capstone
+difficulty: hard
+points: 150
+tags: [capstone, slo, error-budget, incident, disaster-recovery]
+time_limit_ms: 2000
+memory_limit_mb: 128

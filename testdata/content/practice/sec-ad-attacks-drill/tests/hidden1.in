@@ -1,0 +1,8 @@
+5 5
+u a Owns
+u b Owns
+a goal GenericAll
+b goal UnconstrainedDelegation
+goal goal2 MemberOf
+u goal2
+5

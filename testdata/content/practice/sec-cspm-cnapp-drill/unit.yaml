@@ -1,0 +1,9 @@
+slug: sec-cspm-cnapp-drill
+title: CSPM Finding Prioritisation by Reachable Risk
+mode: code
+category: Cloud Security
+difficulty: medium
+points: 100
+tags: [cspm, cloud, risk, prioritisation]
+time_limit_ms: 2000
+memory_limit_mb: 128

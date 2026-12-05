@@ -1,0 +1,6 @@
+baseline=logging,encryption,mfa
+4
+c1|azure|logging=yes|encryption=no|mfa=yes
+c2|onprem|logging=no|encryption=yes|mfa=no
+c3|aws|mfa=yes
+c4|gcp|logging=yes|encryption=yes|mfa=yes

@@ -1,0 +1,9 @@
+6 6
+alice svc-web Kerberoastable
+alice bob GenericWrite
+bob admins AddMember
+admins da MemberOf
+svc-web admins GenericAll
+da admins MemberOf
+alice da
+4

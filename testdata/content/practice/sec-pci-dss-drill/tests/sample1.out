@@ -1,0 +1,4 @@
+IN-SCOPE app
+IN-SCOPE db
+IN-SCOPE web
+COUNT 3

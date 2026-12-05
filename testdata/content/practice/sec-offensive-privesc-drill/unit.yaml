@@ -1,0 +1,9 @@
+slug: sec-offensive-privesc-drill
+title: Linux Privilege Escalation Vector Ranking
+mode: code
+category: Host Security
+difficulty: medium
+points: 100
+tags: [privilege-escalation, linux, suid, hardening]
+time_limit_ms: 2000
+memory_limit_mb: 128

@@ -1,0 +1,6 @@
+f4 sg-open 75
+f1 iam-role 50
+f3 s3-x 45
+f2 kms-key 25
+EXCLUDED 1
+OVER60 1

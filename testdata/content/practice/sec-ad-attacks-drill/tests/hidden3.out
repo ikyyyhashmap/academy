@@ -1,0 +1,4 @@
+COST 3
+PATH s a g
+HOPS 3
+WITHIN-BUDGET no

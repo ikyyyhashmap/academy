@@ -1,0 +1,4 @@
+3
+checkout|action|actions/checkout@v4
+build|image|alpine:3.21@sha256:deadbeef
+deploy-prod|deploy|prod|signed

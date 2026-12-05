@@ -1,0 +1,5 @@
+mfa 33%
+key-rotation 66%
+alpha gcp mfa
+beta onprem mfa,key-rotation
+COMPLIANT 1

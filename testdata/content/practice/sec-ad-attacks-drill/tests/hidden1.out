@@ -1,0 +1,4 @@
+COST 4
+PATH u b goal goal2
+HOPS 4
+WITHIN-BUDGET yes

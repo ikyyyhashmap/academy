@@ -1,0 +1,9 @@
+slug: sec-pivoting-drill
+title: Tunnel Route Selection with Bandwidth and Latency Constraints
+mode: code
+category: Offensive Security
+difficulty: medium
+points: 100
+tags: [pivoting, tunnels, proxy-chains, routing]
+time_limit_ms: 2000
+memory_limit_mb: 128

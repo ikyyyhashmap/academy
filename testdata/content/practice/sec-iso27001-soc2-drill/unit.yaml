@@ -1,0 +1,9 @@
+slug: sec-iso27001-soc2-drill
+title: ISMS Statement of Applicability and SOC 2 Coverage
+mode: code
+category: GRC & Privacy
+difficulty: medium
+points: 100
+tags: [iso-27001, soc-2, controls, evidence]
+time_limit_ms: 2000
+memory_limit_mb: 128

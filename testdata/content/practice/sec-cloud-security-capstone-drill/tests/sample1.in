@@ -1,0 +1,5 @@
+1
+no-public-buckets|high|deny|type eq s3;public eq yes
+2
+b1|prod|type=s3|public=yes
+b2|prod|type=s3|public=no

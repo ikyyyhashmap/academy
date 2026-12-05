@@ -1,0 +1,7 @@
+exceptions=f9
+5
+f3|s3-x|medium|yes|no|internal
+f9|s3-y|critical|yes|yes|restricted
+f1|iam-role|high|no|yes|public
+f2|kms-key|medium|no|no|confidential
+f4|sg-open|critical|yes|no|public

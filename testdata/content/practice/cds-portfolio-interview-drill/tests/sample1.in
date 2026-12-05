@@ -1,0 +1,8 @@
+7
+adr-001 accepted adr-000 ; 2
+adr-002 superseded ; 2
+adr-003 accepted adr-002 adr-009 ; 0
+adr-004 propozed ; 1
+adr-005 accepted adr-005 adr-002 ; 3
+adr-006 superseded ; 4
+adr-007 accepted ; 1

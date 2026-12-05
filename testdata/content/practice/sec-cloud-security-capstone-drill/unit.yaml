@@ -1,0 +1,9 @@
+slug: sec-cloud-security-capstone-drill
+title: Landing Zone Guardrail Policy Evaluation
+mode: code
+category: Cloud Security
+difficulty: medium
+points: 100
+tags: [landing-zone, guardrails, policy, capstone]
+time_limit_ms: 2000
+memory_limit_mb: 128

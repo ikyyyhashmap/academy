@@ -1,0 +1,6 @@
+FAIL s1 pipe-to-shell
+FAIL s2 privileged-step
+PASS s3
+FAIL s4 unsigned-deploy
+FAIL s5 unpinned-action
+GATE block

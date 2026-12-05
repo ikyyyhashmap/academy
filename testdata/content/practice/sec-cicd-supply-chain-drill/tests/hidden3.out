@@ -1,0 +1,3 @@
+FAIL k privileged-step
+FAIL m undigested-image
+GATE block

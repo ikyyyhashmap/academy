@@ -1,0 +1,36 @@
+budget=21.6
+downtime=17312
+exhausted_at=1584
+remaining=over
+mttr=577.07
+incident 1 start=1563 end=1798 dur=235
+incident 2 start=2341 end=2354 dur=13
+incident 3 start=5562 end=8958 dur=3396
+incident 4 start=10379 end=10563 dur=184
+incident 5 start=10779 end=11081 dur=302
+incident 6 start=11376 end=11581 dur=205
+incident 7 start=11628 end=11917 dur=289
+incident 8 start=13907 end=15112 dur=1205
+incident 9 start=15474 end=16377 dur=903
+incident 10 start=16487 end=17579 dur=1092
+incident 11 start=18291 end=20194 dur=1903
+incident 12 start=20870 end=21308 dur=438
+incident 13 start=23185 end=23572 dur=387
+incident 14 start=23662 end=23716 dur=54
+incident 15 start=23856 end=23871 dur=15
+incident 16 start=24383 end=24904 dur=521
+incident 17 start=25790 end=26205 dur=415
+incident 18 start=27175 end=27761 dur=586
+incident 19 start=28224 end=29153 dur=929
+incident 20 start=29205 end=29213 dur=8
+incident 21 start=30238 end=30467 dur=229
+incident 22 start=32113 end=32903 dur=790
+incident 23 start=33362 end=33434 dur=72
+incident 24 start=33438 end=33668 dur=230
+incident 25 start=34430 end=34455 dur=25
+incident 26 start=34757 end=35663 dur=906
+incident 27 start=36692 end=36733 dur=41
+incident 28 start=38089 end=38894 dur=805
+incident 29 start=39711 end=39767 dur=56
+incident 30 start=41842 end=42920 dur=1078
+dr=fail

@@ -1,0 +1,5 @@
+baseline=mfa,key-rotation
+3
+zeta|aws|mfa=yes|key-rotation=yes
+alpha|gcp|key-rotation=yes
+beta|onprem|extra=yes

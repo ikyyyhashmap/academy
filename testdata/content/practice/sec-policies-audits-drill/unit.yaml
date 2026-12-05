@@ -1,0 +1,9 @@
+slug: sec-policies-audits-drill
+title: Audit Findings Overdue and Exception Tracker
+mode: code
+category: GRC & Privacy
+difficulty: medium
+points: 100
+tags: [audit, findings, exceptions, sla]
+time_limit_ms: 2000
+memory_limit_mb: 128

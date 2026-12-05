@@ -1,0 +1,4 @@
+SCHEDULE x windows T1,T2
+SCHEDULE y windows T3
+COVERED windows 3/4
+WINDOW-USED 20

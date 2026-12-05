@@ -1,0 +1,5 @@
+exceptions=none
+3
+f1|bucket-a|high|yes|no|restricted
+f2|vm-db|critical|no|yes|confidential
+f3|log-group|low|no|no|internal

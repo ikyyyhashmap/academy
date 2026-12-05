@@ -1,0 +1,4 @@
+LATENCY 30
+PATH edge core db
+BOTTLENECK 500
+HOPS 2

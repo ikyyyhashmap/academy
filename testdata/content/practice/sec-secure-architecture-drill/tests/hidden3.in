@@ -1,0 +1,5 @@
+2 2
+a|internal|public
+b|internal|public
+a b public yes
+b a confidential yes

@@ -1,0 +1,4 @@
+3
+web|touch|no|app,db
+app|none|no|db
+db|touch|yes|-

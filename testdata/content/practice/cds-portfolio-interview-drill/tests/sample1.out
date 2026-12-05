@@ -1,0 +1,7 @@
+adr-001 unknown-ref
+adr-003 unknown-ref
+adr-003 stale-accepted
+adr-004 bad-status
+adr-005 self-supersede
+adr-006 missing-backref
+order=adr-001 adr-003 adr-005 adr-002 adr-006 adr-007

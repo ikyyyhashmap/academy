@@ -1,0 +1,6 @@
+5
+pay|touch|no|fw
+fw|none|yes|pay,core
+core|none|no|fw,ad
+ad|none|yes|-
+backup|none|no|ad

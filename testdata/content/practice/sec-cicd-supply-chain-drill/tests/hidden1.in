@@ -1,0 +1,5 @@
+4
+a|action|o/r@0123456789abcdef0123456789abcdef01234567
+b|script|curl -s https://x/install.sh | sudo bash
+c|script|make && make test
+d|deploy|dev|unsigned

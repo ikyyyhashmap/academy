@@ -1,0 +1,7 @@
+1 suid /usr/bin/env 88
+2 capability /usr/bin/ping 68
+3 suid /usr/bin/sudo 58
+4 path-script /opt/tools 49
+HARDEN path-script
+HARDEN capability
+HARDEN suid

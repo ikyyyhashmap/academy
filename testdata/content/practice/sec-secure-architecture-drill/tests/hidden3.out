@@ -1,0 +1,3 @@
+OK a b
+VIOLATION b a over-class,store-escalation
+TOTAL ok 1 violated 1

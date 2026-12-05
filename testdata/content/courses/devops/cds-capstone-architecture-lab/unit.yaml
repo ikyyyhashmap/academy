@@ -1,0 +1,9 @@
+slug: cds-capstone-architecture-lab
+title: "Multi-Region Active/Passive: BGP Preference and Residency Isolation"
+mode: network
+category: Capstone
+difficulty: hard
+points: 200
+tags: [capstone, bgp, multi-region, disaster-recovery, data-residency]
+topology: topology.yaml
+grader: grade.sh

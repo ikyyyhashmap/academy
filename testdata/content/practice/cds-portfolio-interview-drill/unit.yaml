@@ -1,0 +1,9 @@
+slug: cds-portfolio-interview-drill
+title: "Portfolio Defense: ADR Ledger Linter and Supersede Graph Audit"
+mode: code
+category: Capstone
+difficulty: hard
+points: 150
+tags: [capstone, adr, design-review, portfolio, graph-algorithms]
+time_limit_ms: 2000
+memory_limit_mb: 128

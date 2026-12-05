@@ -1,0 +1,4 @@
+baseline=logging,encryption
+2
+prod-a|aws|logging=yes|encryption=yes
+prod-b|gcp|logging=yes
