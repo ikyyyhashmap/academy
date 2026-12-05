@@ -16,7 +16,7 @@ func TestLoadFixtureDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadDirectory failed: %v", err)
 	}
-	if len(b.Roadmaps) != 4 || len(b.Units) != 40 || len(b.Exams) != 7 || len(b.BlogPosts) != 14 {
+	if len(b.Roadmaps) != 4 || len(b.Units) != 433 || len(b.Exams) != 7 || len(b.BlogPosts) != 14 {
 		t.Fatalf("unexpected fixture counts: roadmaps=%d units=%d exams=%d blog=%d",
 			len(b.Roadmaps), len(b.Units), len(b.Exams), len(b.BlogPosts))
 	}
@@ -34,7 +34,7 @@ func TestLoadFixtureDirectory(t *testing.T) {
 		tests  int
 		hidden int
 	}{
-		"dijkstra-routing-table":    {tests: 2, hidden: 1},
+		"dijkstra-routing-table":    {tests: 4, hidden: 3},
 		"cidr-longest-prefix-match": {tests: 3, hidden: 2},
 		"bgp-best-path-selection":   {tests: 4, hidden: 3},
 		"mpls-label-stack-trace":    {tests: 4, hidden: 3},
@@ -76,8 +76,8 @@ func TestLoadFixtureDirectory(t *testing.T) {
 			if u.Templates["python"] == "" {
 				t.Fatal("expected python template to be loaded for dijkstra-routing-table")
 			}
-			if len(u.Tests) != 2 {
-				t.Fatalf("expected 2 tests for dijkstra-routing-table, got %+v", u.Tests)
+			if len(u.Tests) != 4 {
+				t.Fatalf("expected 4 tests for dijkstra-routing-table, got %+v", u.Tests)
 			}
 		}
 	}
