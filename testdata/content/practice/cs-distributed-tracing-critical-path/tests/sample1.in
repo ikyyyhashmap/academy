@@ -1,0 +1,8 @@
+7
+s1 0 gateway 0 230
+s2 s1 auth 5 30
+s3 s1 orders 10 150
+s4 s3 db 15 60
+s5 s3 cache 20 10
+s6 s1 orders 100 40
+s7 s6 db 105 20

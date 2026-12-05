@@ -1,0 +1,6 @@
+5
+2026-02-28T23:59:00Z detect pager
+2026-03-01T00:01:00Z ack oncall
+2026-02-28T23:59:00Z note ic
+2026-03-01T00:10:00Z resolve oncall
+2026-03-01T00:05:00Z mitigate sre

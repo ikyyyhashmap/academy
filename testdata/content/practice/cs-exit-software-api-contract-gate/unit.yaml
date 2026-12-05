@@ -1,0 +1,9 @@
+slug: cs-exit-software-api-contract-gate
+title: "API Contract Exit Gate: Breaking Changes and Coverage"
+mode: code
+category: Programming
+difficulty: medium
+points: 100
+tags: [api-design, openapi, backward-compatibility, release]
+time_limit_ms: 2000
+memory_limit_mb: 128

@@ -1,0 +1,9 @@
+slug: cs-system-design-capacity-estimator
+title: Back-of-Envelope Capacity Plan for a URL Shortener
+mode: code
+category: Platform Architecture
+difficulty: medium
+points: 100
+tags: [system-design, capacity-planning, sharding, caching]
+time_limit_ms: 2000
+memory_limit_mb: 128

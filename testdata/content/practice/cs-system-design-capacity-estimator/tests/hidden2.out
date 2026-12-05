@@ -1,0 +1,9 @@
+WritesPerMonth 500000
+ReadsPerMonth 500000
+WriteQPS 1
+ReadQPS 1
+PeakWriteQPS 2
+PeakReadQPS 2
+StoragePerMonth 50MB
+CacheKeys 10000
+Shards 2

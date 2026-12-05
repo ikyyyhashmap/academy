@@ -1,0 +1,9 @@
+slug: cs-incident-response-timeline-drill
+title: Incident Timeline Builder With MTTA and MTTR
+mode: code
+category: Incident Response
+difficulty: medium
+points: 100
+tags: [incident-response, postmortem, timeline, on-call]
+time_limit_ms: 2000
+memory_limit_mb: 128

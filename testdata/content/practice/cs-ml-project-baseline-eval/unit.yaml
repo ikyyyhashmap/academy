@@ -1,0 +1,9 @@
+slug: cs-ml-project-baseline-eval
+title: Baseline Model Evaluation With Stratified Splits and Leakage Checks
+mode: code
+category: AI/ML & Data
+difficulty: medium
+points: 100
+tags: [machine-learning, evaluation, baseline, data-leakage]
+time_limit_ms: 2000
+memory_limit_mb: 128

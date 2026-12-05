@@ -1,0 +1,7 @@
+6
+c1 write 0 2 5
+c2 read 3 5 5
+c3 write 4 6 7
+c2 read 6 7 5
+c3 read 8 9 7
+c1 read 10 11 7

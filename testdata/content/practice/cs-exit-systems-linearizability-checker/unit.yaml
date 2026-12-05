@@ -1,0 +1,9 @@
+slug: cs-exit-systems-linearizability-checker
+title: "Linearizability Check for a Replicated Register History"
+mode: code
+category: Distributed Systems
+difficulty: hard
+points: 150
+tags: [consistency, linearizability, jepsen, replication]
+time_limit_ms: 3000
+memory_limit_mb: 256

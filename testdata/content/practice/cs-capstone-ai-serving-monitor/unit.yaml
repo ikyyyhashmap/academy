@@ -1,0 +1,9 @@
+slug: cs-capstone-ai-serving-monitor
+title: "Serving Monitor: Drift, Threshold Sweep and Cost Envelope"
+mode: code
+category: Capstone
+difficulty: hard
+points: 150
+tags: [mlops, monitoring, drift, evaluation]
+time_limit_ms: 2000
+memory_limit_mb: 128

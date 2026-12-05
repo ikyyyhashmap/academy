@@ -1,0 +1,6 @@
+5 25 12
+go-basics 15 -
+go-concurrency 20 go-basics
+raft-paper 10 go-concurrency
+distributed-lab 25 raft-paper
+k8s-basics 15 -

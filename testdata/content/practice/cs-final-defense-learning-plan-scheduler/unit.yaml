@@ -1,0 +1,9 @@
+slug: cs-final-defense-learning-plan-scheduler
+title: "Twelve-Month Learning Plan Scheduler With Hour Budget"
+mode: code
+category: Capstone
+difficulty: medium
+points: 100
+tags: [planning, topological-sort, scheduling, learning-plan]
+time_limit_ms: 2000
+memory_limit_mb: 128

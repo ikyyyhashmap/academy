@@ -1,0 +1,7 @@
+6
+validate ident alice_01
+validate ident robert'); DROP TABLE users;--
+encode html <b>hi & "bye"</b>
+encode js alert('x')
+encode url a b/c?d=1
+encode shell it's

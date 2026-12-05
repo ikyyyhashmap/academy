@@ -1,0 +1,9 @@
+8
+validate hex deadBEEF
+validate hex abc
+validate hex zz
+encode sql O'Brien
+encode sql x'; DROP TABLE t; --
+validate ident ' OR 1=1 --
+encode htmlattr q" onmouseover="alert(1)
+encode html <script>alert(1)</script>

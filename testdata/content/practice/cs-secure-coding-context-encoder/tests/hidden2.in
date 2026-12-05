@@ -1,0 +1,6 @@
+5
+encode url /search?q=hello world&lang=en
+encode url ~user_1
+encode html a & b < c
+encode shell $(rm -rf /)
+encode js é

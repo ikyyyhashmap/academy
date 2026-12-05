@@ -1427,6 +1427,8 @@ nodes:
   - Explain Incident Response, On-Call & Postmortems in your own words and trace how it interacts with adjacent layers.
   - Verify Incident Response, On-Call & Postmortems hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-incident-response-timeline-drill
 - id: cs-refactoring-debt
   title: Refactoring, Technical Debt & Legacy Change
   summary: Improve design in small behavior-preserving steps, characterize legacy code with tests, and make technical debt
@@ -1696,6 +1698,8 @@ nodes:
   - Explain Distributed Tracing & Cross-Service Debugging in your own words and trace how it interacts with adjacent layers.
   - Verify Distributed Tracing & Cross-Service Debugging hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-distributed-tracing-critical-path
 - id: cs-threat-modeling
   title: Threat Modeling & Attack Surface Analysis
   summary: Enumerate assets, trust boundaries, entry points, and attacker capabilities, then rank mitigations with STRIDE
@@ -1810,6 +1814,8 @@ nodes:
   - Explain Secure Coding, Input Validation & Least Privilege in your own words and trace how it interacts with adjacent layers.
   - Verify Secure Coding, Input Validation & Least Privilege hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-secure-coding-context-encoder
 - id: cs-ml-math-refresher
   title: 'ML Math Refresher: Vectors, Gradients & Probability'
   summary: 'Refresh the linear algebra, calculus, and probability needed to read ML papers: matrix products, gradients, expectations,
@@ -2002,6 +2008,8 @@ nodes:
   - 'Explain Applied ML Project: Problem to Deployed Baseline in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Applied ML Project: Problem to Deployed Baseline hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-ml-project-baseline-eval
 - id: cs-computer-graphics
   title: 'Computer Graphics: Rasterization, Shading & Ray Tracing'
   summary: Transform geometry through the graphics pipeline, implement lighting and texture mapping, and trace rays to render
@@ -2200,6 +2208,8 @@ nodes:
     layers.
   - Verify System Design Interviews & Architecture Communication hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-system-design-capacity-estimator
 - id: cs-capstone-software
   title: 'Capstone: Full-Stack Software Product'
   summary: Ship a tested, observable, secure application with a documented API, automated CI/CD, and a deployment you can
@@ -2226,6 +2236,8 @@ nodes:
   - 'Explain Capstone: Full-Stack Software Product in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: Full-Stack Software Product hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cs-capstone-software-release-gate
 - id: cs-capstone-systems
   title: 'Capstone: Distributed Systems Service'
   summary: Build a replicated, partitioned service with consensus or a managed equivalent, idempotent retries, queue-based
@@ -2248,6 +2260,8 @@ nodes:
   - 'Explain Capstone: Distributed Systems Service in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: Distributed Systems Service hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cs-capstone-systems-idempotency-ledger
 - id: cs-capstone-ai
   title: 'Capstone: Applied AI/ML System'
   summary: Take a model from data collection through training, evaluation, serving, and monitoring, and document its limitations,
@@ -2268,6 +2282,8 @@ nodes:
   - 'Explain Capstone: Applied AI/ML System in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Capstone: Applied AI/ML System hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cs-capstone-ai-serving-monitor
 - id: cs-exit-software
   title: 'Role Exit: Software Engineer'
   summary: Finish the software capstone, portfolio, and system-design practice with a shippable full-stack product and a clear
@@ -2284,6 +2300,8 @@ nodes:
   best_practices:
   - 'Explain Role Exit: Software Engineer in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: Software Engineer hands-on in a lab or minimal reproducible example and record one common failure mode.'
+  unit_slugs:
+  - cs-exit-software-api-contract-gate
 - id: cs-exit-systems
   title: 'Role Exit: Systems / Infrastructure Engineer'
   summary: Finish the distributed-systems capstone, portfolio, and system-design practice with a replicated service and failure-analysis
@@ -2301,6 +2319,8 @@ nodes:
   - 'Explain Role Exit: Systems / Infrastructure Engineer in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: Systems / Infrastructure Engineer hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cs-exit-systems-linearizability-checker
 - id: cs-exit-ai
   title: 'Role Exit: AI / ML Engineer'
   summary: Finish the applied AI capstone, portfolio, and system-design practice with a trained, evaluated, deployed model
@@ -2317,6 +2337,8 @@ nodes:
   best_practices:
   - 'Explain Role Exit: AI / ML Engineer in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: AI / ML Engineer hands-on in a lab or minimal reproducible example and record one common failure mode.'
+  unit_slugs:
+  - cs-exit-ai-responsible-review-gate
 - id: cs-final-defense
   title: Final Defense & Continuous Learning Plan
   summary: Defend your capstone decisions before a review panel, then set a twelve-month specialization plan with reading,
@@ -2340,3 +2362,5 @@ nodes:
   - Explain Final Defense & Continuous Learning Plan in your own words and trace how it interacts with adjacent layers.
   - Verify Final Defense & Continuous Learning Plan hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-final-defense-learning-plan-scheduler

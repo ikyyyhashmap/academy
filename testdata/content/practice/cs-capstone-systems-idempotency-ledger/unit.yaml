@@ -1,0 +1,9 @@
+slug: cs-capstone-systems-idempotency-ledger
+title: Idempotent Retry Ledger Under Duplicated Deliveries
+mode: code
+category: Capstone
+difficulty: hard
+points: 150
+tags: [idempotency, retries, distributed-systems, queues]
+time_limit_ms: 2000
+memory_limit_mb: 128

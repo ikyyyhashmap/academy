@@ -1,0 +1,9 @@
+WritesPerMonth 1000000000
+ReadsPerMonth 100000000000
+WriteQPS 386
+ReadQPS 38581
+PeakWriteQPS 772
+PeakReadQPS 77162
+StoragePerMonth 500GB
+CacheKeys 2000000
+Shards 4

@@ -1,0 +1,5 @@
+4
+validate ident a
+validate ident 012345678901234567890123456789012
+encode js back\slash's
+encode html plain text

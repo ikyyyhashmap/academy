@@ -1,0 +1,9 @@
+slug: cs-distributed-tracing-critical-path
+title: "Trace Analysis: Service Self-Time and the Critical Path"
+mode: code
+category: Observability
+difficulty: medium
+points: 100
+tags: [tracing, opentelemetry, latency, debugging]
+time_limit_ms: 2000
+memory_limit_mb: 128

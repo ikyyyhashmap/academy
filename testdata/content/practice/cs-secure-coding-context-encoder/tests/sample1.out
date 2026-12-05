@@ -1,0 +1,6 @@
+OK
+REJECT_IDENT
+&lt;b&gt;hi &amp; &quot;bye&quot;&lt;/b&gt;
+'alert(\'x\')'
+a%20b%2Fc%3Fd%3D1
+'it'\''s'

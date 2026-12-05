@@ -1,0 +1,7 @@
+6
+x1 0 edge 0 50
+x2 x1 billing 1 20
+x3 x1 billing 1 20
+x4 x2 fraud 2 10
+x5 x3 fraud 2 10
+x6 0 edge 0 5

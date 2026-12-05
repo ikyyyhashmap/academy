@@ -1,0 +1,9 @@
+3
+GET /users 200
+POST /users 201
+DELETE /users/{id} 204
+4
+GET /users 200
+POST /users 201
+DELETE /users/{id} 200
+GET /users/{id} 404

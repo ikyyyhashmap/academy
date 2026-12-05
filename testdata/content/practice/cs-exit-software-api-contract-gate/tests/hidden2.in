@@ -1,0 +1,6 @@
+1
+GET /a 200
+3
+GET /a 200
+GET /a/x 404
+PUT /b 500

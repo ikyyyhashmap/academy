@@ -1,0 +1,5 @@
+4
+a write 0 1 1
+b read 2 3 2
+c read 3 4 1
+d read 0 1 0

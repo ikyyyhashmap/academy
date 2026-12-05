@@ -1,0 +1,9 @@
+slug: cs-secure-coding-context-encoder
+title: Context-Aware Output Encoding and Allowlist Validation
+mode: code
+category: Security & Compliance
+difficulty: medium
+points: 100
+tags: [secure-coding, xss, injection, input-validation]
+time_limit_ms: 2000
+memory_limit_mb: 128

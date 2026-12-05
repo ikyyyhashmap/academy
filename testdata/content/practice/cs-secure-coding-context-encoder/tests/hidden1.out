@@ -1,0 +1,8 @@
+OK
+REJECT_HEX
+REJECT_HEX
+'O''Brien'
+'x''; DROP TABLE t; --'
+REJECT_IDENT
+q&quot; onmouseover=&quot;alert(1)
+&lt;script&gt;alert(1)&lt;/script&gt;

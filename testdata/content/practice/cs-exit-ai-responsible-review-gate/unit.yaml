@@ -1,0 +1,9 @@
+slug: cs-exit-ai-responsible-review-gate
+title: "Responsible-AI Release Gate: Slice Metrics and Fairness Gaps"
+mode: code
+category: AI/ML & Data
+difficulty: medium
+points: 100
+tags: [responsible-ai, fairness, model-card, release-gate]
+time_limit_ms: 2000
+memory_limit_mb: 128

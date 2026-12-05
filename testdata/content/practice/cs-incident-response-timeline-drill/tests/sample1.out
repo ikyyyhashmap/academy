@@ -1,0 +1,9 @@
+MTTA 900
+MTTR 3300
+EVENTS 6
+2026-03-01T10:05:00Z detect dave
+2026-03-01T10:10:00Z note carol
+2026-03-01T10:15:00Z detect alice
+2026-03-01T10:20:00Z ack erin
+2026-03-01T10:30:00Z mitigate bob
+2026-03-01T11:00:00Z resolve alice

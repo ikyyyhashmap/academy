@@ -1,0 +1,4 @@
+CRITICAL s1 s3 s4
+db 60
+gateway 10
+orders 80

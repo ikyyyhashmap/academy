@@ -1,0 +1,4 @@
+3
+p write 0 1 1
+q write 2 3 2
+r read 1 2 2
