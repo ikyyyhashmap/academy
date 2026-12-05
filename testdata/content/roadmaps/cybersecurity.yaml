@@ -22,6 +22,8 @@ nodes:
   - Explain Cybersecurity Roles, Disciplines & Study Map in your own words and trace how it interacts with adjacent layers.
   - Verify Cybersecurity Roles, Disciplines & Study Map hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-orientation-drill
 - id: sec-ethics-legal
   title: Ethics, Law & Authorized Testing Boundaries
   summary: Separate ethical duty from legal permission by comparing authorization scope and computer-misuse law across jurisdictions,
@@ -40,6 +42,8 @@ nodes:
   - Stop and ask when a target, credential, or dataset is not clearly inside the agreed scope.
   - Treat client data and evidence as confidential by default, including in lab writeups.
   phase: 'Phase 1: Foundations, Ethics & Core IT'
+  unit_slugs:
+  - sec-ethics-legal-drill
 - id: sec-lab-setup
   title: 'Isolated Lab: VMs, Containers & Segmented Networks'
   summary: Build a reproducible lab with hypervisor snapshots, container targets, a host-only segment, and no bridge from
@@ -57,6 +61,8 @@ nodes:
   - Snapshot a clean baseline before every experiment and revert instead of hand-cleaning.
   - Keep attack traffic on an isolated virtual network with explicit egress deny rules.
   phase: 'Phase 1: Foundations, Ethics & Core IT'
+  unit_slugs:
+  - sec-lab-setup-lab
 - id: sec-notes-reporting
   title: Notes, Evidence Handling & Report Writing
   summary: Keep timestamped notes, reproducible command logs, and hashed evidence so lab work becomes auditable reporting
@@ -75,6 +81,8 @@ nodes:
   - Explain Notes, Evidence Handling & Report Writing in your own words and trace how it interacts with adjacent layers.
   - Verify Notes, Evidence Handling & Report Writing hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-notes-reporting-drill
 - id: sec-os-linux
   title: 'Linux Fundamentals: Filesystem, Permissions & Services'
   summary: Operate users, groups, permissions, systemd units, logs, packages, and the process model well enough to harden
@@ -117,6 +125,8 @@ nodes:
     layers.'
   - 'Verify Windows Fundamentals: Registry, Services & Events hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - sec-os-windows-drill
 - id: sec-networking
   title: TCP/IP, Subnetting & Packet Flow
   summary: Read addressing, routing, ARP and neighbor discovery, TCP state, DNS, and NAT from a capture, and explain where
@@ -156,6 +166,8 @@ nodes:
   - Explain Programming & Scripting for Security Work in your own words and trace how it interacts with adjacent layers.
   - Verify Programming & Scripting for Security Work hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-programming-drill
 - id: sec-web-http
   title: Web Architecture, HTTP & the Request Path
   summary: Trace a browser request through DNS, TLS, reverse proxies, application code, and a database, and identify each
@@ -196,6 +208,8 @@ nodes:
   - Explain Databases, SQL & Data Access Patterns in your own words and trace how it interacts with adjacent layers.
   - Verify Databases, SQL & Data Access Patterns hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-databases-sql-access-advisor
 - id: sec-cloud-basics
   title: Cloud Computing & Service Models
   summary: Distinguish IaaS, PaaS, and SaaS, read a virtual network and identity boundary, and know which controls remain
@@ -215,6 +229,8 @@ nodes:
   - Explain Cloud Computing & Service Models in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud Computing & Service Models hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-cloud-basics-service-models
 - id: sec-identity-basics
   title: Identity, Accounts & Directory Services
   summary: Explain authentication versus authorization, account lifecycle, directory structure, and groups, and why identity
@@ -234,6 +250,8 @@ nodes:
   - Explain Identity, Accounts & Directory Services in your own words and trace how it interacts with adjacent layers.
   - Verify Identity, Accounts & Directory Services hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-identity-basics-effective-permissions
 - id: sec-cia-risk
   title: CIA Triad, Risk & Security Objectives
   summary: Express security goals as confidentiality, integrity, and availability trade-offs, then quantify likelihood and
@@ -253,6 +271,8 @@ nodes:
   - Explain CIA Triad, Risk & Security Objectives in your own words and trace how it interacts with adjacent layers.
   - Verify CIA Triad, Risk & Security Objectives hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-cia-risk-drill
 - id: sec-threat-modeling
   title: 'Threat Modeling: Assets, Boundaries & STRIDE'
   summary: Draw data-flow diagrams, mark trust boundaries, enumerate threats with STRIDE, and turn each one into a mitigation,
@@ -272,6 +292,8 @@ nodes:
   - 'Explain Threat Modeling: Assets, Boundaries & STRIDE in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Threat Modeling: Assets, Boundaries & STRIDE hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - sec-threat-modeling-stride
 - id: sec-asset-management
   title: Asset Inventory, CMDB & Configuration Baselines
   summary: Discover and classify hosts, identities, applications, and data; keep an authoritative inventory; and define hardened
@@ -291,6 +313,8 @@ nodes:
   - Explain Asset Inventory, CMDB & Configuration Baselines in your own words and trace how it interacts with adjacent layers.
   - Verify Asset Inventory, CMDB & Configuration Baselines hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-asset-management-cmdb-reconcile
 - id: sec-vuln-management
   title: Vulnerability Management & Exposure Prioritization
   summary: Run discovery and authenticated scanning, prioritize with CVSS, EPSS, and CISA KEV plus business context, and drive
@@ -312,6 +336,8 @@ nodes:
     layers.
   - Verify Vulnerability Management & Exposure Prioritization hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - sec-vuln-management-exposure-triage
 - id: sec-change-management
   title: Change & Configuration Management
   summary: Run normal, standard, and emergency changes with risk assessment, testing, rollback, and post-change verification,
@@ -331,6 +357,8 @@ nodes:
   - Explain Change & Configuration Management in your own words and trace how it interacts with adjacent layers.
   - Verify Change & Configuration Management hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-change-management-cab-gate
 - id: sec-attack-surface
   title: Attack Surface, Adversaries & Kill Chains
   summary: Inventory exposed services, identities, and supply paths, then map how an adversary chains initial access, execution,
@@ -350,6 +378,8 @@ nodes:
   - Explain Attack Surface, Adversaries & Kill Chains in your own words and trace how it interacts with adjacent layers.
   - Verify Attack Surface, Adversaries & Kill Chains hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-attack-surface-killchain
 - id: sec-security-controls
   title: Security Controls & Defense in Depth
   summary: Classify preventive, detective, and corrective controls, layer them so no single failure is fatal, and verify that
@@ -367,6 +397,8 @@ nodes:
   - Prefer controls that produce evidence automatically over controls that require a screenshot.
   - Test the control after deployment; an unverified control is a hypothesis.
   phase: 'Phase 2: Cryptography, Identity & Host Security'
+  unit_slugs:
+  - sec-security-controls-defense-depth
 - id: sec-frameworks-overview
   title: Security Frameworks & Maturity Models
   summary: Compare NIST CSF, CIS Controls, ISO 27001, and SOC 2 by audience and purpose, and choose the smallest set that
@@ -385,6 +417,8 @@ nodes:
   - Explain Security Frameworks & Maturity Models in your own words and trace how it interacts with adjacent layers.
   - Verify Security Frameworks & Maturity Models hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-frameworks-overview-maturity
 - id: sec-crypto-symmetric
   title: 'Symmetric Cryptography: AES, Modes & AEAD'
   summary: Choose block and stream ciphers, understand nonce and IV reuse failures, and prefer authenticated encryption over
@@ -404,6 +438,8 @@ nodes:
   - 'Explain Symmetric Cryptography: AES, Modes & AEAD in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Symmetric Cryptography: AES, Modes & AEAD hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-crypto-symmetric-aead-modes
 - id: sec-crypto-asymmetric
   title: 'Asymmetric Cryptography: RSA, ECC & Key Exchange'
   summary: Explain trapdoor functions, Diffie-Hellman, ECDH and ECDSA, key sizes, and why asymmetric cryptography usually
@@ -422,6 +458,8 @@ nodes:
   - 'Explain Asymmetric Cryptography: RSA, ECC & Key Exchange in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Asymmetric Cryptography: RSA, ECC & Key Exchange hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - sec-crypto-asymmetric-dh-sign
 - id: sec-crypto-hash-mac
   title: Hashes, MACs & Integrity Verification
   summary: Use SHA-2 and SHA-3 for integrity, HMAC for authenticated integrity, and purpose-built password KDFs instead of
@@ -440,6 +478,8 @@ nodes:
   - Explain Hashes, MACs & Integrity Verification in your own words and trace how it interacts with adjacent layers.
   - Verify Hashes, MACs & Integrity Verification hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-crypto-hash-mac-kdf
 - id: sec-pki-tls
   title: PKI, Certificates & TLS Configuration
   summary: Build and validate a certificate chain, handle revocation and name constraints, and configure TLS 1.3 with correct
@@ -482,6 +522,8 @@ nodes:
   - Explain Key Management, HSMs & Secrets Hygiene in your own words and trace how it interacts with adjacent layers.
   - Verify Key Management, HSMs & Secrets Hygiene hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-key-management-rotation-audit
 - id: sec-post-quantum
   title: Post-Quantum Cryptography Awareness
   summary: Understand harvest-now-decrypt-later risk, the NIST ML-KEM, ML-DSA, and SLH-DSA standards, and how hybrid key exchange
@@ -500,6 +542,8 @@ nodes:
   - Explain Post-Quantum Cryptography Awareness in your own words and trace how it interacts with adjacent layers.
   - Verify Post-Quantum Cryptography Awareness hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-post-quantum-hybrid-inventory
 - id: sec-aaa-radius
   title: AAA, RADIUS/TACACS+ & 802.1X NAC
   summary: Centralize authentication and accounting for users and network devices, then enforce port-based access with 802.1X,
@@ -519,6 +563,8 @@ nodes:
   - Explain AAA, RADIUS/TACACS+ & 802.1X NAC in your own words and trace how it interacts with adjacent layers.
   - Verify AAA, RADIUS/TACACS+ & 802.1X NAC hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-aaa-radius-policy
 - id: sec-sso-oidc-saml
   title: SSO, OIDC & SAML
   summary: Trace an authorization-code flow and a SAML assertion, validate issuer, audience, signature, and redirect URI,
@@ -537,6 +583,8 @@ nodes:
   best_practices:
   - Explain SSO, OIDC & SAML in your own words and trace how it interacts with adjacent layers.
   - Verify SSO, OIDC & SAML hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-sso-oidc-saml-validator
 - id: sec-mfa-pam
   title: MFA, Passwordless & Privileged Access Management
   summary: Deploy phishing-resistant factors, vault and broker administrative sessions, and remove standing privilege instead
@@ -556,6 +604,8 @@ nodes:
   - Explain MFA, Passwordless & Privileged Access Management in your own words and trace how it interacts with adjacent layers.
   - Verify MFA, Passwordless & Privileged Access Management hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-mfa-pam-standing-privilege-audit
 - id: sec-zero-trust
   title: Zero Trust Architecture
   summary: Replace implicit network trust with per-request policy evaluation over identity, device posture, and context, and
@@ -575,6 +625,8 @@ nodes:
   - Start with a high-value application and a single policy engine, not a vendor-wide rollout.
   - Log every policy decision with the identity, device, and context used to make it.
   phase: 'Phase 3: Network, Web & Cloud Security'
+  unit_slugs:
+  - sec-zero-trust-policy-decisions
 - id: sec-ad-entra
   title: Active Directory & Entra ID Security
   summary: Understand Kerberos, LDAP, Group Policy, tiered administration, and hybrid identity sync, including the paths attackers
@@ -594,6 +646,8 @@ nodes:
   - Explain Active Directory & Entra ID Security in your own words and trace how it interacts with adjacent layers.
   - Verify Active Directory & Entra ID Security hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-ad-entra-attack-paths
 - id: sec-fw-acl
   title: Firewalls, ACLs & Zone Policy
   summary: Write least-privilege rules with explicit logging, reason about state and asymmetric routing, and design inside,
@@ -634,6 +688,8 @@ nodes:
   - Explain Network Segmentation & Microsegmentation in your own words and trace how it interacts with adjacent layers.
   - Verify Network Segmentation & Microsegmentation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-segmentation-east-west-matrix
 - id: sec-ids-ips
   title: IDS/IPS, Flow Analysis & NDR
   summary: Place sensors where they see meaningful traffic, tune signatures against a known baseline, and use flow and metadata
@@ -652,6 +708,8 @@ nodes:
   best_practices:
   - Explain IDS/IPS, Flow Analysis & NDR in your own words and trace how it interacts with adjacent layers.
   - Verify IDS/IPS, Flow Analysis & NDR hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-ids-ips-flow-triage-ctf
 - id: sec-vpn-ipsec
   title: VPNs, IPsec & Remote Access Security
   summary: Design IKEv2/IPsec and TLS-based remote access with strong algorithms, perfect forward secrecy, certificate or
@@ -671,6 +729,8 @@ nodes:
   - Explain VPNs, IPsec & Remote Access Security in your own words and trace how it interacts with adjacent layers.
   - Verify VPNs, IPsec & Remote Access Security hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-vpn-ipsec-site-to-site-tunnel
 - id: sec-dns-dhcp-security
   title: 'DNS & DHCP Security: Spoofing, Tunneling & DNSSEC'
   summary: Harden the resolution and lease path with DNSSEC validation, encrypted DNS policy, DHCP snooping, and egress filtering
@@ -691,6 +751,8 @@ nodes:
     layers.'
   - 'Verify DNS & DHCP Security: Spoofing, Tunneling & DNSSEC hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - sec-dns-dhcp-security-evaluator
 - id: sec-wireless-security
   title: 'Wireless Security: WPA3, EAP & Rogue APs'
   summary: Configure WPA3-Enterprise with EAP-TLS, server certificate validation, and protected management frames, then hunt
@@ -711,6 +773,8 @@ nodes:
   - 'Explain Wireless Security: WPA3, EAP & Rogue APs in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Wireless Security: WPA3, EAP & Rogue APs hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-wireless-security-eaptls-rogue-ap
 - id: sec-email-security
   title: Email & Collaboration Security
   summary: Deploy SPF, DKIM, and DMARC with alignment and reporting, filter phishing and business-email compromise, and govern
@@ -730,6 +794,8 @@ nodes:
   - Explain Email & Collaboration Security in your own words and trace how it interacts with adjacent layers.
   - Verify Email & Collaboration Security hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-email-security-dmarc-alignment
 - id: sec-ddos
   title: DDoS Defense & Resilience
   summary: Distinguish volumetric, protocol, and application-layer attacks, then combine anycast absorption, rate limits,
@@ -748,6 +814,8 @@ nodes:
   best_practices:
   - Explain DDoS Defense & Resilience in your own words and trace how it interacts with adjacent layers.
   - Verify DDoS Defense & Resilience hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-ddos-syncookies-rtbh
 - id: sec-routing-basics
   title: 'Routing Protocol Foundations: OSPF & BGP'
   summary: Compare static, link-state, and path-vector routing; explain OSPF areas and BGP attributes; and read a routing
@@ -790,6 +858,8 @@ nodes:
     layers.'
   - 'Verify Secure Routing: BGP Hijacks, RPKI & Protocol Auth hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - sec-secure-routing-bgp-hijack-defense
 - id: sec-network-resilience
   title: Routing Resilience & High Availability
   summary: Design redundant paths, fast failure detection, and controlled failover so availability survives link loss, route
@@ -809,6 +879,8 @@ nodes:
   - Explain Routing Resilience & High Availability in your own words and trace how it interacts with adjacent layers.
   - Verify Routing Resilience & High Availability hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-network-resilience-vrrp-bfd-lab
 - id: sec-endpoint-hardening
   title: Endpoint Hardening & Patch Management
   summary: Apply CIS baselines, remove unnecessary services, enforce application control, and run a risk-based patch cycle
@@ -854,6 +926,8 @@ nodes:
   - Explain EDR, Antivirus & Detection Telemetry in your own words and trace how it interacts with adjacent layers.
   - Verify EDR, Antivirus & Detection Telemetry hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-edr-av-process-chain-triage
 - id: sec-win-internals
   title: Windows Internals & Attack Surface
   summary: Follow processes, tokens, handles, services, WMI, and the registry to see how privilege, persistence, and credential
@@ -872,6 +946,8 @@ nodes:
   - Explain Windows Internals & Attack Surface in your own words and trace how it interacts with adjacent layers.
   - Verify Windows Internals & Attack Surface hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-win-internals-persistence-ctf
 - id: sec-linux-internals
   title: Linux Internals & Privilege Boundaries
   summary: Reason about UIDs, capabilities, SUID and SGID bits, sudo policy, namespaces, and mount options, and audit for
@@ -930,6 +1006,8 @@ nodes:
   best_practices:
   - Explain Mobile & BYOD Security in your own words and trace how it interacts with adjacent layers.
   - Verify Mobile & BYOD Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-mobile-security-byod-policy
 - id: sec-owasp-top10
   title: OWASP Top 10 & Web Vulnerability Classes
   summary: Work through broken access control, injection, misconfiguration, and the rest with lab reproductions, then explain
@@ -972,6 +1050,8 @@ nodes:
     layers.
   - Verify Secure SDLC, Security Requirements & Design Review hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - sec-secure-sdlc-design-gate
 - id: sec-sast-dast-sca
   title: SAST, DAST, SCA & Security Testing in CI
   summary: Combine static analysis, dynamic scanning, dependency and secret scanning, and triage findings by exploitability
@@ -991,6 +1071,8 @@ nodes:
   - Explain SAST, DAST, SCA & Security Testing in CI in your own words and trace how it interacts with adjacent layers.
   - Verify SAST, DAST, SCA & Security Testing in CI hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-sast-dast-sca-triage-gate
 - id: sec-api-security
   title: API Security & Schema Governance
   summary: Enforce object-level authorization, schema validation, rate limits, and safe error handling across REST, GraphQL,
@@ -1010,6 +1092,8 @@ nodes:
   - Explain API Security & Schema Governance in your own words and trace how it interacts with adjacent layers.
   - Verify API Security & Schema Governance hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-api-security-authz-schema
 - id: sec-auth-session-security
   title: Authentication, Session & Token Security
   summary: Implement password policy, MFA, secure cookie flags, rotation, revocation, and OAuth/OIDC token validation without
@@ -1050,6 +1134,8 @@ nodes:
   - Explain File Upload, Deserialization & Parser Risks in your own words and trace how it interacts with adjacent layers.
   - Verify File Upload, Deserialization & Parser Risks hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-file-upload-deserialization-pickle
 - id: sec-cloud-native-appsec
   title: Cloud-Native Application Security
   summary: Secure service identity, secrets, admission policy, and runtime behavior in containerized and serverless applications.
@@ -1068,6 +1154,8 @@ nodes:
   - Explain Cloud-Native Application Security in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud-Native Application Security hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-cloud-native-appsec-admission
 - id: sec-data-classification
   title: Data Classification & DLP
   summary: Classify data by sensitivity and regulatory scope, label it, and enforce handling rules with data-loss prevention
@@ -1086,6 +1174,8 @@ nodes:
   best_practices:
   - Explain Data Classification & DLP in your own words and trace how it interacts with adjacent layers.
   - Verify Data Classification & DLP hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-data-classification-dlp
 - id: sec-encryption-at-rest-transit
   title: Encryption at Rest & in Transit
   summary: Choose full-disk, database, object, and field-level encryption deliberately, and prove that keys, backups, and
@@ -1105,6 +1195,8 @@ nodes:
   - Explain Encryption at Rest & in Transit in your own words and trace how it interacts with adjacent layers.
   - Verify Encryption at Rest & in Transit hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-encryption-at-rest-transit-drill
 - id: sec-backup-resilience
   title: Backup, Immutability & Ransomware Resilience
   summary: Design 3-2-1-1-0 backups with offline or immutable copies, test restores on a schedule, and treat backup credentials
@@ -1145,6 +1237,8 @@ nodes:
   - Explain Privacy Engineering, GDPR & Data Retention in your own words and trace how it interacts with adjacent layers.
   - Verify Privacy Engineering, GDPR & Data Retention hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-privacy-gdpr-retention-drill
 - id: sec-ai-security
   title: AI/LLM Application Security & AI Governance
   summary: Threat-model LLM applications against prompt injection, data leakage, tool abuse, and model supply-chain risk,
@@ -1164,6 +1258,8 @@ nodes:
   - Explain AI/LLM Application Security & AI Governance in your own words and trace how it interacts with adjacent layers.
   - Verify AI/LLM Application Security & AI Governance hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-ai-security-toolcall-guard
 - id: sec-cloud-shared-responsibility
   title: Cloud Shared Responsibility & Governance
   summary: Draw the responsibility line for each service model, then map which identity, network, logging, and patching duties
@@ -1183,6 +1279,8 @@ nodes:
   - Explain Cloud Shared Responsibility & Governance in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud Shared Responsibility & Governance hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-cloud-shared-responsibility-matrix
 - id: sec-cloud-iam
   title: 'Cloud IAM: Roles, Policies & Federation'
   summary: Design least-privilege roles, permission boundaries, workload identity, and federation, and hunt for wildcard and
@@ -1201,6 +1299,8 @@ nodes:
   - Eliminate long-lived access keys in favor of short-lived workload identity.
   - Review trust policies and wildcard actions as attack paths, not as convenience.
   phase: 'Phase 3: Network, Web & Cloud Security'
+  unit_slugs:
+  - sec-cloud-iam-policy-eval-drill
 - id: sec-cloud-network-controls
   title: Cloud Network Security Controls
   summary: Combine security groups, network ACLs, private endpoints, egress controls, and inspection VPCs so cloud traffic
@@ -1220,6 +1320,8 @@ nodes:
   - Explain Cloud Network Security Controls in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud Network Security Controls hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-cloud-network-controls-drill
 - id: sec-cspm-cnapp
   title: CSPM, CNAPP & Cloud Posture Management
   summary: Continuously inventory cloud assets, detect misconfiguration and drift, prioritize by reachable risk, and close
@@ -1320,6 +1422,8 @@ nodes:
   best_practices:
   - Explain Risk Assessment & Treatment in your own words and trace how it interacts with adjacent layers.
   - Verify Risk Assessment & Treatment hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-risk-assessment-register-drill
 - id: sec-nist-csf-800-53
   title: NIST CSF & SP 800-53 Control Mapping
   summary: Use CSF functions to organize outcomes and 800-53 controls to specify them, then assess with 800-53A and document
@@ -1339,6 +1443,8 @@ nodes:
   - Explain NIST CSF & SP 800-53 Control Mapping in your own words and trace how it interacts with adjacent layers.
   - Verify NIST CSF & SP 800-53 Control Mapping hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-nist-csf-800-53-crosswalk
 - id: sec-iso27001-soc2
   title: ISO/IEC 27001 & SOC 2
   summary: Build an ISMS with scope, risk treatment, and Annex A controls, and prepare SOC 2 evidence for security, availability,
@@ -1397,6 +1503,8 @@ nodes:
   best_practices:
   - Explain GDPR Compliance Program in your own words and trace how it interacts with adjacent layers.
   - Verify GDPR Compliance Program hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-gdpr-compliance-ropa-breach-drill
 - id: sec-policies-audits
   title: Security Policies, Standards & Audits
   summary: Write policies that map to controls, collect evidence continuously, run internal audits, and manage findings and
@@ -1457,6 +1565,8 @@ nodes:
   - Explain Business Continuity & Disaster Recovery in your own words and trace how it interacts with adjacent layers.
   - Verify Business Continuity & Disaster Recovery hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-business-continuity-rto-rpo-drill
 - id: sec-logging-telemetry
   title: Logging, Telemetry & Time Synchronization
   summary: Collect host, network, identity, and cloud logs with consistent timestamps, protect them from tampering, and retain
@@ -1476,6 +1586,8 @@ nodes:
   - Synchronize clocks and record timezone and source offset in every event.
   - Ship logs off-host promptly and restrict deletion rights on the log platform.
   phase: 'Phase 2: Cryptography, Identity & Host Security'
+  unit_slugs:
+  - sec-logging-telemetry-clock-skew
 - id: sec-siem
   title: SIEM, Correlation & Alert Triage
   summary: Normalize and enrich sources, build correlation rules and dashboards, and run alert triage with clear severity,
@@ -1516,6 +1628,8 @@ nodes:
   - Explain MITRE ATT&CK & Adversary Tradecraft in your own words and trace how it interacts with adjacent layers.
   - Verify MITRE ATT&CK & Adversary Tradecraft hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-mitre-attack-coverage-drill
 - id: sec-detection-engineering
   title: Detection Engineering & Rule Lifecycle
   summary: Write testable detections in Sigma or vendor query languages, version them, measure false positives, and retire
@@ -1577,6 +1691,8 @@ nodes:
   - Explain Threat Intelligence & Indicator Management in your own words and trace how it interacts with adjacent layers.
   - Verify Threat Intelligence & Indicator Management hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-threat-intel-feed-triage
 - id: sec-threat-hunting
   title: Hypothesis-Driven Threat Hunting
   summary: Form hypotheses from ATT&CK gaps and intelligence, hunt with data rather than alerts, and convert confirmed findings
@@ -1616,6 +1732,8 @@ nodes:
   - Publish one page with who declares an incident, who speaks publicly, and who can isolate a system.
   - Keep out-of-band contact details for the team; the identity provider may be the thing that is down.
   phase: 'Phase 3: Network, Web & Cloud Security'
+  unit_slugs:
+  - sec-ir-preparation-playbook-check
 - id: sec-ir-triage-containment
   title: IR Triage, Scoping & Containment
   summary: Confirm the incident, scope affected identities and hosts, preserve evidence, and contain without destroying the
@@ -1679,6 +1797,8 @@ nodes:
   - Explain Evidence, Chain of Custody & Legal Admissibility in your own words and trace how it interacts with adjacent layers.
   - Verify Evidence, Chain of Custody & Legal Admissibility hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-chain-of-custody-ledger
 - id: sec-disk-forensics
   title: Disk & Filesystem Forensics
   summary: Image drives, verify hashes, recover deleted files and artifacts, and build a timeline from filesystem metadata
@@ -1762,6 +1882,8 @@ nodes:
   - Explain Malware Analysis & Reverse Engineering Basics in your own words and trace how it interacts with adjacent layers.
   - Verify Malware Analysis & Reverse Engineering Basics hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-malware-analysis-config-extractor
 - id: sec-vuln-disclosure
   title: Vulnerability Disclosure & Bug Bounty Programs
   summary: Publish a safe-harbor policy, run intake and triage with SLAs, handle duplicates and disputes, and coordinate disclosure
@@ -1781,6 +1903,8 @@ nodes:
   - Explain Vulnerability Disclosure & Bug Bounty Programs in your own words and trace how it interacts with adjacent layers.
   - Verify Vulnerability Disclosure & Bug Bounty Programs hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-vuln-disclosure-triage
 - id: sec-offensive-scoping
   title: Scoping, Rules of Engagement & Legal Authorization
   summary: Write scope, test windows, prohibited actions, emergency contacts, and data-handling terms, and obtain written
@@ -1799,6 +1923,8 @@ nodes:
   - List out-of-scope hosts, third-party services, and destructive techniques explicitly.
   - Define a stop condition and a direct contact who can authorize an exception in writing.
   phase: 'Phase 2: Cryptography, Identity & Host Security'
+  unit_slugs:
+  - sec-offensive-scoping-roe
 - id: sec-recon-osint
   title: Reconnaissance & OSINT
   summary: Map domains, certificates, employees, and exposed services from public sources while staying inside scope and privacy
@@ -1817,6 +1943,8 @@ nodes:
   best_practices:
   - Explain Reconnaissance & OSINT in your own words and trace how it interacts with adjacent layers.
   - Verify Reconnaissance & OSINT hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-recon-osint-ct-scope
 - id: sec-scanning-enumeration
   title: Scanning & Service Enumeration
   summary: Use host discovery, port scanning, and service and version probing to build an accurate target inventory, then
@@ -1836,6 +1964,8 @@ nodes:
   - Explain Scanning & Service Enumeration in your own words and trace how it interacts with adjacent layers.
   - Verify Scanning & Service Enumeration hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-scanning-enumeration-ctf
 - id: sec-exploitation-fundamentals
   title: Exploitation Fundamentals & Controlled Proof
   summary: Understand memory corruption, injection, and logic flaws well enough to prove impact with the least intrusive payload
@@ -2086,6 +2216,8 @@ nodes:
   - Explain OT/ICS Security & the Purdue Model in your own words and trace how it interacts with adjacent layers.
   - Verify OT/ICS Security & the Purdue Model hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-ot-ics-purdue-zones-conduits
 - id: sec-iot-security
   title: IoT & Embedded Device Security
   summary: Inventory devices, change defaults, isolate them on dedicated segments, and plan for unpatchable firmware and weak
@@ -2105,6 +2237,8 @@ nodes:
   - Explain IoT & Embedded Device Security in your own words and trace how it interacts with adjacent layers.
   - Verify IoT & Embedded Device Security hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-iot-security-ctf
 - id: sec-hardware-physical
   title: Hardware & Physical Security
   summary: Cover secure boot, TPM, debug interfaces, media sanitization, and physical access controls on equipment you own
@@ -2123,6 +2257,8 @@ nodes:
   best_practices:
   - Explain Hardware & Physical Security in your own words and trace how it interacts with adjacent layers.
   - Verify Hardware & Physical Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-hardware-physical
 - id: sec-social-engineering
   title: Social Engineering & Security Awareness
   summary: Recognize phishing, vishing, pretexting, and deepfake fraud, and run awareness programs that change behavior without
@@ -2142,6 +2278,8 @@ nodes:
   - Explain Social Engineering & Security Awareness in your own words and trace how it interacts with adjacent layers.
   - Verify Social Engineering & Security Awareness hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-social-engineering-phishing-triage
 - id: sec-secure-architecture
   title: Secure Architecture & Reference Designs
   summary: Design with trust boundaries, least privilege, fail-safe defaults, and recoverability, and document reference patterns
@@ -2184,6 +2322,8 @@ nodes:
   - Explain Security Engineering & Infrastructure Operations in your own words and trace how it interacts with adjacent layers.
   - Verify Security Engineering & Infrastructure Operations hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-security-engineering
 - id: sec-security-metrics
   title: Security Metrics, KPIs & Board Reporting
   summary: Track a small set of outcome metrics such as MTTD, MTTR, patch latency, control coverage, and risk burn-down, and
@@ -2245,6 +2385,8 @@ nodes:
   - Explain Home Lab, CTF Writeups & Portfolio in your own words and trace how it interacts with adjacent layers.
   - Verify Home Lab, CTF Writeups & Portfolio hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-home-lab-portfolio-drill
 - id: sec-grc-capstone
   title: 'GRC Capstone: ISMS for a Small Company'
   summary: Scope an ISMS, assess risk, select controls, write policy, and produce an audit-ready evidence pack against ISO

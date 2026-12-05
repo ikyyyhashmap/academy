@@ -22,6 +22,8 @@ nodes:
   - Explain Computer Science Orientation & Career Map in your own words and trace how it interacts with adjacent layers.
   - Verify Computer Science Orientation & Career Map hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-orientation-drill
 - id: cs-learning-method
   title: Deliberate Practice, Spaced Repetition & Project-Based Learning
   summary: Build a weekly cadence of retrieval practice, small projects, and written retrospectives so each later node produces
@@ -41,6 +43,8 @@ nodes:
     adjacent layers.
   - Verify Deliberate Practice, Spaced Repetition & Project-Based Learning hands-on in a lab or minimal reproducible example
     and record one common failure mode.
+  unit_slugs:
+  - cs-learning-method-drill
 - id: cs-ethics-profession
   title: Computing Ethics, Privacy & Professional Practice
   summary: Apply ethical frameworks to privacy, accessibility, intellectual property, dual-use research, and professional
@@ -59,6 +63,8 @@ nodes:
   - Explain Computing Ethics, Privacy & Professional Practice in your own words and trace how it interacts with adjacent layers.
   - Verify Computing Ethics, Privacy & Professional Practice hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-ethics-profession-drill
 - id: cs-lab-toolchain
   title: Workstation, Editor, Terminal & Debugging Toolchain
   summary: Set up a Linux or WSL workstation with an editor, shell, package manager, and debugger, and learn to read exit
@@ -78,6 +84,8 @@ nodes:
     layers.
   - Verify Workstation, Editor, Terminal & Debugging Toolchain hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-lab-toolchain-drill
 - id: cs-git-workflow
   title: Git, Branching & Collaborative Change Flow
   summary: Model commits, branches, merges, and rebases, then run a pull-request workflow with small commits, reviewable diffs,
@@ -96,6 +104,8 @@ nodes:
   - Never rewrite history that other people have already pulled.
   - Keep secrets and generated artifacts out of the repository; use .gitignore and environment variables.
   phase: 'Phase 1: Programming & Discrete Foundations'
+  unit_slugs:
+  - cs-git-workflow-drill
 - id: cs-python-basics
   title: Python Syntax, Values & the REPL
   summary: Work fluently with numbers, strings, booleans, None, variables, expressions, and the interactive interpreter before
@@ -114,6 +124,8 @@ nodes:
   - Explain Python Syntax, Values & the REPL in your own words and trace how it interacts with adjacent layers.
   - Verify Python Syntax, Values & the REPL hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-python-basics-drill
 - id: cs-control-flow
   title: Control Flow, Iteration & Comprehensions
   summary: Write conditionals, for and while loops, break and continue, and comprehensions, and reason about off-by-one errors
@@ -132,6 +144,8 @@ nodes:
   - Explain Control Flow, Iteration & Comprehensions in your own words and trace how it interacts with adjacent layers.
   - Verify Control Flow, Iteration & Comprehensions hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-control-flow-drill
 - id: cs-functions
   title: Functions, Arguments & Scope
   summary: Design small functions with clear names and contracts, and use default, keyword, variadic, and closure-scoped arguments
@@ -149,6 +163,8 @@ nodes:
   best_practices:
   - Explain Functions, Arguments & Scope in your own words and trace how it interacts with adjacent layers.
   - Verify Functions, Arguments & Scope hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-functions-drill
 - id: cs-data-structures-python
   title: Lists, Tuples, Dicts, Sets & Iteration Protocols
   summary: Choose the right built-in container, use slicing and unpacking, and understand mutability, aliasing, and the iterator
@@ -167,6 +183,8 @@ nodes:
   - Explain Lists, Tuples, Dicts, Sets & Iteration Protocols in your own words and trace how it interacts with adjacent layers.
   - Verify Lists, Tuples, Dicts, Sets & Iteration Protocols hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-data-structures-python-drill
 - id: cs-files-errors
   title: Files, Exceptions & Defensive I/O
   summary: Read and write text and binary files with context managers, handle encoding and paths, and raise or catch exceptions
@@ -185,6 +203,8 @@ nodes:
   - Explain Files, Exceptions & Defensive I/O in your own words and trace how it interacts with adjacent layers.
   - Verify Files, Exceptions & Defensive I/O hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-files-errors-drill
 - id: cs-c-programming
   title: C, Pointers, Memory & Undefined Behavior
   summary: Write and debug C with pointers, arrays, structs, manual allocation, the preprocessor, and a sanitizer, and recognize
@@ -203,6 +223,8 @@ nodes:
   - Explain C, Pointers, Memory & Undefined Behavior in your own words and trace how it interacts with adjacent layers.
   - Verify C, Pointers, Memory & Undefined Behavior hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-c-programming-drill
 - id: cs-modules-env
   title: Modules, Packages & Virtual Environments
   summary: Split code into importable modules and packages, manage dependencies with venv and pip, and keep project environments
@@ -221,6 +243,8 @@ nodes:
   - Explain Modules, Packages & Virtual Environments in your own words and trace how it interacts with adjacent layers.
   - Verify Modules, Packages & Virtual Environments hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-modules-env-drill
 - id: cs-testing-debugging
   title: Unit Testing, Debugging & Failure Diagnosis
   summary: Write focused pytest tests with fixtures and parametrization, reproduce bugs in isolation, and step through code
@@ -239,6 +263,8 @@ nodes:
   - Prefer a deterministic unit test over a flaky integration test for pure logic.
   - Leave a regression test behind every production bug.
   phase: 'Phase 3: Systems, OS & Computer Architecture'
+  unit_slugs:
+  - cs-testing-debugging-drill
 - id: cs-discrete-math
   title: 'Discrete Mathematics: Sets, Relations & Functions'
   summary: Use sets, relations, equivalence classes, partial orders, functions, and modular arithmetic as the vocabulary for
@@ -258,6 +284,8 @@ nodes:
     layers.'
   - 'Verify Discrete Mathematics: Sets, Relations & Functions hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-discrete-math-drill
 - id: cs-logic-proofs
   title: Propositional Logic, Predicates & Proof Techniques
   summary: Translate claims into propositional and first-order logic, then prove them by direct argument, contradiction, contraposition,
@@ -277,6 +305,8 @@ nodes:
     layers.
   - Verify Propositional Logic, Predicates & Proof Techniques hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-logic-proofs-drill
 - id: cs-combinatorics
   title: Counting, Permutations & Recurrences
   summary: Count arrangements and subsets with product, sum, and inclusion-exclusion rules, and solve the recurrences that
@@ -295,6 +325,8 @@ nodes:
   - Explain Counting, Permutations & Recurrences in your own words and trace how it interacts with adjacent layers.
   - Verify Counting, Permutations & Recurrences hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-combinatorics-drill
 - id: cs-probability-stats
   title: Probability, Random Variables & Statistical Inference
   summary: Reason with conditional probability, distributions, expectation, variance, and confidence intervals, and distinguish
@@ -314,6 +346,8 @@ nodes:
     layers.
   - Verify Probability, Random Variables & Statistical Inference hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-probability-stats-drill
 - id: cs-linear-algebra
   title: Vectors, Matrices & Linear Transformations
   summary: Compute with vectors and matrices, interpret dot products, bases, eigenvalues, and projections, and connect them
@@ -332,6 +366,8 @@ nodes:
   - Explain Vectors, Matrices & Linear Transformations in your own words and trace how it interacts with adjacent layers.
   - Verify Vectors, Matrices & Linear Transformations hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-linear-algebra-drill
 - id: cs-calculus-intuition
   title: Derivatives, Integrals & Optimization Intuition
   summary: Understand rates of change, gradients, the chain rule, and convexity well enough to follow gradient descent and
@@ -350,6 +386,8 @@ nodes:
   - Explain Derivatives, Integrals & Optimization Intuition in your own words and trace how it interacts with adjacent layers.
   - Verify Derivatives, Integrals & Optimization Intuition hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-calculus-intuition-drill
 - id: cs-crypto-primitives
   title: 'Cryptographic Primitives: Hashes, MACs & Public Keys'
   summary: Distinguish confidentiality, integrity, and authenticity, and learn how symmetric ciphers, hash functions, MACs,
@@ -369,6 +407,8 @@ nodes:
     layers.'
   - 'Verify Cryptographic Primitives: Hashes, MACs & Public Keys hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-crypto-primitives-drill
 - id: cs-oop
   title: Objects, Encapsulation & Polymorphism
   summary: Model state and behavior with classes, composition, inheritance, and interfaces, and recognize when a plain function
@@ -387,6 +427,8 @@ nodes:
   - Explain Objects, Encapsulation & Polymorphism in your own words and trace how it interacts with adjacent layers.
   - Verify Objects, Encapsulation & Polymorphism hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-oop-drill
 - id: cs-typing-contracts
   title: Static Typing, Generics & Type-Driven Design
   summary: Annotate functions and data with types, use generics and unions, and make illegal states unrepresentable so the
@@ -405,6 +447,8 @@ nodes:
   - Explain Static Typing, Generics & Type-Driven Design in your own words and trace how it interacts with adjacent layers.
   - Verify Static Typing, Generics & Type-Driven Design hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-typing-contracts-drill
 - id: cs-functional-patterns
   title: 'Functional Patterns: Pure Functions, Map/Reduce & Immutability'
   summary: Compose pure transformations with higher-order functions, avoid shared mutable state, and use lazy iterators and
@@ -425,6 +469,8 @@ nodes:
     adjacent layers.'
   - 'Verify Functional Patterns: Pure Functions, Map/Reduce & Immutability hands-on in a lab or minimal reproducible example
     and record one common failure mode.'
+  unit_slugs:
+  - cs-functional-patterns-drill
 - id: cs-concurrency-basics
   title: 'Concurrency Basics: Threads, Async I/O & the GIL'
   summary: Tell concurrency from parallelism, use threads for blocking I/O and asyncio for high-fan-out I/O, and recognize
@@ -465,6 +511,8 @@ nodes:
   - Explain Packaging, Versioning & Dependency Resolution in your own words and trace how it interacts with adjacent layers.
   - Verify Packaging, Versioning & Dependency Resolution hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-packaging-distribution-drill
 - id: cs-code-review
   title: Code Review, Diff Hygiene & Constructive Feedback
   summary: Review for correctness, tests, security, and maintainability, write comments that distinguish blockers from nits,
@@ -484,6 +532,8 @@ nodes:
   - Ask for tests when behavior changes and for a rollback plan when risk is high.
   - Keep pull requests under a few hundred lines where possible.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - cs-code-review-drill
 - id: cs-complexity-analysis
   title: 'Asymptotic Analysis: Time, Space & Amortization'
   summary: Derive Big-O, Big-Theta, and Big-Omega bounds from loops and recurrences, and account for space, constants, and
@@ -503,6 +553,8 @@ nodes:
   - Measure at realistic input sizes when two candidates are within a constant factor.
   - Include allocation and I/O costs, not just comparisons.
   phase: 'Phase 2: Data Structures & Algorithms'
+  unit_slugs:
+  - cs-complexity-analysis-drill
 - id: cs-arrays-strings
   title: Arrays, Strings & Two-Pointer Techniques
   summary: Use contiguous storage, index arithmetic, slicing, and two-pointer or sliding-window scans to solve sequence problems
@@ -522,6 +574,8 @@ nodes:
   - Explain Arrays, Strings & Two-Pointer Techniques in your own words and trace how it interacts with adjacent layers.
   - Verify Arrays, Strings & Two-Pointer Techniques hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-arrays-strings-drill
 - id: cs-linked-structures
   title: Linked Lists, Stacks & Queues
   summary: Implement singly and doubly linked lists, stacks, queues, and deques, and reason about pointer updates, sentinels,
@@ -539,6 +593,8 @@ nodes:
   best_practices:
   - Explain Linked Lists, Stacks & Queues in your own words and trace how it interacts with adjacent layers.
   - Verify Linked Lists, Stacks & Queues hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-linked-structures-drill
 - id: cs-recursion
   title: Recursion, Backtracking & Divide-and-Conquer
   summary: Write base cases and recursive steps confidently, trace call stacks, prune search with backtracking, and split
@@ -557,6 +613,8 @@ nodes:
   - Explain Recursion, Backtracking & Divide-and-Conquer in your own words and trace how it interacts with adjacent layers.
   - Verify Recursion, Backtracking & Divide-and-Conquer hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-recursion-drill
 - id: cs-hashing
   title: Hash Tables, Collisions & Bloom Filters
   summary: Design hash functions, resolve collisions with chaining or open addressing, and analyze load factor, clustering,
@@ -594,6 +652,8 @@ nodes:
   best_practices:
   - Explain Trees, BSTs & Balanced Search in your own words and trace how it interacts with adjacent layers.
   - Verify Trees, BSTs & Balanced Search hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-trees-drill
 - id: cs-union-find-tries
   title: Union-Find, Tries & Amortized Structures
   summary: Implement disjoint-set union with path compression and union by rank, build prefix tries for string and routing
@@ -613,6 +673,8 @@ nodes:
   - Explain Union-Find, Tries & Amortized Structures in your own words and trace how it interacts with adjacent layers.
   - Verify Union-Find, Tries & Amortized Structures hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-union-find-tries-drill
 - id: cs-heaps
   title: Heaps, Priority Queues & Top-K Selection
   summary: Maintain a partial order with binary heaps, implement heapify and sift operations, and use priority queues for
@@ -631,6 +693,8 @@ nodes:
   - Explain Heaps, Priority Queues & Top-K Selection in your own words and trace how it interacts with adjacent layers.
   - Verify Heaps, Priority Queues & Top-K Selection hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-heaps-drill
 - id: cs-graphs
   title: Graph Representations, Traversal & Shortest Paths
   summary: Represent graphs as adjacency lists or matrices, traverse with BFS and DFS, compute shortest paths and minimum
@@ -674,6 +738,8 @@ nodes:
   - Explain Sorting, Binary Search & Selection in your own words and trace how it interacts with adjacent layers.
   - Verify Sorting, Binary Search & Selection hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-sorting-searching-drill
 - id: cs-greedy
   title: Greedy Algorithms & Exchange Arguments
   summary: Prove greedy choices with exchange arguments, recognize interval scheduling and Huffman-style problems, and detect
@@ -693,6 +759,8 @@ nodes:
   - Explain Greedy Algorithms & Exchange Arguments in your own words and trace how it interacts with adjacent layers.
   - Verify Greedy Algorithms & Exchange Arguments hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-greedy-drill
 - id: cs-dynamic-programming
   title: 'Dynamic Programming: Memoization & Tabulation'
   summary: Formulate states, transitions, and base cases, convert recursion to bottom-up tables, and optimize space for knapsack,
@@ -712,6 +780,8 @@ nodes:
   - Prove the base case and the order of evaluation against the recurrence.
   - Add memoization first, then optimize space only after the recurrence is correct.
   phase: 'Phase 3: Systems, OS & Computer Architecture'
+  unit_slugs:
+  - cs-dynamic-programming-drill
 - id: cs-randomized-approximation
   title: Randomized & Approximation Algorithms
   summary: Use random sampling, hashing, and Monte Carlo methods for tractable solutions, and bound approximation ratios when
@@ -731,6 +801,8 @@ nodes:
   - Explain Randomized & Approximation Algorithms in your own words and trace how it interacts with adjacent layers.
   - Verify Randomized & Approximation Algorithms hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-randomized-approximation-drill
 - id: cs-digital-logic
   title: 'Digital Logic: Gates, Boolean Algebra & Sequential Circuits'
   summary: Build combinational circuits from truth tables and Karnaugh maps, then add clocks, flip-flops, registers, and finite-state
@@ -750,6 +822,8 @@ nodes:
     adjacent layers.'
   - 'Verify Digital Logic: Gates, Boolean Algebra & Sequential Circuits hands-on in a lab or minimal reproducible example
     and record one common failure mode.'
+  unit_slugs:
+  - cs-digital-logic-drill
 - id: cs-cpu-datapath
   title: CPU Datapath, Control & the Fetch-Decode-Execute Cycle
   summary: Trace instructions through registers, ALU, memory, and control signals, and see how a simple single-cycle datapath
@@ -769,6 +843,8 @@ nodes:
     layers.
   - Verify CPU Datapath, Control & the Fetch-Decode-Execute Cycle hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-cpu-datapath-drill
 - id: cs-instruction-sets
   title: Instruction Sets, Assembly & Calling Conventions
   summary: Read and write RISC-V or x86-64 assembly, use registers and stack frames, and follow calling conventions, syscall
@@ -787,6 +863,8 @@ nodes:
   - Explain Instruction Sets, Assembly & Calling Conventions in your own words and trace how it interacts with adjacent layers.
   - Verify Instruction Sets, Assembly & Calling Conventions hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-instruction-sets-drill
 - id: cs-pipelining
   title: Pipelining, Hazards & Instruction-Level Parallelism
   summary: Overlap instruction stages, identify data and control hazards, and explain forwarding, stalls, branch prediction,
@@ -806,6 +884,8 @@ nodes:
     layers.
   - Verify Pipelining, Hazards & Instruction-Level Parallelism hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-pipelining-drill
 - id: cs-caches-memory-io
   title: Caches, Memory Hierarchy & I/O
   summary: Explain locality, cache lines, associativity, write policy, and the DRAM/SSD/network hierarchy, plus how interrupts,
@@ -824,6 +904,8 @@ nodes:
   - Lay out hot data contiguously and avoid pointer-chasing in inner loops.
   - Measure the memory hierarchy before blaming the CPU.
   phase: 'Phase 2: Data Structures & Algorithms'
+  unit_slugs:
+  - cs-caches-memory-io-drill
 - id: cs-parallel-gpu
   title: Parallel & GPU Computing
   summary: Reason about SIMT execution, memory coalescing, occupancy, and roofline limits, and parallelize a workload with
@@ -842,6 +924,8 @@ nodes:
   best_practices:
   - Explain Parallel & GPU Computing in your own words and trace how it interacts with adjacent layers.
   - Verify Parallel & GPU Computing hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-parallel-gpu-coalescing
 - id: cs-performance-engineering
   title: Performance Engineering & Profiling
   summary: 'Measure before optimizing: use profilers, benchmarks, and counters to find CPU, memory, I/O, and lock bottlenecks,
@@ -861,6 +945,8 @@ nodes:
   - Explain Performance Engineering & Profiling in your own words and trace how it interacts with adjacent layers.
   - Verify Performance Engineering & Profiling hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-performance-profile-report
 - id: cs-processes-threads
   title: Processes, Threads & CPU Scheduling
   summary: Separate address spaces from execution contexts, trace fork/exec and thread creation, and compare FIFO, round-robin,
@@ -899,6 +985,8 @@ nodes:
   - Hold locks for the shortest possible critical section and never across I/O.
   - Use timeouts and deadlock detection as a backstop, not as the design.
   phase: 'Phase 3: Systems, OS & Computer Architecture'
+  unit_slugs:
+  - cs-synchronization-wait-for-graph
 - id: cs-virtual-memory
   title: Virtual Memory, Paging & Address Translation
   summary: Translate virtual to physical addresses through page tables and TLBs, handle page faults, and reason about copy-on-write,
@@ -938,6 +1026,8 @@ nodes:
   - Explain File Systems, Journaling & Storage Semantics in your own words and trace how it interacts with adjacent layers.
   - Verify File Systems, Journaling & Storage Semantics hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-file-systems-journal-replay
 - id: cs-syscalls-linux
   title: System Calls, Permissions & the Linux ABI
   summary: Trace user-to-kernel transitions, read the syscall table, and reason about file permissions, capabilities, SUID,
@@ -999,6 +1089,8 @@ nodes:
   best_practices:
   - Explain Containers as OS Primitives in your own words and trace how it interacts with adjacent layers.
   - Verify Containers as OS Primitives hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-containers-os-lab
 - id: cs-osi-tcpip
   title: OSI/TCP-IP Layering & Encapsulation
   summary: Follow a request from application payload through TCP or UDP, IP, and link framing, and map each layer's responsibilities
@@ -1017,6 +1109,8 @@ nodes:
   - Explain OSI/TCP-IP Layering & Encapsulation in your own words and trace how it interacts with adjacent layers.
   - Verify OSI/TCP-IP Layering & Encapsulation hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-osi-tcpip-encapsulation-lab
 - id: cs-ip-addressing
   title: IP Addressing, Subnetting & Longest-Prefix Match
   summary: Subnet IPv4 and IPv6 networks, summarize prefixes, and prove how a router chooses the most specific route for a
@@ -1101,6 +1195,8 @@ nodes:
   - Explain HTML, CSS, JavaScript & the Browser Runtime in your own words and trace how it interacts with adjacent layers.
   - Verify HTML, CSS, JavaScript & the Browser Runtime hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-web-frontend-drill
 - id: cs-dns
   title: DNS Resolution, Records & Caching
   summary: Trace recursive and authoritative resolution, read common record types, and reason about TTLs, caching, and failure
@@ -1119,6 +1215,8 @@ nodes:
   - Explain DNS Resolution, Records & Caching in your own words and trace how it interacts with adjacent layers.
   - Verify DNS Resolution, Records & Caching hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-dns-drill
 - id: cs-tls-basics
   title: TLS, Certificates & Secure Transport
   summary: Explain the TLS 1.3 handshake, certificate chains, hostname validation, and forward secrecy, and configure a server
@@ -1138,6 +1236,8 @@ nodes:
   - Explain TLS, Certificates & Secure Transport in your own words and trace how it interacts with adjacent layers.
   - Verify TLS, Certificates & Secure Transport hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-tls-basics-drill
 - id: cs-rpc-middleware
   title: RPC, Serialization & Service Contracts
   summary: Compare REST, gRPC, and message-based integration, design versioned schemas, and handle deadlines, retries, and
@@ -1157,6 +1257,8 @@ nodes:
   - Explain RPC, Serialization & Service Contracts in your own words and trace how it interacts with adjacent layers.
   - Verify RPC, Serialization & Service Contracts hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-rpc-middleware-drill
 - id: cs-relational-modeling
   title: Relational Modeling, Keys & Normalization
   summary: Model entities and relationships as relations, choose primary, foreign, and candidate keys, and normalize to eliminate
@@ -1176,6 +1278,8 @@ nodes:
   - Normalize until the anomalies disappear, then denormalize only with measured evidence.
   - Encode invariants as constraints so bad data cannot be written at all.
   phase: 'Phase 2: Data Structures & Algorithms'
+  unit_slugs:
+  - cs-relational-modeling-drill
 - id: cs-sql
   title: 'SQL: Queries, Joins & Aggregation'
   summary: Write SELECT queries with joins, subqueries, grouping, window functions, and CTEs, and predict result cardinality
@@ -1194,6 +1298,8 @@ nodes:
   - 'Explain SQL: Queries, Joins & Aggregation in your own words and trace how it interacts with adjacent layers.'
   - 'Verify SQL: Queries, Joins & Aggregation hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cs-sql-query-evaluator
 - id: cs-indexes-query-plans
   title: Indexes, Query Plans & Access Paths
   summary: Read EXPLAIN plans, choose B-tree, hash, or covering indexes, and recognize scans, joins, and sorts that dominate
@@ -1235,6 +1341,8 @@ nodes:
   - Keep transactions short and never wait on user input inside one.
   - Test concurrent behavior with real parallel sessions, not sequential calls.
   phase: 'Phase 3: Systems, OS & Computer Architecture'
+  unit_slugs:
+  - cs-transactions-serializability
 - id: cs-replication-scaling
   title: Replication, Failover & Read Scaling
   summary: Compare statement, row, and logical replication, reason about replication lag and failover, and route reads without
@@ -1254,6 +1362,8 @@ nodes:
   - Explain Replication, Failover & Read Scaling in your own words and trace how it interacts with adjacent layers.
   - Verify Replication, Failover & Read Scaling hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-replication-scaling-drill
 - id: cs-nosql-modeling
   title: NoSQL Trade-offs & Access-Pattern Data Modeling
   summary: Compare document, key-value, wide-column, and graph stores, and model data around query access patterns when normalization
@@ -1273,6 +1383,8 @@ nodes:
   - Explain NoSQL Trade-offs & Access-Pattern Data Modeling in your own words and trace how it interacts with adjacent layers.
   - Verify NoSQL Trade-offs & Access-Pattern Data Modeling hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-nosql-modeling-drill
 - id: cs-requirements
   title: Requirements, User Stories & Agile Delivery
   summary: Turn ambiguous goals into testable acceptance criteria, slice work into vertical increments, and run planning,
@@ -1291,6 +1403,8 @@ nodes:
   - Explain Requirements, User Stories & Agile Delivery in your own words and trace how it interacts with adjacent layers.
   - Verify Requirements, User Stories & Agile Delivery hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-requirements-drill
 - id: cs-design-patterns
   title: Design Patterns & Architectural Boundaries
   summary: Apply creational, structural, and behavioral patterns where they reduce coupling, and separate domain logic from
@@ -1310,6 +1424,8 @@ nodes:
   - Explain Design Patterns & Architectural Boundaries in your own words and trace how it interacts with adjacent layers.
   - Verify Design Patterns & Architectural Boundaries hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-design-patterns-drill
 - id: cs-api-design
   title: 'API Design: Resources, Versioning & Contracts'
   summary: Design predictable resource models, error formats, pagination, and versioning, and publish an OpenAPI contract
@@ -1329,6 +1445,8 @@ nodes:
   - Version breaking changes explicitly and never silently change response semantics.
   - Return machine-readable errors with a stable code, message, and correlation ID.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - cs-api-design-drill
 - id: cs-testing-pyramid
   title: 'Testing Pyramid: Unit, Integration & End-to-End'
   summary: Balance fast unit tests with fewer integration and end-to-end tests, isolate external systems with fakes, and keep
@@ -1348,6 +1466,8 @@ nodes:
   - 'Explain Testing Pyramid: Unit, Integration & End-to-End in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Testing Pyramid: Unit, Integration & End-to-End hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cs-testing-pyramid-drill
 - id: cs-ci-cd
   title: CI/CD Pipelines & Release Engineering
   summary: Automate build, test, lint, artifact creation, and staged deployment, and make every pipeline run reproducible
@@ -1368,6 +1488,8 @@ nodes:
   - Explain CI/CD Pipelines & Release Engineering in your own words and trace how it interacts with adjacent layers.
   - Verify CI/CD Pipelines & Release Engineering hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-ci-cd-drill
 - id: cs-deployment-cloud
   title: Deployment, Containers & Cloud Operations
   summary: Package a service, deploy it behind a load balancer, manage configuration and secrets, roll out and roll back,
@@ -1387,6 +1509,8 @@ nodes:
   - Explain Deployment, Containers & Cloud Operations in your own words and trace how it interacts with adjacent layers.
   - Verify Deployment, Containers & Cloud Operations hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-deployment-cloud-lab
 - id: cs-observability
   title: Logging, Metrics, Tracing & Alerting
   summary: Instrument services with structured logs, metrics, and traces, define SLOs and actionable alerts, and debug production
@@ -1448,6 +1572,8 @@ nodes:
   - Explain Refactoring, Technical Debt & Legacy Change in your own words and trace how it interacts with adjacent layers.
   - Verify Refactoring, Technical Debt & Legacy Change hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-refactoring-debt-drill
 - id: cs-syntax-parsing
   title: Lexing, Grammars & Parsing
   summary: Tokenize source text, express syntax with context-free grammars, and build recursive-descent or Pratt parsers that
@@ -1466,6 +1592,8 @@ nodes:
   best_practices:
   - Explain Lexing, Grammars & Parsing in your own words and trace how it interacts with adjacent layers.
   - Verify Lexing, Grammars & Parsing hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cs-syntax-parsing-drill
 - id: cs-asts-interpreters
   title: ASTs, Tree-Walking Interpreters & Evaluation
   summary: Represent programs as typed syntax trees, implement scopes, environments, and control flow, and evaluate a small
@@ -1484,6 +1612,8 @@ nodes:
   - Explain ASTs, Tree-Walking Interpreters & Evaluation in your own words and trace how it interacts with adjacent layers.
   - Verify ASTs, Tree-Walking Interpreters & Evaluation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-asts-lambda-interpreter
 - id: cs-type-systems
   title: Type Systems & Semantic Analysis
   summary: Implement name resolution and type checking, reason about soundness and inference, and use types to reject invalid
@@ -1503,6 +1633,8 @@ nodes:
   - Prefer explicit types at module boundaries and inference inside small functions.
   - Treat type errors as design feedback, not as obstacles to silence.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - cs-type-systems-drill
 - id: cs-code-generation
   title: Code Generation, Bytecode & Optimization
   summary: Lower an AST to bytecode or machine code, manage registers and calling conventions, and apply constant folding,
@@ -1522,6 +1654,8 @@ nodes:
   - Explain Code Generation, Bytecode & Optimization in your own words and trace how it interacts with adjacent layers.
   - Verify Code Generation, Bytecode & Optimization hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-code-generation-drill
 - id: cs-memory-gc-language-design
   title: Memory Management, Garbage Collection & Language Design
   summary: Compare manual memory, reference counting, tracing GC, and ownership, and relate those choices to safety, latency,
@@ -1542,6 +1676,8 @@ nodes:
     layers.
   - Verify Memory Management, Garbage Collection & Language Design hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-memory-gc-language-design
 - id: cs-cap-pacelc
   title: CAP, PACELC & Consistency Trade-offs
   summary: Separate partition tolerance from consistency and availability, then use PACELC to reason about latency trade-offs
@@ -1561,6 +1697,8 @@ nodes:
   - Explain CAP, PACELC & Consistency Trade-offs in your own words and trace how it interacts with adjacent layers.
   - Verify CAP, PACELC & Consistency Trade-offs hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-cap-pacelc
 - id: cs-replication-consistency
   title: Replication Models & Consistency Guarantees
   summary: Compare single-leader, multi-leader, and leaderless replication, and specify linearizable, sequential, causal,
@@ -1579,6 +1717,8 @@ nodes:
   - Explain Replication Models & Consistency Guarantees in your own words and trace how it interacts with adjacent layers.
   - Verify Replication Models & Consistency Guarantees hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-replication-consistency
 - id: cs-partitioning-sharding
   title: Partitioning, Sharding & Rebalancing
   summary: Split data by key or range, avoid hotspots and cross-shard transactions, and rebalance without dropping requests
@@ -1598,6 +1738,8 @@ nodes:
   - Explain Partitioning, Sharding & Rebalancing in your own words and trace how it interacts with adjacent layers.
   - Verify Partitioning, Sharding & Rebalancing hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cs-partitioning-sharding
 - id: cs-consensus
   title: Consensus, Raft & Paxos
   summary: Explain quorums, leader election, log replication, and commit rules, and identify the safety and liveness assumptions
@@ -1639,6 +1781,8 @@ nodes:
   - Explain Queues, Streams & Event-Driven Delivery in your own words and trace how it interacts with adjacent layers.
   - Verify Queues, Streams & Event-Driven Delivery hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-queues-streams
 - id: cs-caching
   title: Caching Strategies, Invalidation & Stampedes
   summary: Place caches at the right layer, choose TTL, write-through, or write-behind policies, and prevent stale reads,
@@ -1679,6 +1823,8 @@ nodes:
   - Explain Idempotency, Retries & Failure Handling in your own words and trace how it interacts with adjacent layers.
   - Verify Idempotency, Retries & Failure Handling hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-idempotency-failures
 - id: cs-distributed-observability
   title: Distributed Tracing & Cross-Service Debugging
   summary: Propagate trace context across services and queues, correlate logs and metrics by trace ID, and diagnose latency
@@ -1719,6 +1865,8 @@ nodes:
   - Explain Threat Modeling & Attack Surface Analysis in your own words and trace how it interacts with adjacent layers.
   - Verify Threat Modeling & Attack Surface Analysis hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-threat-modeling
 - id: cs-authn-authz
   title: Authentication, Authorization & Session Security
   summary: Implement password hashing, MFA, OAuth/OIDC flows, session cookies, and role- or attribute-based authorization
@@ -1738,6 +1886,8 @@ nodes:
   - Explain Authentication, Authorization & Session Security in your own words and trace how it interacts with adjacent layers.
   - Verify Authentication, Authorization & Session Security hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-authn-authz
 - id: cs-crypto-applied
   title: 'Applied Cryptography: Key Management & Protocols'
   summary: Choose vetted algorithms and modes, manage key rotation and storage, and avoid nonce reuse, weak randomness, and
@@ -1757,6 +1907,8 @@ nodes:
   - 'Explain Applied Cryptography: Key Management & Protocols in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Applied Cryptography: Key Management & Protocols hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-crypto-applied
 - id: cs-web-security
   title: 'Web Security: Injection, XSS, CSRF & Access Control'
   summary: Defend against the OWASP Top 10 with parameterized queries, output encoding, CSRF tokens, same-site cookies, and
@@ -1776,6 +1928,8 @@ nodes:
   - Use parameterized queries and context-aware output encoding, never string concatenation.
   - Treat all request data, headers, and file uploads as hostile input.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - cs-web-security
 - id: cs-supply-chain
   title: Software Supply Chain Security
   summary: Pin and verify dependencies, generate SBOMs and provenance, sign artifacts, and gate releases on vulnerability
@@ -1795,6 +1949,8 @@ nodes:
   - Generate an SBOM and verify artifact signatures before deployment.
   - Automate vulnerability scanning, but gate on exploitability and exposure, not raw counts.
   phase: 'Phase 4: Databases, Networks & Distributed Systems'
+  unit_slugs:
+  - cs-supply-chain
 - id: cs-secure-coding
   title: Secure Coding, Input Validation & Least Privilege
   summary: Validate at trust boundaries, encode output for its context, run with minimal privileges, and review code against
@@ -1837,6 +1993,8 @@ nodes:
     layers.'
   - 'Verify ML Math Refresher: Vectors, Gradients & Probability hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-ml-math-refresher-drill
 - id: cs-classical-ml
   title: 'Classical Machine Learning: Regression, Trees & Ensembles'
   summary: Train linear and logistic regression, decision trees, random forests, and gradient boosting, and tune them with
@@ -1857,6 +2015,8 @@ nodes:
     layers.'
   - 'Verify Classical Machine Learning: Regression, Trees & Ensembles hands-on in a lab or minimal reproducible example and
     record one common failure mode.'
+  unit_slugs:
+  - cs-classical-ml-drill
 - id: cs-ml-evaluation
   title: Model Evaluation, Leakage & Error Analysis
   summary: Split data without leakage, choose metrics that match the decision, calibrate probabilities, and inspect confusion
@@ -1875,6 +2035,8 @@ nodes:
   - Choose the metric from the cost of false positives versus false negatives.
   - Report per-slice results and confidence intervals, not only the headline average.
   phase: 'Phase 3: Systems, OS & Computer Architecture'
+  unit_slugs:
+  - cs-ml-leakage-audit
 - id: cs-deep-learning
   title: Neural Networks, Backpropagation & Training
   summary: Build and train feed-forward and convolutional networks, implement backpropagation, and diagnose underfitting,
@@ -1894,6 +2056,8 @@ nodes:
   - Explain Neural Networks, Backpropagation & Training in your own words and trace how it interacts with adjacent layers.
   - Verify Neural Networks, Backpropagation & Training hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-deep-learning-autodiff
 - id: cs-nlp-llms
   title: NLP, Transformers & Large Language Models
   summary: Move from tokenization and embeddings to attention and transformer blocks, then evaluate, prompt, and fine-tune
@@ -1912,6 +2076,8 @@ nodes:
   - Explain NLP, Transformers & Large Language Models in your own words and trace how it interacts with adjacent layers.
   - Verify NLP, Transformers & Large Language Models hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-nlp-hard-attention
 - id: cs-vector-search
   title: Embeddings & Vector Search (ANN, HNSW, Hybrid)
   summary: Represent items as embeddings, choose exact or approximate nearest-neighbor indexes, and combine dense and lexical
@@ -1931,6 +2097,8 @@ nodes:
   - Explain Embeddings & Vector Search (ANN, HNSW, Hybrid) in your own words and trace how it interacts with adjacent layers.
   - Verify Embeddings & Vector Search (ANN, HNSW, Hybrid) hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cs-vector-search
 - id: cs-llm-app-engineering
   title: 'LLM Applications: RAG, Tool Use & Evaluation'
   summary: Build retrieval-augmented generation with tool calling, guardrails, evaluation harnesses, and cost and latency
@@ -1951,6 +2119,8 @@ nodes:
   - 'Explain LLM Applications: RAG, Tool Use & Evaluation in your own words and trace how it interacts with adjacent layers.'
   - 'Verify LLM Applications: RAG, Tool Use & Evaluation hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cs-llm-app-engineering
 - id: cs-mlops
   title: 'MLOps: Pipelines, Serving & Monitoring'
   summary: Version data and models, automate training and evaluation, deploy predictions behind a stable interface, and monitor
@@ -1970,6 +2140,8 @@ nodes:
   - 'Explain MLOps: Pipelines, Serving & Monitoring in your own words and trace how it interacts with adjacent layers.'
   - 'Verify MLOps: Pipelines, Serving & Monitoring hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cs-mlops
 - id: cs-responsible-ai
   title: 'Responsible AI: Fairness, Privacy & Governance'
   summary: Measure bias across groups, apply privacy-preserving techniques, document model limits with model cards, and map
@@ -1989,6 +2161,8 @@ nodes:
   - 'Explain Responsible AI: Fairness, Privacy & Governance in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Responsible AI: Fairness, Privacy & Governance hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cs-responsible-ai-fairness-audit
 - id: cs-ml-project
   title: 'Applied ML Project: Problem to Deployed Baseline'
   summary: Frame a real problem, build a reproducible dataset and baseline, evaluate against a clear metric, and ship a documented,
@@ -2030,6 +2204,8 @@ nodes:
     layers.'
   - 'Verify Computer Graphics: Rasterization, Shading & Ray Tracing hands-on in a lab or minimal reproducible example and
     record one common failure mode.'
+  unit_slugs:
+  - cs-computer-graphics-drill
 - id: cs-hci
   title: Human-Computer Interaction & Usability Evaluation
   summary: Apply interaction design principles, run usability tests and heuristic evaluations, and measure task success, error
@@ -2048,6 +2224,8 @@ nodes:
   - Explain Human-Computer Interaction & Usability Evaluation in your own words and trace how it interacts with adjacent layers.
   - Verify Human-Computer Interaction & Usability Evaluation hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cs-hci
 - id: cs-embedded-systems
   title: Embedded Systems & Real-Time Constraints
   summary: Program microcontrollers with interrupts, timers, and peripherals, and reason about memory limits, power, and real-time
@@ -2067,6 +2245,8 @@ nodes:
   - Explain Embedded Systems & Real-Time Constraints in your own words and trace how it interacts with adjacent layers.
   - Verify Embedded Systems & Real-Time Constraints hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-embedded-rta-scheduling
 - id: cs-data-engineering
   title: 'Data Engineering: Ingestion, Warehouses & Orchestration'
   summary: Build batch and streaming pipelines into a warehouse or lakehouse, enforce schemas and quality checks, and schedule
@@ -2087,6 +2267,8 @@ nodes:
     layers.'
   - 'Verify Data Engineering: Ingestion, Warehouses & Orchestration hands-on in a lab or minimal reproducible example and
     record one common failure mode.'
+  unit_slugs:
+  - cs-data-engineering
 - id: cs-theory-of-computation
   title: 'Theory of Computation: Automata, Decidability & Complexity'
   summary: Relate regular languages, context-free grammars, and Turing machines to decidability, then separate those limits
@@ -2107,6 +2289,8 @@ nodes:
     adjacent layers.'
   - 'Verify Theory of Computation: Automata, Decidability & Complexity hands-on in a lab or minimal reproducible example and
     record one common failure mode.'
+  unit_slugs:
+  - cs-theory-of-computation-drill
 - id: cs-np-completeness
   title: NP-Completeness, Reductions & Intractability
   summary: Prove problems NP-complete by reduction, distinguish decidability from complexity, and choose exact, heuristic,
@@ -2126,6 +2310,8 @@ nodes:
   - Explain NP-Completeness, Reductions & Intractability in your own words and trace how it interacts with adjacent layers.
   - Verify NP-Completeness, Reductions & Intractability hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-np-sat-dpll-solver
 - id: cs-compilers-advanced
   title: 'Advanced Compilers: SSA, Dataflow & Optimization Passes'
   summary: Convert to SSA form, run dataflow analyses, and implement loop and interprocedural optimizations while preserving
@@ -2147,6 +2333,8 @@ nodes:
     layers.'
   - 'Verify Advanced Compilers: SSA, Dataflow & Optimization Passes hands-on in a lab or minimal reproducible example and
     record one common failure mode.'
+  unit_slugs:
+  - cs-compilers-advanced
 - id: cs-portfolio
   title: 'Portfolio: Project Narratives & Technical Writing'
   summary: Package three projects with problem statements, architecture diagrams, benchmarks, and honest trade-offs, and write
@@ -2167,6 +2355,8 @@ nodes:
     layers.'
   - 'Verify Portfolio: Project Narratives & Technical Writing hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cs-portfolio
 - id: cs-open-source
   title: Open Source Contribution & Maintainership
   summary: Find a project that matches your skills, read contribution guides, land small reviewed patches, and practice issue
@@ -2186,6 +2376,8 @@ nodes:
   - Explain Open Source Contribution & Maintainership in your own words and trace how it interacts with adjacent layers.
   - Verify Open Source Contribution & Maintainership hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cs-open-source
 - id: cs-system-design-interviews
   title: System Design Interviews & Architecture Communication
   summary: Drive a design interview from requirements to capacity estimates, API, data model, and failure analysis, and defend

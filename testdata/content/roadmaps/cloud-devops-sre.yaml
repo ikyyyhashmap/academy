@@ -22,6 +22,8 @@ nodes:
   - Explain Cloud, DevOps & SRE Career Map in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud, DevOps & SRE Career Map hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-orientation-drill
 - id: cds-lab-setup
   title: 'Lab: Virtual Machines, kind/k3d & Cloud Sandbox'
   summary: After Linux fundamentals, stand up local virtual machines, a kind or k3d cluster, and a budget-guarded cloud sandbox
@@ -40,6 +42,8 @@ nodes:
   - 'Explain Lab: Virtual Machines, kind/k3d & Cloud Sandbox in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Lab: Virtual Machines, kind/k3d & Cloud Sandbox hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - cds-lab-setup-budget-guard
 - id: cds-linux-fundamentals
   title: Linux & Unix Fundamentals
   summary: Work comfortably in the filesystem hierarchy, manage users and packages, read logs, and navigate a headless server
@@ -57,6 +61,8 @@ nodes:
   best_practices:
   - Explain Linux & Unix Fundamentals in your own words and trace how it interacts with adjacent layers.
   - Verify Linux & Unix Fundamentals hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-linux-fundamentals-lab
 - id: cds-git-collaboration
   title: Git, Review & Collaboration
   summary: Branch, rebase, review, and recover work in Git, then apply commit conventions and pull-request hygiene that keep
@@ -74,6 +80,8 @@ nodes:
   best_practices:
   - Explain Git, Review & Collaboration in your own words and trace how it interacts with adjacent layers.
   - Verify Git, Review & Collaboration hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-git-collaboration-drill
 - id: cds-networking-basics
   title: TCP/IP, Ports, DNS & HTTP
   summary: Trace a request from name resolution through TCP handshake, TLS, and HTTP semantics, and explain what each layer
@@ -91,6 +99,8 @@ nodes:
   best_practices:
   - Explain TCP/IP, Ports, DNS & HTTP in your own words and trace how it interacts with adjacent layers.
   - Verify TCP/IP, Ports, DNS & HTTP hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-networking-basics-lab
 - id: cds-shell-scripting
   title: Bash for Operators
   summary: Write safe, idempotent shell scripts with strict mode, argument parsing, traps, and meaningful exit codes instead
@@ -108,6 +118,8 @@ nodes:
   best_practices:
   - Explain Bash for Operators in your own words and trace how it interacts with adjacent layers.
   - Verify Bash for Operators hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-shell-scripting-lint
 - id: cds-linux-permissions
   title: Users, Permissions, ACLs & Capabilities
   summary: Reason about ownership, modes, umask, ACLs, setuid bits, and Linux capabilities, then audit privilege escalation
@@ -168,6 +180,8 @@ nodes:
   - Explain Disks, LVM, Filesystems & Mounts in your own words and trace how it interacts with adjacent layers.
   - Verify Disks, LVM, Filesystems & Mounts hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-linux-storage-allocator
 - id: cds-linux-networking-tools
   title: Linux Networking, SSH & Host Firewall
   summary: Use ip, ss, tcpdump, and conntrack to prove where traffic stops, then harden SSH, configure a host firewall, and
@@ -256,6 +270,8 @@ nodes:
   - Explain Virtualization, KVM & Cloud Instances in your own words and trace how it interacts with adjacent layers.
   - Verify Virtualization, KVM & Cloud Instances hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-virtualization-placement
 - id: cds-python-operators
   title: Python for Operators
   summary: Use the standard library, virtual environments, typed function signatures, and structured error handling to automate
@@ -273,6 +289,8 @@ nodes:
   best_practices:
   - Explain Python for Operators in your own words and trace how it interacts with adjacent layers.
   - Verify Python for Operators hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-python-operators-drill
 - id: cds-container-fundamentals
   title: Namespaces, cgroups & Container Isolation
   summary: Build a container by hand from namespaces, cgroups, pivot_root, and capabilities, then explain exactly what Docker
@@ -293,6 +311,8 @@ nodes:
   - Explain Namespaces, cgroups & Container Isolation in your own words and trace how it interacts with adjacent layers.
   - Verify Namespaces, cgroups & Container Isolation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-container-fundamentals-drill
 - id: cds-go-operators
   title: Go Basics for Platform Tooling
   summary: Read and extend small Go programs with modules, structs, interfaces, goroutines, and context cancellation, then
@@ -311,6 +331,8 @@ nodes:
   - Explain Go Basics for Platform Tooling in your own words and trace how it interacts with adjacent layers.
   - Verify Go Basics for Platform Tooling hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-go-operators-drill
 - id: cds-apis-json-yaml
   title: REST APIs, JSON & YAML
   summary: Consume and design HTTP APIs with correct methods, status codes, idempotency, and pagination, and validate JSON
@@ -329,6 +351,8 @@ nodes:
   best_practices:
   - Explain REST APIs, JSON & YAML in your own words and trace how it interacts with adjacent layers.
   - Verify REST APIs, JSON & YAML hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-apis-json-yaml-drill
 - id: cds-testing-automation
   title: Testing & Automation Discipline
   summary: Separate unit, integration, and end-to-end tests, use fixtures and fakes, and make a test suite fast and deterministic
@@ -348,6 +372,8 @@ nodes:
   - Explain Testing & Automation Discipline in your own words and trace how it interacts with adjacent layers.
   - Verify Testing & Automation Discipline hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-testing-automation-drill
 - id: cds-vpc-subnets
   title: VPC/VNet Design, Subnets & Endpoints
   summary: Plan a non-overlapping address space, split public and private subnets across availability zones, and reach managed
@@ -366,6 +392,8 @@ nodes:
   - Keep workloads in private subnets and expose only load balancers or gateways.
   - Spread subnets across at least three availability zones from day one.
   phase: 'Phase 2: Containers, GitOps & CI/CD'
+  unit_slugs:
+  - cds-vpc-subnets-drill
 - id: cds-cloud-routing-nat
   title: Cloud Route Tables, NAT & Private Egress
   summary: Read route-table precedence, send private-subnet egress through NAT gateways or NAT instances, and recognize asymmetric
@@ -384,6 +412,8 @@ nodes:
   - Keep a explicit local route and document every propagated or static route.
   - Prefer VPC endpoints over NAT for high-volume traffic to managed services.
   phase: 'Phase 2: Containers, GitOps & CI/CD'
+  unit_slugs:
+  - cds-cloud-routing-nat-drill
 - id: cds-cloud-dns
   title: Cloud DNS, Zones & Split Horizon
   summary: Delegate a domain, separate public and private hosted zones, and control resolution behavior with TTLs, routing
@@ -403,6 +433,8 @@ nodes:
   - Explain Cloud DNS, Zones & Split Horizon in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud DNS, Zones & Split Horizon hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cloud-dns-drill
 - id: cds-load-balancing
   title: Load Balancing, Health Checks & TLS Offload
   summary: Choose L4 versus L7 load balancers, design health checks that detect real failure, and terminate or pass through
@@ -422,6 +454,8 @@ nodes:
   - Explain Load Balancing, Health Checks & TLS Offload in your own words and trace how it interacts with adjacent layers.
   - Verify Load Balancing, Health Checks & TLS Offload hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-load-balancing-drill
 - id: cds-cloud-firewalls
   title: Security Groups, NACLs & Default Deny
   summary: Write stateful security-group rules and stateless subnet ACLs, log denied flows, and keep a default-deny posture
@@ -441,6 +475,8 @@ nodes:
   - Explain Security Groups, NACLs & Default Deny in your own words and trace how it interacts with adjacent layers.
   - Verify Security Groups, NACLs & Default Deny hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cloud-firewalls-drill
 - id: cds-hybrid-connectivity
   title: 'Hybrid Connectivity: VPN, Interconnect & BGP'
   summary: Connect on-premises networks to a cloud VPC with redundant IPsec VPN or dedicated circuits, exchange routes over
@@ -500,6 +536,8 @@ nodes:
   - Keep build tools out of the runtime stage and copy only the artifact.
   - Never bake secrets into layers; they remain recoverable from image history.
   phase: 'Phase 2: Containers, GitOps & CI/CD'
+  unit_slugs:
+  - cds-container-images-drill
 - id: cds-registries
   title: OCI Registries, Tagging & Retention
   summary: Push and pull OCI artifacts, authenticate workloads without long-lived passwords, enforce immutable tags, and set
@@ -568,6 +606,8 @@ nodes:
   - Explain Kubernetes Architecture & Reconciliation in your own words and trace how it interacts with adjacent layers.
   - Verify Kubernetes Architecture & Reconciliation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-k8s-architecture-drill
 - id: cds-k8s-workloads
   title: Pods, Deployments, StatefulSets & Jobs
   summary: Choose the right workload controller, configure probes and resource requests, and perform a rolling update that
@@ -839,6 +879,8 @@ nodes:
   - 'Explain Cloud Compute: Instances, Images & Spot in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Cloud Compute: Instances, Images & Spot hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cds-cloud-compute-drill
 - id: cds-serverless-events
   title: Serverless, Queues & Event-Driven Design
   summary: Choose functions, queues, topics, and event buses for asynchronous work, then handle retries, dead-letter queues,
@@ -897,6 +939,8 @@ nodes:
   - Explain Cloud Identity, Tenants & Federation in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud Identity, Tenants & Federation hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cloud-identity-drill
 - id: cds-cloud-databases
   title: Managed Databases & Data Services
   summary: Run a managed relational database with backups, read replicas, and failover, and know when a key-value, document,
@@ -937,6 +981,8 @@ nodes:
   - Prefer workload identity federation over exported access keys.
   - Review unused permissions and last-accessed data on a fixed schedule.
   phase: 'Phase 2: Containers, GitOps & CI/CD'
+  unit_slugs:
+  - cds-iam-least-privilege-drill
 - id: cds-cloud-governance
   title: Multi-Account Governance & Landing Zones
   summary: Separate accounts or subscriptions by environment and ownership, enforce guardrails with organizations, SCPs, and
@@ -1021,6 +1067,8 @@ nodes:
   - Explain Infrastructure as Code Principles in your own words and trace how it interacts with adjacent layers.
   - Verify Infrastructure as Code Principles hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-iac-concepts-drill
 - id: cds-terraform-fundamentals
   title: 'Terraform: HCL, Providers & Plan/Apply'
   summary: Write HCL with providers, resources, variables, locals, and outputs, then read a plan critically before applying
@@ -1039,6 +1087,8 @@ nodes:
   - 'Explain Terraform: HCL, Providers & Plan/Apply in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Terraform: HCL, Providers & Plan/Apply hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cds-terraform-fundamentals-lab
 - id: cds-terraform-state
   title: Terraform State, Locking & Imports
   summary: Move state to an encrypted remote backend with locking, split it along blast-radius boundaries, and import or move
@@ -1099,6 +1149,8 @@ nodes:
   - 'Explain Ansible: Inventory, Playbooks & Roles in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Ansible: Inventory, Playbooks & Roles hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cds-ansible-inventory-lab
 - id: cds-config-drift
   title: Configuration Drift & Reconciliation
   summary: Detect drift with refreshed plans and check-mode runs, distinguish intentional hotfixes from unaudited change,
@@ -1161,6 +1213,8 @@ nodes:
   - Keep cluster credentials out of Git and bootstrap the reconciler with workload identity.
   - Alert on reconciliation failures and out-of-sync duration, not just sync status.
   phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  unit_slugs:
+  - cds-gitops-drill
 - id: cds-ci-pipelines
   title: 'CI Pipelines: Build, Test & Cache'
   summary: Design a pipeline with fast feedback stages, dependency caching, matrix builds, and artifact handoff, and keep
@@ -1180,6 +1234,8 @@ nodes:
   - 'Explain CI Pipelines: Build, Test & Cache in your own words and trace how it interacts with adjacent layers.'
   - 'Verify CI Pipelines: Build, Test & Cache hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cds-ci-pipelines-drill
 - id: cds-build-artifacts
   title: Artifact Management & Reproducible Builds
   summary: Produce immutable versioned artifacts with attached metadata, promote the same digest across environments, and
@@ -1200,6 +1256,8 @@ nodes:
   - Explain Artifact Management & Reproducible Builds in your own words and trace how it interacts with adjacent layers.
   - Verify Artifact Management & Reproducible Builds hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-build-artifacts-drill
 - id: cds-supply-chain-security
   title: 'Supply Chain: SBOM, Provenance & Signing'
   summary: Generate an SBOM per build, scan dependencies and images for known CVEs, record SLSA provenance, sign with Sigstore,
@@ -1219,6 +1277,8 @@ nodes:
   - 'Explain Supply Chain: SBOM, Provenance & Signing in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Supply Chain: SBOM, Provenance & Signing hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - cds-supply-chain-security-drill
 - id: cds-cd-deployment
   title: Continuous Deployment & Environments
   summary: Promote verified artifacts through dev, staging, and production with explicit approvals, environment-scoped credentials,
@@ -1342,6 +1402,8 @@ nodes:
   - Explain Structured Logging & Log Pipelines in your own words and trace how it interacts with adjacent layers.
   - Verify Structured Logging & Log Pipelines hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-logging-pipeline-drill
 - id: cds-tracing-otel
   title: Distributed Tracing & OpenTelemetry
   summary: Propagate trace context across services, add spans around meaningful work, and sample enough traffic to explain
@@ -1361,6 +1423,8 @@ nodes:
   - Explain Distributed Tracing & OpenTelemetry in your own words and trace how it interacts with adjacent layers.
   - Verify Distributed Tracing & OpenTelemetry hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-tracing-otel-drill
 - id: cds-dashboards-grafana
   title: Dashboards & the Four Golden Signals
   summary: Build dashboards that answer latency, traffic, errors, and saturation at a glance, with variables and drilldowns
@@ -1380,6 +1444,8 @@ nodes:
   - Explain Dashboards & the Four Golden Signals in your own words and trace how it interacts with adjacent layers.
   - Verify Dashboards & the Four Golden Signals hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-dashboards-grafana-drill
 - id: cds-alerting
   title: Alert Design, Routing & Runbooks
   summary: Alert on user-visible symptoms with actionable thresholds, route by severity and ownership, and attach a runbook
@@ -1464,6 +1530,8 @@ nodes:
   - Explain Failure Domains & Blast Radius in your own words and trace how it interacts with adjacent layers.
   - Verify Failure Domains & Blast Radius hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-failure-domains-drill
 - id: cds-redundancy-ha
   title: Redundancy, Quorum & Failover
   summary: Choose active/active or active/passive per tier, avoid split-brain with quorum and fencing, and prove failover
@@ -1482,6 +1550,8 @@ nodes:
   best_practices:
   - Explain Redundancy, Quorum & Failover in your own words and trace how it interacts with adjacent layers.
   - Verify Redundancy, Quorum & Failover hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-redundancy-ha-drill
 - id: cds-backup-restore
   title: Backups, Snapshots & Restore Drills
   summary: Define RPO and RTO per data class, keep encrypted immutable copies off the primary failure domain, and time a real
@@ -1528,6 +1598,8 @@ nodes:
   - Keep DNS, identity, and secrets recovery inside the DR plan, not as an afterthought.
   - Test failback as rigorously as failover; half-migrated state causes most damage.
   phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  unit_slugs:
+  - cds-disaster-recovery-drill
 - id: cds-chaos-engineering
   title: Chaos Engineering & Game Days
   summary: Run hypothesis-driven experiments with a defined steady state, limited blast radius, and abort conditions, and
@@ -1546,6 +1618,8 @@ nodes:
   best_practices:
   - Explain Chaos Engineering & Game Days in your own words and trace how it interacts with adjacent layers.
   - Verify Chaos Engineering & Game Days hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-chaos-engineering-drill
 - id: cds-incident-command
   title: Incident Command & Communications
   summary: Assign incident commander, operations, and communications roles, declare severity early, and update stakeholders
@@ -1712,6 +1786,8 @@ nodes:
   best_practices:
   - Explain Secrets Management & Rotation in your own words and trace how it interacts with adjacent layers.
   - Verify Secrets Management & Rotation hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-secrets-management-drill
 - id: cds-admission-control
   title: Admission Control & Policy Enforcement
   summary: Block non-compliant workloads at admission with Kyverno, Gatekeeper, or Pod Security Admission, and test failure
@@ -1753,6 +1829,8 @@ nodes:
   - Explain CIS Benchmarks & Host Hardening in your own words and trace how it interacts with adjacent layers.
   - Verify CIS Benchmarks & Host Hardening hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cis-benchmarks-drill
 - id: cds-audit-compliance
   title: Audit Logging & Compliance as Code
   summary: Enable control-plane and cloud audit logs with tamper-resistant retention, map controls to ISO 27001, SOC 2, or
@@ -1793,6 +1871,8 @@ nodes:
   - Explain Rightsizing Compute & Commitments in your own words and trace how it interacts with adjacent layers.
   - Verify Rightsizing Compute & Commitments hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-rightsizing-drill
 - id: cds-storage-classes
   title: Storage Tiers, IOPS & Lifecycle
   summary: Match storage class and tier to access frequency and latency, apply lifecycle transitions and expiration, and watch
@@ -1813,6 +1893,8 @@ nodes:
   - Explain Storage Tiers, IOPS & Lifecycle in your own words and trace how it interacts with adjacent layers.
   - Verify Storage Tiers, IOPS & Lifecycle hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-storage-classes-drill
 - id: cds-network-egress
   title: Network Egress & Data Transfer Cost
   summary: Trace where bytes leave the VPC or region, replace avoidable egress with private endpoints, peering, or caching,
@@ -1833,6 +1915,8 @@ nodes:
   - Explain Network Egress & Data Transfer Cost in your own words and trace how it interacts with adjacent layers.
   - Verify Network Egress & Data Transfer Cost hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-network-egress-lab
 - id: cds-finops
   title: 'FinOps: Allocation, Budgets & Unit Economics'
   summary: Allocate spend by team and service with tags and labels, forecast with budgets and anomaly alerts, and report cost
@@ -1958,6 +2042,8 @@ nodes:
     layers.'
   - 'Verify Certification Map: AWS, Azure, GCP, CKA & Terraform hands-on in a lab or minimal reproducible example and record
     one common failure mode.'
+  unit_slugs:
+  - cds-certifications-drill
 - id: cds-portfolio-interview
   title: 'Final Defense: Portfolio, Design Reviews & Interviews'
   summary: Package capstone repositories, architecture decision records, and postmortems into a portfolio, and rehearse trade-off
