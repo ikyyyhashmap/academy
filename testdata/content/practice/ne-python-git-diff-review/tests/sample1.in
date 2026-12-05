@@ -1,0 +1,15 @@
+diff --git a/rtr1/interfaces.conf b/rtr1/interfaces.conf
+--- a/rtr1/interfaces.conf
++++ b/rtr1/interfaces.conf
+@@ -1,4 +1,5 @@
+ interface eth0
+- ip address 10.20.0.1/24
++ ip address 10.20.0.2/24
+  no shutdown
++ mtu 1500
+diff --git a/rtr1/snmp.conf b/rtr1/snmp.conf
+--- /dev/null
++++ b/rtr1/snmp.conf
+@@ -0,0 +1,2 @@
++snmp community public
++snmp location dc1

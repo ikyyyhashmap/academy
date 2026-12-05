@@ -1,0 +1,9 @@
+slug: cds-k8s-scheduling-pod-placer
+title: Scheduler Filter and Score Pod Placer
+mode: code
+category: Kubernetes
+difficulty: medium
+points: 100
+tags: [scheduler, affinity, taints, topology]
+time_limit_ms: 2000
+memory_limit_mb: 128

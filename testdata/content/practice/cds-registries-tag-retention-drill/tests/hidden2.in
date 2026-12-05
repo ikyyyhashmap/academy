@@ -1,0 +1,8 @@
+6 3
+r sha256:10 t1 0
+r sha256:11 t2 0
+r sha nothing 0
+r sha256:12 t3 0
+r sha256:10 t4 1
+r sha256:13 t5 0
+r sha256:14 t6 0

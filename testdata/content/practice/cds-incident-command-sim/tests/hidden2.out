@@ -1,0 +1,9 @@
+time_to_ic 5
+time_to_mitigation MISSING
+severity 3
+updates 2
+max_gap 30
+violations 3
+- role_conflict ana at 1015
+- cadence_gap at 1030 gap 30
+- cadence_gap at 1060 gap 30

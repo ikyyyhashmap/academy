@@ -1,0 +1,6 @@
+1
+img kind=* image=*.internal/*,rule=tag=dev
+mode Enforce
+Pod a docker.io/x/y tag=dev
+Pod b files.internal/z tag=dev
+Pod c files.internal/z tag=prod

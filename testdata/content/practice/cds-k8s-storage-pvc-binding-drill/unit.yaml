@@ -1,0 +1,9 @@
+slug: cds-k8s-storage-pvc-binding-drill
+title: PersistentVolume Claim Binding Simulator
+mode: code
+category: Kubernetes
+difficulty: hard
+points: 150
+tags: [pv, pvc, storageclass, csi, volume]
+time_limit_ms: 2000
+memory_limit_mb: 128

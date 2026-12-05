@@ -1,0 +1,8 @@
+3
+big 100 100 gpu=true:NoSchedule
+small 10 10 -
+tiny 2 2 -
+3
+g 1 1 gpu=true:NoSchedule -
+h 5 5 - -
+i 1 1 - -

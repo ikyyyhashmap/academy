@@ -1,0 +1,5 @@
+a EXPIRED
+b EXPIRED
+c PROVISIONED expires_at 1050
+d PROVISIONED expires_at 1060
+USAGE red db 2/3

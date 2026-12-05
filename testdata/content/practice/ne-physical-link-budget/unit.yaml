@@ -1,0 +1,9 @@
+slug: ne-physical-link-budget
+title: 'Fiber Link Budget & PoE Class Planner'
+mode: code
+category: Network Design
+difficulty: medium
+points: 100
+tags: [fiber, link-budget, poe, physical-layer]
+time_limit_ms: 1000
+memory_limit_mb: 128

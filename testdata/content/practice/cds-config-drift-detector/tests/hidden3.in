@@ -1,0 +1,4 @@
+ignore user_data
+D a aws_instance type=t3.nano
+A a aws_instance type=t3.nano
+D b aws_instance type=t3.micro

@@ -1,0 +1,8 @@
+title: Replace uplink optics on edge-01
+risk: high
+window: Sat 02:00-04:00
+rollback: 1. Re-seat original optic. 2. Verify link with show interface.
+devices: edge-01, core-02, edge-01
+redundancy: yes
+approval: net-lead
+maintenance: Sat 01:00-05:00

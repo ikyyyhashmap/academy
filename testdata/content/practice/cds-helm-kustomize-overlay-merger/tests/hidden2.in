@@ -1,0 +1,6 @@
+2
+spec:serviceAccountName
+spec.template.spec.containers:name
+{"spec":{"serviceAccountName":"default","template":{"spec":{"containers":[{"name":"app","image":"v1","env":[{"name":"A","value":"1"}]},{"name":"log","image":"v1"}]}}}}
+1
+{"spec":{"template":{"spec":{"containers":[{"name":"app","image":"v2","resources":{"limits":{"cpu":"1"}}},{"name":"log","image":"v9"}]}}}}

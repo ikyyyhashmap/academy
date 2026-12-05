@@ -1,0 +1,6 @@
+saturation_rps 600
+effective_capacity_rps 360
+headroom_rps 0
+weeks_to_saturation 0
+servers_needed 84
+verdict OVER_CAPACITY

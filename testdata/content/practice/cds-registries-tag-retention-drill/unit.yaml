@@ -1,0 +1,9 @@
+slug: cds-registries-tag-retention-drill
+title: OCI Registry Tag Retention Planner
+mode: code
+category: Containers
+difficulty: easy
+points: 60
+tags: [oci, registry, retention, tags]
+time_limit_ms: 2000
+memory_limit_mb: 128

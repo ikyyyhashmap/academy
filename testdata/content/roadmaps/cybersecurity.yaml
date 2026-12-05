@@ -1239,6 +1239,8 @@ nodes:
   - Explain CSPM, CNAPP & Cloud Posture Management in your own words and trace how it interacts with adjacent layers.
   - Verify CSPM, CNAPP & Cloud Posture Management hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-cspm-cnapp-drill
 - id: sec-kubernetes-security
   title: 'Kubernetes Security: RBAC, Admission & Runtime'
   summary: Lock down API access with RBAC, admission control, network policy, and pod security standards, then detect runtime
@@ -1278,6 +1280,8 @@ nodes:
   - Explain CI/CD & Software Supply Chain Security in your own words and trace how it interacts with adjacent layers.
   - Verify CI/CD & Software Supply Chain Security hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-cicd-supply-chain-drill
 - id: sec-hybrid-multicloud
   title: Hybrid & Multi-Cloud Security
   summary: Keep identity, logging, policy, and key management consistent across on-premises and several providers without
@@ -1296,6 +1300,8 @@ nodes:
   best_practices:
   - Explain Hybrid & Multi-Cloud Security in your own words and trace how it interacts with adjacent layers.
   - Verify Hybrid & Multi-Cloud Security hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-hybrid-multicloud-drill
 - id: sec-risk-assessment
   title: Risk Assessment & Treatment
   summary: Run qualitative and quantitative assessments, build a register with owners and treatment plans, and re-score after
@@ -1350,6 +1356,8 @@ nodes:
   best_practices:
   - Explain ISO/IEC 27001 & SOC 2 in your own words and trace how it interacts with adjacent layers.
   - Verify ISO/IEC 27001 & SOC 2 hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-iso27001-soc2-drill
 - id: sec-pci-dss
   title: PCI DSS v4.0.1 for Cardholder Data
   summary: Scope the cardholder data environment, segment it, meet the twelve requirement families, and keep evidence for
@@ -1369,6 +1377,8 @@ nodes:
   - Explain PCI DSS v4.0.1 for Cardholder Data in your own words and trace how it interacts with adjacent layers.
   - Verify PCI DSS v4.0.1 for Cardholder Data hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-pci-dss-drill
 - id: sec-gdpr-compliance
   title: GDPR Compliance Program
   summary: Operate records of processing, data protection impact assessments, breach notification, processor agreements, and
@@ -1406,6 +1416,8 @@ nodes:
   - Explain Security Policies, Standards & Audits in your own words and trace how it interacts with adjacent layers.
   - Verify Security Policies, Standards & Audits hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-policies-audits-drill
 - id: sec-vendor-risk
   title: Third-Party & Vendor Risk Management
   summary: Tier vendors by data and access, require minimum controls and breach terms, and monitor concentration and supply-chain
@@ -1425,6 +1437,8 @@ nodes:
   - Explain Third-Party & Vendor Risk Management in your own words and trace how it interacts with adjacent layers.
   - Verify Third-Party & Vendor Risk Management hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-vendor-risk-drill
 - id: sec-business-continuity
   title: Business Continuity & Disaster Recovery
   summary: Set recovery time and recovery point objectives per service, build and test recovery plans, and exercise crisis
@@ -1542,6 +1556,8 @@ nodes:
   - Explain Security Automation, SOAR & Case Management in your own words and trace how it interacts with adjacent layers.
   - Verify Security Automation, SOAR & Case Management hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-soar-automation-drill
 - id: sec-threat-intel
   title: Threat Intelligence & Indicator Management
   summary: Collect, score, and operationalize intelligence at strategic, operational, and tactical levels, and avoid dumping
@@ -1580,6 +1596,8 @@ nodes:
   - Explain Hypothesis-Driven Threat Hunting in your own words and trace how it interacts with adjacent layers.
   - Verify Hypothesis-Driven Threat Hunting hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-threat-hunting-drill
 - id: sec-ir-preparation
   title: Incident Response Preparation & Playbooks
   summary: Define severity, roles, escalation, communications, and playbooks before an incident, then rehearse them so the
@@ -1639,6 +1657,8 @@ nodes:
   - Explain Eradication, Recovery & Post-Incident Review in your own words and trace how it interacts with adjacent layers.
   - Verify Eradication, Recovery & Post-Incident Review hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-ir-eradication-recovery-drill
 - id: sec-chain-of-custody
   title: Evidence, Chain of Custody & Legal Admissibility
   summary: Document collection, hashing, transfer, and storage so evidence survives scrutiny, and know when counsel or law
@@ -1678,6 +1698,8 @@ nodes:
   best_practices:
   - Explain Disk & Filesystem Forensics in your own words and trace how it interacts with adjacent layers.
   - Verify Disk & Filesystem Forensics hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-disk-forensics-drill
 - id: sec-memory-forensics
   title: Memory Forensics & Live Response
   summary: Capture volatile memory safely, identify processes, injected code, network connections, and credentials, and correlate
@@ -1718,6 +1740,8 @@ nodes:
   - Explain Network Forensics & PCAP Investigation in your own words and trace how it interacts with adjacent layers.
   - Verify Network Forensics & PCAP Investigation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-network-forensics-drill
 - id: sec-malware-analysis
   title: Malware Analysis & Reverse Engineering Basics
   summary: Triage legally sourced samples in a host-only, snapshot-backed lab, identify packing and persistence, and use disassembly
@@ -1831,6 +1855,8 @@ nodes:
   - Explain Exploitation Fundamentals & Controlled Proof in your own words and trace how it interacts with adjacent layers.
   - Verify Exploitation Fundamentals & Controlled Proof hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-exploitation-fundamentals-drill
 - id: sec-web-pentesting
   title: Web Application Penetration Testing
   summary: Test authentication, authorization, injection, and business logic against a lab application, and record reproducible
@@ -1850,6 +1876,8 @@ nodes:
   - Explain Web Application Penetration Testing in your own words and trace how it interacts with adjacent layers.
   - Verify Web Application Penetration Testing hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-web-pentesting-drill
 - id: sec-api-pentesting
   title: API Penetration Testing
   summary: Probe object-level authorization, schema abuse, mass assignment, and rate-limit gaps across REST, GraphQL, and
@@ -1868,6 +1896,8 @@ nodes:
   best_practices:
   - Explain API Penetration Testing in your own words and trace how it interacts with adjacent layers.
   - Verify API Penetration Testing hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - sec-api-pentesting-lab
 - id: sec-ad-attacks
   title: Active Directory Attack Paths (Authorized Labs)
   summary: Study Kerberoasting, delegation abuse, ACL paths, and certificate-services escalation in an isolated lab, then
@@ -1888,6 +1918,8 @@ nodes:
   - Explain Active Directory Attack Paths (Authorized Labs) in your own words and trace how it interacts with adjacent layers.
   - Verify Active Directory Attack Paths (Authorized Labs) hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - sec-ad-attacks-drill
 - id: sec-pivoting
   title: Pivoting, Tunneling & Network Reach
   summary: Move through segmented lab networks with port forwarding, SOCKS proxies, and tunnels, documenting every hop and
@@ -1907,6 +1939,8 @@ nodes:
   - Explain Pivoting, Tunneling & Network Reach in your own words and trace how it interacts with adjacent layers.
   - Verify Pivoting, Tunneling & Network Reach hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-pivoting-drill
 - id: sec-offensive-privesc
   title: Linux & Windows Privilege Escalation
   summary: Enumerate misconfigurations, unsafe permissions, SUID and capabilities, service paths, and token privileges, then
@@ -1927,6 +1961,8 @@ nodes:
   - Explain Linux & Windows Privilege Escalation in your own words and trace how it interacts with adjacent layers.
   - Verify Linux & Windows Privilege Escalation hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-offensive-privesc-drill
 - id: sec-pentest-reporting
   title: Findings, Risk Rating & Remediation Reporting
   summary: Write findings with evidence, CVSS severity plus business impact, affected assets, and verified fixes, and brief
@@ -1945,6 +1981,8 @@ nodes:
   - Separate technical detail from the executive summary and keep both truthful.
   - State what was not tested and what residual risk remains.
   phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  unit_slugs:
+  - sec-pentest-reporting-drill
 - id: sec-adversary-emulation
   title: Adversary Emulation & Attack Simulation
   summary: Replay documented adversary behaviors with Caldera or Atomic Red Team, staying within scope and cleaning up every
@@ -1964,6 +2002,8 @@ nodes:
   - Explain Adversary Emulation & Attack Simulation in your own words and trace how it interacts with adjacent layers.
   - Verify Adversary Emulation & Attack Simulation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-adversary-emulation-drill
 - id: sec-detection-validation
   title: Detection Validation & Purple-Team Feedback
   summary: Execute controlled techniques, confirm each detection fires with the right context, and feed gaps back into engineering
@@ -1983,6 +2023,8 @@ nodes:
   - Explain Detection Validation & Purple-Team Feedback in your own words and trace how it interacts with adjacent layers.
   - Verify Detection Validation & Purple-Team Feedback hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-detection-validation-drill
 - id: sec-tabletop-exercises
   title: Tabletop Exercises & Crisis Decision-Making
   summary: Run scenario-based discussions with legal, communications, and engineering, and capture decisions, gaps, and owners
@@ -2002,6 +2044,8 @@ nodes:
   - Explain Tabletop Exercises & Crisis Decision-Making in your own words and trace how it interacts with adjacent layers.
   - Verify Tabletop Exercises & Crisis Decision-Making hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-tabletop-exercises-drill
 - id: sec-supply-chain-security
   title: Software & Hardware Supply Chain Security
   summary: Assess suppliers, verify provenance and SBOMs, and plan for compromised updates, build systems, and third-party
@@ -2021,6 +2065,8 @@ nodes:
   - Explain Software & Hardware Supply Chain Security in your own words and trace how it interacts with adjacent layers.
   - Verify Software & Hardware Supply Chain Security hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-supply-chain-security-drill
 - id: sec-ot-ics-security
   title: OT/ICS Security & the Purdue Model
   summary: Segment industrial networks into zones and conduits, monitor protocols passively, and schedule changes around physical-process
@@ -2116,6 +2162,8 @@ nodes:
   - Explain Secure Architecture & Reference Designs in your own words and trace how it interacts with adjacent layers.
   - Verify Secure Architecture & Reference Designs hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-secure-architecture-drill
 - id: sec-security-engineering
   title: Security Engineering & Infrastructure Operations
   summary: Build and operate PKI, SIEM, EDR, and IaC guardrails as production services, with capacity, failure modes, runbooks,
@@ -2155,6 +2203,8 @@ nodes:
   - Explain Security Metrics, KPIs & Board Reporting in your own words and trace how it interacts with adjacent layers.
   - Verify Security Metrics, KPIs & Board Reporting hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - sec-security-metrics-drill
 - id: sec-security-strategy
   title: Security Strategy, Budget & Roadmap
   summary: Turn risk and business goals into a multi-year roadmap with funding, dependencies, and measurable milestones that
@@ -2174,6 +2224,8 @@ nodes:
   - Explain Security Strategy, Budget & Roadmap in your own words and trace how it interacts with adjacent layers.
   - Verify Security Strategy, Budget & Roadmap hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - sec-security-strategy-drill
 - id: sec-home-lab-portfolio
   title: Home Lab, CTF Writeups & Portfolio
   summary: Publish reproducible lab builds, solved challenges, and incident writeups that show reasoning and evidence handling,
@@ -2213,6 +2265,8 @@ nodes:
   - 'Explain GRC Capstone: ISMS for a Small Company in your own words and trace how it interacts with adjacent layers.'
   - 'Verify GRC Capstone: ISMS for a Small Company hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-grc-capstone-drill
 - id: sec-soc-ir-capstone
   title: 'SOC & IR Capstone: Detect and Respond'
   summary: Stand up log pipelines and detections, run a simulated intrusion, and execute triage through recovery with a written
@@ -2236,6 +2290,8 @@ nodes:
   - 'Explain SOC & IR Capstone: Detect and Respond in your own words and trace how it interacts with adjacent layers.'
   - 'Verify SOC & IR Capstone: Detect and Respond hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-soc-ir-capstone-lab
 - id: sec-offensive-capstone
   title: 'Offensive Capstone: Full-Scope Lab Engagement'
   summary: Run an authorized end-to-end engagement from a signed ROE and scoping through reconnaissance, exploitation, escalation,
@@ -2257,6 +2313,8 @@ nodes:
   - 'Explain Offensive Capstone: Full-Scope Lab Engagement in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Offensive Capstone: Full-Scope Lab Engagement hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - sec-offensive-capstone-lab
 - id: sec-cloud-security-capstone
   title: 'Cloud Security Capstone: Landing Zone & Defense'
   summary: Build a governed cloud landing zone with guardrails, detection, and tested response, then attack and defend it
@@ -2277,6 +2335,8 @@ nodes:
   - 'Explain Cloud Security Capstone: Landing Zone & Defense in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Cloud Security Capstone: Landing Zone & Defense hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - sec-cloud-security-capstone-drill
 - id: sec-exit-grc
   title: 'Role Exit: GRC & Security Compliance'
   summary: Finish the GRC capstone and portfolio with an audit-ready ISMS, risk register, and control evidence pack.
@@ -2292,6 +2352,8 @@ nodes:
   - 'Explain Role Exit: GRC & Security Compliance in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: GRC & Security Compliance hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - sec-exit-grc-drill
 - id: sec-exit-soc
   title: 'Role Exit: SOC Analyst / Incident Responder'
   summary: Finish the SOC/IR capstone and portfolio with detection content, an incident timeline, and forensic evidence handling.
@@ -2307,6 +2369,8 @@ nodes:
   - 'Explain Role Exit: SOC Analyst / Incident Responder in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: SOC Analyst / Incident Responder hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-exit-soc-drill
 - id: sec-exit-offensive
   title: 'Role Exit: Penetration Tester / Red Team'
   summary: Finish the authorized offensive capstone and portfolio with a signed ROE, reproducible findings, and client-ready
@@ -2324,6 +2388,8 @@ nodes:
   - 'Explain Role Exit: Penetration Tester / Red Team in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: Penetration Tester / Red Team hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - sec-exit-offensive-drill
 - id: sec-exit-cloud
   title: 'Role Exit: Cloud Security Engineer'
   summary: Finish the cloud-security capstone and portfolio with a governed landing zone, guardrails, and tested detection
@@ -2340,6 +2406,8 @@ nodes:
   - 'Explain Role Exit: Cloud Security Engineer in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Role Exit: Cloud Security Engineer hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - sec-exit-cloud-drill
 - id: sec-final-defense
   title: Final Defense & Certification Map
   summary: Defend a portfolio and architecture decisions before a review panel, then map the next certification, such as Security+,
@@ -2362,3 +2430,5 @@ nodes:
   - Explain trade-offs and residual risk, not just the controls you selected.
   - Keep the portfolio current; a defended project beats a certificate with no evidence behind it.
   phase: 'Phase 5: Offensive Testing, GRC & Capstones'
+  unit_slugs:
+  - sec-final-defense-drill

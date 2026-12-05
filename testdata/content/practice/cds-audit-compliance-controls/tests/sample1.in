@@ -1,0 +1,10 @@
+3
+C1 verb delete-pod
+C2 setting audit-log
+C3 actor admin@corp
+retention 30
+today 100
+event 95 admin@corp login console
+setting audit-log enabled 90
+event 20 admin@corp delete-pod pod-x
+event 96 admin@corp delete-pod pod-y

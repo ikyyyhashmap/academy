@@ -1,0 +1,11 @@
+1
+X=plain
+1
+cm
+3
+X=fromcm
+Y=y
+Z=
+2
+Y<-cm/Z
+W<-cm/NOPE

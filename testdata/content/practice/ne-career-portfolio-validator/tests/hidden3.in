@@ -1,0 +1,13 @@
+## Problem
+a
+b
+## Topology
+```text
+r1 --- r2
+```
+## Verification
+$ ping
+## Design Decisions
+- x because y
+## References
+- https://datatracker.ietf.org/doc/html/rfc4271

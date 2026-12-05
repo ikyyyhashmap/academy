@@ -1,0 +1,4 @@
+PASS at 50%
+SHIFT 50->100
+ROLLED BACK at 100%
+FINAL weight=0 state=ROLLED_BACK

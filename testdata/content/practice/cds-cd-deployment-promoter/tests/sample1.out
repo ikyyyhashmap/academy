@@ -1,0 +1,7 @@
+sha-a dev OK
+sha-a staging OK
+sha-a prod REJECTED tests smoke; approvals oncall,security
+sha-a prod OK
+sha-b staging REJECTED not deployed to dev; tests integration; approvals qa-lead
+sha-b dev OK
+sha-b dev OK

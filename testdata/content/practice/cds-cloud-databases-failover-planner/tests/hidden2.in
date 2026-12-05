@@ -1,0 +1,7 @@
+3 0 5
+0 1 0
+failover 1
+lag 3 0
+failover 2
+lag 1 0
+failover 3

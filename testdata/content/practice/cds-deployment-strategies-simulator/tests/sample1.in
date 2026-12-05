@@ -1,0 +1,7 @@
+5,25,50,100
+2 800 1000
+report 1 420 1500
+shift
+report 0 500 900
+shift
+report 3 600 2000

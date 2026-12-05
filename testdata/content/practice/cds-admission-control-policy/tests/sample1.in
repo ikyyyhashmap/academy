@@ -1,0 +1,11 @@
+2
+no-latest kind=Pod image=*,rule=tag=latest
+no-priv kind=* image=docker.io/*,rule=privileged=true
+mode Audit
+Pod web docker.io/library/nginx tag=stable
+Pod app docker.io/library/redis tag=latest
+mode Warn
+Deployment job ghcr.io/acme/worker privileged=true
+mode Enforce
+Pod app docker.io/library/redis tag=latest
+Deployment job ghcr.io/acme/worker privileged=false

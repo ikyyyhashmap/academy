@@ -1,0 +1,9 @@
+slug: cds-release-engineering-dora
+title: "DORA Metrics From Deployment and Incident Logs"
+mode: code
+category: CI/CD & GitOps
+difficulty: medium
+points: 100
+tags: [dora, release-engineering, lead-time, metrics]
+time_limit_ms: 2000
+memory_limit_mb: 128

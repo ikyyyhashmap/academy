@@ -1,0 +1,9 @@
+3
+*.a.example.com /x s1
+*.example.com / s2
+* / s3
+4
+z.a.example.com /x/1
+z.a.example.com /nope
+a.example.com /x
+q.io /

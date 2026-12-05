@@ -518,6 +518,8 @@ nodes:
   - Explain OCI Registries, Tagging & Retention in your own words and trace how it interacts with adjacent layers.
   - Verify OCI Registries, Tagging & Retention hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-registries-tag-retention-drill
 - id: cds-compose
   title: Compose & Multi-Service Local Stacks
   summary: Model a web, database, and cache stack in Compose with health checks, named volumes, and an isolated network, then
@@ -584,6 +586,8 @@ nodes:
   - Use readiness probes for traffic and liveness probes only for deadlock recovery.
   - Give multi-replica services a PodDisruptionBudget; never block all voluntary evictions for a single replica.
   phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  unit_slugs:
+  - cds-k8s-workloads-rolling-update-drill
 - id: cds-managed-kubernetes
   title: 'Managed Kubernetes: EKS, GKE & AKS'
   summary: Run a managed control plane with node pools, workload identity, autoscaling, and controlled upgrades, and know
@@ -604,6 +608,8 @@ nodes:
   - 'Explain Managed Kubernetes: EKS, GKE & AKS in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Managed Kubernetes: EKS, GKE & AKS hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cds-managed-kubernetes-node-drain-drill
 - id: cds-k8s-services-ingress
   title: Services, Ingress & Gateway API
   summary: Expose workloads with ClusterIP, NodePort, or LoadBalancer services, then route external traffic with Gateway API;
@@ -623,6 +629,8 @@ nodes:
   - Explain Services, Ingress & Gateway API in your own words and trace how it interacts with adjacent layers.
   - Verify Services, Ingress & Gateway API hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-k8s-services-ingress-gateway-router
 - id: cds-k8s-config-secrets
   title: ConfigMaps & Secrets
   summary: Separate configuration from images with ConfigMaps and Secrets, mount them as files when hot reload matters, and
@@ -641,6 +649,8 @@ nodes:
   - Prefer file mounts or an external secret operator over plain environment variables.
   - Treat a committed Secret manifest as compromised even after deletion.
   phase: 'Phase 3: Kubernetes & Cloud Infrastructure'
+  unit_slugs:
+  - cds-k8s-config-secrets-env-binder
 - id: cds-k8s-storage
   title: Volumes, PV/PVC & CSI Drivers
   summary: Distinguish ephemeral volumes from persistent claims, choose access modes, and use CSI storage classes and snapshots
@@ -659,6 +669,8 @@ nodes:
   best_practices:
   - Explain Volumes, PV/PVC & CSI Drivers in your own words and trace how it interacts with adjacent layers.
   - Verify Volumes, PV/PVC & CSI Drivers hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-k8s-storage-pvc-binding-drill
 - id: cds-k8s-scheduling
   title: Scheduling, Affinity & Disruption
   summary: Steer pods with node selectors, affinity, taints, and topology spread, and protect availability with priority classes
@@ -677,6 +689,8 @@ nodes:
   - Explain Scheduling, Affinity & Disruption in your own words and trace how it interacts with adjacent layers.
   - Verify Scheduling, Affinity & Disruption hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-k8s-scheduling-pod-placer
 - id: cds-k8s-autoscaling
   title: HPA, VPA, Karpenter & Event-Driven Autoscaling
   summary: Scale pods from real metrics with the HPA, right-size requests with the VPA, add nodes with Karpenter, and scale
@@ -695,6 +709,8 @@ nodes:
   - Explain HPA, VPA, Karpenter & Event-Driven Autoscaling in your own words and trace how it interacts with adjacent layers.
   - Verify HPA, VPA, Karpenter & Event-Driven Autoscaling hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - cds-k8s-autoscaling-hpa-reconciler
 - id: cds-k8s-rbac
   title: RBAC, Service Accounts & Authorization
   summary: Model Roles, ClusterRoles, and bindings, scope service accounts per workload, and verify permissions with impersonation
@@ -713,6 +729,8 @@ nodes:
   - Explain RBAC, Service Accounts & Authorization in your own words and trace how it interacts with adjacent layers.
   - Verify RBAC, Service Accounts & Authorization hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-k8s-rbac-authorizer-drill
 - id: cds-k8s-network-policy
   title: NetworkPolicy & Workload Segmentation
   summary: Apply default-deny ingress and egress per namespace, allow only labeled flows plus DNS, and confirm enforcement
@@ -732,6 +750,8 @@ nodes:
   - Explain NetworkPolicy & Workload Segmentation in your own words and trace how it interacts with adjacent layers.
   - Verify NetworkPolicy & Workload Segmentation hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-k8s-network-policy-flow-checker
 - id: cds-k8s-cluster-lifecycle
   title: kubeadm, etcd Backup, Upgrades & Certificate Rotation
   summary: Build and upgrade a self-managed control plane, snapshot and restore etcd, rotate certificates, and respect version-skew
@@ -753,6 +773,8 @@ nodes:
     layers.
   - Verify kubeadm, etcd Backup, Upgrades & Certificate Rotation hands-on in a lab or minimal reproducible example and record
     one common failure mode.
+  unit_slugs:
+  - cds-k8s-cluster-lifecycle-cert-rotation-drill
 - id: cds-k8s-troubleshooting
   title: Kubernetes Troubleshooting & Debugging
   summary: Diagnose CrashLoopBackOff, pending pods, failed probes, DNS, and service routing with kubectl describe, events,
@@ -795,6 +817,8 @@ nodes:
   - Explain Helm, Kustomize & Manifest Management in your own words and trace how it interacts with adjacent layers.
   - Verify Helm, Kustomize & Manifest Management hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-helm-kustomize-overlay-merger
 - id: cds-cloud-compute
   title: 'Cloud Compute: Instances, Images & Spot'
   summary: Pick instance families for CPU, memory, or I/O, bootstrap with user data and golden images, and use cloud Spot
@@ -834,6 +858,8 @@ nodes:
   - Explain Serverless, Queues & Event-Driven Design in your own words and trace how it interacts with adjacent layers.
   - Verify Serverless, Queues & Event-Driven Design hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-serverless-events-dlq-simulator
 - id: cds-cloud-storage
   title: Object, Block & File Storage
   summary: Match object, block, and shared-file storage to access patterns, then apply versioning, lifecycle rules, and encryption
@@ -851,6 +877,8 @@ nodes:
   best_practices:
   - Explain Object, Block & File Storage in your own words and trace how it interacts with adjacent layers.
   - Verify Object, Block & File Storage hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-cloud-storage-lifecycle-cost-planner
 - id: cds-cloud-identity
   title: Cloud Identity, Tenants & Federation
   summary: Structure accounts, projects, and subscriptions, federate workforce login through OIDC or SAML, and give workloads
@@ -888,6 +916,8 @@ nodes:
   - Explain Managed Databases & Data Services in your own words and trace how it interacts with adjacent layers.
   - Verify Managed Databases & Data Services hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cloud-databases-failover-planner
 - id: cds-iam-least-privilege
   title: IAM Least Privilege & Workload Identity
   summary: Read policy evaluation logic, constrain permissions with boundaries and conditions, and bind Kubernetes service
@@ -926,6 +956,8 @@ nodes:
   - Explain Multi-Account Governance & Landing Zones in your own words and trace how it interacts with adjacent layers.
   - Verify Multi-Account Governance & Landing Zones hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-cloud-governance-scp-evaluator
 - id: cds-cloud-cost-awareness
   title: Cloud Pricing & Cost Awareness
   summary: Read the pricing dimensions for compute, storage, and data transfer, tag every resource, and set budgets and alerts
@@ -945,6 +977,8 @@ nodes:
   - Explain Cloud Pricing & Cost Awareness in your own words and trace how it interacts with adjacent layers.
   - Verify Cloud Pricing & Cost Awareness hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cloud-cost-awareness-budget-allocator
 - id: cds-multicloud
   title: Multi-Cloud Trade-offs & Portability
   summary: Compare multi-cloud, hybrid, and single-provider strategies on identity, data gravity, egress, and operational
@@ -965,6 +999,8 @@ nodes:
   - Explain Multi-Cloud Trade-offs & Portability in your own words and trace how it interacts with adjacent layers.
   - Verify Multi-Cloud Trade-offs & Portability hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-multicloud-portability-scoring
 - id: cds-iac-concepts
   title: Infrastructure as Code Principles
   summary: Contrast declarative desired state with imperative scripts, explain idempotency and plan-before-apply, and place
@@ -1042,6 +1078,8 @@ nodes:
   - Explain Terraform Modules & Composition in your own words and trace how it interacts with adjacent layers.
   - Verify Terraform Modules & Composition hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-terraform-modules-drill
 - id: cds-ansible
   title: 'Ansible: Inventory, Playbooks & Roles'
   summary: Automate host configuration with inventories, idempotent modules, roles, handlers, and vault-encrypted variables,
@@ -1080,6 +1118,8 @@ nodes:
   - Explain Configuration Drift & Reconciliation in your own words and trace how it interacts with adjacent layers.
   - Verify Configuration Drift & Reconciliation hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-config-drift-detector
 - id: cds-policy-as-code
   title: 'Policy as Code: OPA, Rego & Kyverno'
   summary: Encode guardrails as testable policies, evaluate them in CI before apply and at admission time, and keep policy
@@ -1099,6 +1139,8 @@ nodes:
   - 'Explain Policy as Code: OPA, Rego & Kyverno in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Policy as Code: OPA, Rego & Kyverno hands-on in a lab or minimal reproducible example and record one common failure
     mode.'
+  unit_slugs:
+  - cds-policy-as-code-evaluator
 - id: cds-gitops
   title: GitOps with Argo CD & Flux
   summary: Make Git the source of truth for cluster state, run a reconciler that continuously converges drift, and separate
@@ -1196,6 +1238,8 @@ nodes:
   - Explain Continuous Deployment & Environments in your own words and trace how it interacts with adjacent layers.
   - Verify Continuous Deployment & Environments hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-cd-deployment-promoter
 - id: cds-deployment-strategies
   title: Blue/Green, Canary & Progressive Delivery
   summary: Shift traffic gradually with canary or blue/green releases, define success metrics and abort conditions, and keep
@@ -1215,6 +1259,8 @@ nodes:
   - Keep database changes backward compatible so two versions can run at once.
   - Automate rollback and rehearse it before the first canary in production.
   phase: 'Phase 4: Observability, SRE & Security'
+  unit_slugs:
+  - cds-deployment-strategies-simulator
 - id: cds-release-engineering
   title: Release Engineering & DORA Metrics
   summary: Run versioning, changelogs, and release trains that match deployment frequency, and measure lead time, change failure
@@ -1234,6 +1280,8 @@ nodes:
   - Explain Release Engineering & DORA Metrics in your own words and trace how it interacts with adjacent layers.
   - Verify Release Engineering & DORA Metrics hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-release-engineering-dora
 - id: cds-observability-fundamentals
   title: 'Observability: Metrics, Logs & Traces'
   summary: Instrument a service so unknown failures can be diagnosed from telemetry, and reason about correlation, cardinality,
@@ -1394,6 +1442,8 @@ nodes:
   - Explain Capacity Planning & Load Testing in your own words and trace how it interacts with adjacent layers.
   - Verify Capacity Planning & Load Testing hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-capacity-performance-model
 - id: cds-failure-domains
   title: Failure Domains & Blast Radius
   summary: Map rack, zone, region, and dependency boundaries, then design each service so one domain failure degrades capacity
@@ -1515,6 +1565,8 @@ nodes:
   - Explain Incident Command & Communications in your own words and trace how it interacts with adjacent layers.
   - Verify Incident Command & Communications hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-incident-command-sim
 - id: cds-postmortems
   title: Blameless Postmortems & Learning
   summary: Reconstruct the timeline from evidence, identify contributing factors rather than a single culprit, and close action
@@ -1533,6 +1585,8 @@ nodes:
   - Explain Blameless Postmortems & Learning in your own words and trace how it interacts with adjacent layers.
   - Verify Blameless Postmortems & Learning hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-postmortems-timeline
 - id: cds-platform-engineering
   title: Platform Engineering & Product Thinking
   summary: Treat the internal platform as a product with users, measure adoption and cognitive load, and staff a platform
@@ -1553,6 +1607,8 @@ nodes:
   - Explain Platform Engineering & Product Thinking in your own words and trace how it interacts with adjacent layers.
   - Verify Platform Engineering & Product Thinking hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-platform-engineering-scorecard
 - id: cds-developer-portal
   title: Developer Portals & Service Catalogs
   summary: Give teams a catalog with ownership, dependencies, runbooks, and scorecards, and integrate it with the systems
@@ -1571,6 +1627,8 @@ nodes:
   - Explain Developer Portals & Service Catalogs in your own words and trace how it interacts with adjacent layers.
   - Verify Developer Portals & Service Catalogs hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-developer-portal-catalog
 - id: cds-golden-paths
   title: Golden Paths & Paved Roads
   summary: Publish a small number of opinionated service templates with sane defaults, security controls, and observability
@@ -1590,6 +1648,8 @@ nodes:
   best_practices:
   - Explain Golden Paths & Paved Roads in your own words and trace how it interacts with adjacent layers.
   - Verify Golden Paths & Paved Roads hands-on in a lab or minimal reproducible example and record one common failure mode.
+  unit_slugs:
+  - cds-golden-paths-lint
 - id: cds-self-service
   title: Self-Service Infrastructure & Guardrails
   summary: Expose on-demand environments and databases through APIs or claims, with quotas, TTLs, and policy checks enforced
@@ -1610,6 +1670,8 @@ nodes:
   - Explain Self-Service Infrastructure & Guardrails in your own words and trace how it interacts with adjacent layers.
   - Verify Self-Service Infrastructure & Guardrails hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-self-service-claims
 - id: cds-multitenancy
   title: Multi-Tenancy & Isolation
   summary: Separate tenants by namespace, cluster, or account according to trust level, and enforce quotas, network policy,
@@ -1630,6 +1692,8 @@ nodes:
   - Apply ResourceQuota and LimitRange to every tenant namespace.
   - Label every workload with tenant and owner for cost and incident routing.
   phase: 'Phase 4: Observability, SRE & Security'
+  unit_slugs:
+  - cds-multitenancy-isolation
 - id: cds-secrets-management
   title: Secrets Management & Rotation
   summary: Centralize secrets in a cloud secret manager, Vault, or OpenBao, issue short-lived dynamic credentials, sync them
@@ -1668,6 +1732,8 @@ nodes:
   - Explain Admission Control & Policy Enforcement in your own words and trace how it interacts with adjacent layers.
   - Verify Admission Control & Policy Enforcement hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - cds-admission-control-policy
 - id: cds-cis-benchmarks
   title: CIS Benchmarks & Host Hardening
   summary: Apply CIS baselines to Linux hosts and Kubernetes components, scan on a schedule with kube-bench and image scanners,
@@ -1706,6 +1772,8 @@ nodes:
   - Explain Audit Logging & Compliance as Code in your own words and trace how it interacts with adjacent layers.
   - Verify Audit Logging & Compliance as Code hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - cds-audit-compliance-controls
 - id: cds-rightsizing
   title: Rightsizing Compute & Commitments
   summary: Use utilization history and VPA recommendations to resize requests and instances, then cover steady baseline with
@@ -1785,6 +1853,8 @@ nodes:
   - Review unit cost alongside uptime and latency in every service review.
   - Give each team a budget they can see and act on before finance escalates.
   phase: 'Phase 4: Observability, SRE & Security'
+  unit_slugs:
+  - cds-finops-allocation
 - id: cds-capstone-platform
   title: 'Capstone: Production-Grade Internal Platform'
   summary: Deliver a self-service platform with GitOps delivery, tenant isolation, secret injection, admission policy, observability,

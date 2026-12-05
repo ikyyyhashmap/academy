@@ -1,0 +1,3 @@
+0
+mode Enforce
+Pod x docker.io/a/b tag=latest

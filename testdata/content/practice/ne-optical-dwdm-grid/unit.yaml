@@ -1,0 +1,9 @@
+slug: ne-optical-dwdm-grid
+title: 'DWDM Flexi-Grid Channel Allocator'
+mode: code
+category: MPLS & SP
+difficulty: medium
+points: 100
+tags: [dwdm, flex-grid, optical, spectrum]
+time_limit_ms: 2000
+memory_limit_mb: 128

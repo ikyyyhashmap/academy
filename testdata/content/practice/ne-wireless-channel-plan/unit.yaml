@@ -1,0 +1,9 @@
+slug: ne-wireless-channel-plan
+title: 'Wi-Fi Channel Plan: Co-Channel & Adjacent-Channel Conflict Minimizer'
+mode: code
+category: Network Design
+difficulty: hard
+points: 150
+tags: [wi-fi, rf, channel-planning, optimization]
+time_limit_ms: 3000
+memory_limit_mb: 256

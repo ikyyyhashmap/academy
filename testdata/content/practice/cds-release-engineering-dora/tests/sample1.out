@@ -1,0 +1,5 @@
+deployment_frequency 51.9/month
+lead_time_median 5min
+change_failure_rate 33%
+mttr_median 60min
+lead_time_class under-1-hour

@@ -1,0 +1,10 @@
+red spent=100 budget=100 pct=100 status=ALERT
+  s1 80 share=80%
+  s4 20 share=20%
+blue spent=79 budget=100 pct=79 status=OK
+  s2 79 share=100%
+green spent=100 budget=100 pct=100 status=ALERT
+  s3 100 share=100%
+untagged 999
+grand_total 279
+unit_cost 279000000 micro-cents/request

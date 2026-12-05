@@ -1,0 +1,6 @@
+5 1
+a sha256:01 x 0
+b sha256:02 y 0
+a sha256:03 z 0
+a sha256:01 w 1
+b sha256:02 v 1

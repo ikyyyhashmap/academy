@@ -1,0 +1,8 @@
+3 10 6
+2 7 15
+report 0
+failover 100
+report 200
+lag 2 30
+failover 300
+report 400

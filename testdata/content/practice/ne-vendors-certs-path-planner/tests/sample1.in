@@ -1,0 +1,6 @@
+5 ccnp-enterprise
+ccna 300 36 240 0
+encor 400 36 300 1 ccna
+enarsi 400 36 300 1 encor
+ccnp-enterprise 0 36 0 2 encor enarsi
+optional 150 24 80 1 ccna

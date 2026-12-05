@@ -1,0 +1,10 @@
+3
+ca 0 3650 ca
+etcd-ca 0 3650 ca
+etcd-peer 0 365 leaf
+5
+renewca 100
+rotate 150
+query 200 etcd-peer
+query 3600 etcd-peer
+query 3600 etcd-ca

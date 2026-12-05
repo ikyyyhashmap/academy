@@ -1,0 +1,9 @@
+PODS 1
+p default 10.0.0.1 a=b
+NS 0
+SVC 1
+p default sel:1 a=b end:1 p
+POL 1
+pod:1 a=b types:1 Ingress rules:0
+CONN 1
+p p 1 udp

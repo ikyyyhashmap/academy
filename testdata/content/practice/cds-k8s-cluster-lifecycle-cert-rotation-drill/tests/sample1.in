@@ -1,0 +1,13 @@
+4
+ca 0 3650 ca
+apiserver 0 365 leaf
+etcd-server 0 365 leaf
+scheduler 0 365 leaf
+7
+query 100 apiserver
+rotate 200
+query 250 apiserver
+query 250 scheduler
+renewca 300
+query 400 apiserver
+query 400 scheduler

@@ -1,0 +1,7 @@
+ignore tags checksum
+D web aws_instance type=t3.micro,ami=ami-0123,tags=team:pay
+D db aws_db_instance class=db.t3.micro,multi_az=false
+D logs aws_s3_bucket versioning=Enabled
+A web aws_instance type=t3.large,ami=ami-0123,tags=team:pay
+A db aws_db_instance class=db.t3.micro,multi_az=true
+A old aws_security_group name=temp

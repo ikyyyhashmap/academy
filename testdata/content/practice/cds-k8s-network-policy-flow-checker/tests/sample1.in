@@ -1,0 +1,17 @@
+4
+web default 10.0.0.1 app=web
+api default 10.0.0.2 app=api
+db default 10.0.0.3 app=db
+side other 10.0.0.9 app=web
+2
+default-deny default app=web Ingress,Egress
+in ANY 8080
+out ns/default/app=api 53
+allow-db default app=db Ingress
+in ns/default/app=api 5432
+out ANY ANY
+4
+web api 53
+web db 5432
+api db 5432
+side web 8080

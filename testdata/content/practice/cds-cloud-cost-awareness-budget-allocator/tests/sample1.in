@@ -1,0 +1,16 @@
+10 30
+3
+team-a ec2 owner=alpha
+team-b s3 -
+shared * env=shared
+2
+team-a 100000 50,80,100
+team-b 50000 90
+7
+1 i-1 ec2 1000 owner=alpha,env=prod
+2 i-1 ec2 1000 owner=alpha,env=prod
+3 vol-1 s3 2000 team=beta
+4 i-9 ec2 5000 owner=gamma
+5 bucket s3 3000 env=shared
+6 cdn cloudfront 4000 -
+7 i-1 ec2 1000 owner=alpha

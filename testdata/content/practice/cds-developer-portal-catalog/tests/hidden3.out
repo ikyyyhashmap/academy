@@ -1,0 +1,4 @@
+dep score=90 tier=tier2 depth=0 missing=deps
+sink score=90 tier=tier2 depth=1 missing=deps
+solo score=60 tier=critical depth=0 missing=runbook,oncall
+x score=75 tier=tier2 depth=0 missing=owner

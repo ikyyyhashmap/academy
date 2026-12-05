@@ -1,0 +1,5 @@
+4
+solo team-x critical - slo
+dep team-y tier2 ghost runbook oncall
+sink team-z tier2 dep runbook oncall slo
+x - tier2 - runbook oncall slo

@@ -1,0 +1,3 @@
+a score=45 tier=critical depth=2 missing=oncall,slo,deps
+b score=90 tier=critical depth=1 missing=deps
+c score=70 tier=tier2 depth=0 missing=runbook,deps

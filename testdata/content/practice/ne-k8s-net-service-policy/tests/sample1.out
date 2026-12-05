@@ -1,0 +1,3 @@
+api allow
+api deny (ingress)
+db-svc no-endpoint

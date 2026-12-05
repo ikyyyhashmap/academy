@@ -1,0 +1,8 @@
++ logs (type=aws_s3_bucket)
+  versioning = Enabled
+~ db
+  multi_az: true -> false
+~ web
+  type: t3.large -> t3.micro
+- old (type=aws_security_group)
+Plan: 1 to add, 2 to change, 1 to destroy.

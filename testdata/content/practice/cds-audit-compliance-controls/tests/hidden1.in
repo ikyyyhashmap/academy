@@ -1,0 +1,6 @@
+2
+A verb get-secret
+B actor robot
+today 10
+retention 5
+event 8 robot get-secret s

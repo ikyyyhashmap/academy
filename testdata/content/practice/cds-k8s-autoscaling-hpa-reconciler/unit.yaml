@@ -1,0 +1,9 @@
+slug: cds-k8s-autoscaling-hpa-reconciler
+title: HPA Replica Recommendation Reconciler
+mode: code
+category: Kubernetes
+difficulty: medium
+points: 100
+tags: [hpa, autoscaling, metrics, kubernetes]
+time_limit_ms: 2000
+memory_limit_mb: 128

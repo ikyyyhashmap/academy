@@ -1,0 +1,18 @@
+# BGP homelab
+
+## Problem
+Two upstream ISPs with different prefixes.
+Failover must be automatic without human intervention.
+
+## Topology
+| Node | ASN |
+|---|---|
+| r1 | 65001 |
+
+## Verification
+```
+$ ping -c 3 10.20.0.2
+```
+
+## Design Decisions
+- Use iBGP between edge routers because the core is a single L3 domain.

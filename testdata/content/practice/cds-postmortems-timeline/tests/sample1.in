@@ -1,0 +1,12 @@
+8
+00:10 deploy deploy-v42
+00:40 config CHANGE payment-db-pool=5
+01:05 prom ALERT high_error_rate
+01:20 chat page-oncall
+01:35 chat ic-assigned
+02:05 chat MITIGATE traffic-shifted
+02:10 chat customer-update
+03:00 chat resolved
+2
+AI-1 pay-team 2026-02-01 done
+AI-2 - 2026-02-10 open be more careful next time

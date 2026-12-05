@@ -1,0 +1,9 @@
+3
+p1 kind=Deployment rule=hostPath=true
+p2 kind=Pod rule=hostNetwork=true
+p3 kind=* image=ghcr.io/* rule=tag=latest
+mode Enforce
+Pod a ghcr.io/o/a tag=latest hostNetwork=true
+Deployment b docker.io/o/b hostPath=true
+Deployment c ghcr.io/o/c hostPath=true
+Pod d docker.io/o/d tag=latest hostNetwork=false

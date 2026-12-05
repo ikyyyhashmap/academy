@@ -1,0 +1,8 @@
+MODE Audit
+web ALLOWED
+app ALLOWED
+MODE Warn
+job ALLOWED
+MODE Enforce
+app ALLOWED
+job ALLOWED

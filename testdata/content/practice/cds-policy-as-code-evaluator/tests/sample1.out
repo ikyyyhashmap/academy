@@ -1,0 +1,2 @@
+DENY require-owner team-b/worker missing label owner
+RESULT 1 denied

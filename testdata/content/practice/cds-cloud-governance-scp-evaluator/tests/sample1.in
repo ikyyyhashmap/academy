@@ -1,0 +1,23 @@
+3
+level root
+2
+Deny a:* r:* c:aws:RequestedRegion=StringEquals:cn-north-1
+Allow a:* r:*
+level ou-prod
+2
+Allow a:* r:*
+Deny a:ec2:* r:* c:aws:MultiFactorAuthPresent=StringEquals:false
+level account-1
+2
+Allow a:s3:*,dynamodb:* r:*
+Allow a:ec2:* r:arn:aws:ec2:us-east-1:1:instance/*
+2
+aws:RequestedRegion us-east-1
+aws:MultiFactorAuthPresent false
+6
+s3:GetObject arn:aws:s3:::prod-bucket/a
+ec2:StartInstances arn:aws:ec2:us-east-1:1:instance/i-1
+dynamodb:GetItem arn:aws:dynamodb:us-east-1:1:table/t
+iam:CreateUser arn:aws:iam::1:user/u
+s3:GetObject arn:aws:s3:::other-bucket/a
+ec2:DescribeInstances arn:aws:ec2:us-east-1:1:instance/i-1

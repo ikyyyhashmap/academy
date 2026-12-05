@@ -1,0 +1,13 @@
+2
+ClusterRoleBinding ClusterRole cr
+subjects sa:kube-system:ci
+rules get;secret;core;-
+RoleBinding ClusterRole r
+namespace ns1
+subjects group:system:masters
+rules get,watch;node;core;-
+4
+ci - get secret core any -
+x system:masters get node core ns1 -
+x system:masters get node core ns2 -
+y - get secret core any -

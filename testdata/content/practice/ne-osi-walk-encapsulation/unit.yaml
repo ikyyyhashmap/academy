@@ -1,0 +1,9 @@
+slug: ne-osi-walk-encapsulation
+title: 'Encapsulation Walk: TCP Segmentation & Wire Overhead'
+mode: code
+category: Networking (CS)
+difficulty: medium
+points: 100
+tags: [encapsulation, mtu, tcp, ethernet]
+time_limit_ms: 2000
+memory_limit_mb: 128

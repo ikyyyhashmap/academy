@@ -1,0 +1,9 @@
+slug: cds-cd-deployment-promoter
+title: "Promotion Pipeline: Environments, Approvals and Rollback"
+mode: code
+category: CI/CD & GitOps
+difficulty: medium
+points: 100
+tags: [cd, environments, approvals, promotion]
+time_limit_ms: 2000
+memory_limit_mb: 128

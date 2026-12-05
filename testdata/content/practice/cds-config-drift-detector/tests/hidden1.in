@@ -1,0 +1,3 @@
+ignore
+D a aws_s3_bucket versioning=Enabled
+A a aws_s3_bucket versioning=Enabled

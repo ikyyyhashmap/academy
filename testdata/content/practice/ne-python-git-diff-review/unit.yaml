@@ -1,0 +1,9 @@
+slug: ne-python-git-diff-review
+title: 'Review a Unified Diff of Device Configs'
+mode: code
+category: Network Automation
+difficulty: easy
+points: 60
+tags: [git, diff, parser, automation]
+time_limit_ms: 2000
+memory_limit_mb: 128

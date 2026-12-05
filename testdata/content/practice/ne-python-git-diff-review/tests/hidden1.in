@@ -1,0 +1,8 @@
+diff --git a/sw1/vlans.conf b/sw1/vlans.conf
+--- a/sw1/vlans.conf
++++ b/sw1/vlans.conf
+@@ -2,3 +2,3 @@
+ vlan 10
+-vlan 20
++vlan 21
+ vlan 30

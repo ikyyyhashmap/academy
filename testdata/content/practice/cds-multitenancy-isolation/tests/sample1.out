@@ -1,0 +1,7 @@
+web ADMITTED tenant=red
+api REJECTED cpu-quota 0+3>2
+side ADMITTED tenant=red
+FLOW shop-a->shared ALLOWED
+QUOTA shared cpu=6/8
+QUOTA shop-a cpu=2/4
+QUOTA shop-b cpu=0/2

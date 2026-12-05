@@ -1,0 +1,5 @@
+now 2026-02-02
+policy x kind=CronJob ns=* require-label=owner
+policy y kind=Deployment ns=ns-* forbid-label=latest
+resource Deployment ns/x labels=latest=true
+resource Deployment ns/x labels=team=core

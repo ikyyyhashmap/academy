@@ -1,0 +1,6 @@
+saturation_rps 0
+effective_capacity_rps 0
+headroom_rps 0
+weeks_to_saturation 0
+servers_needed unknown
+verdict OVER_CAPACITY

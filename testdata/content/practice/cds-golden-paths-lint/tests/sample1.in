@@ -1,0 +1,11 @@
+service: {{ name }}
+owner: {{ owner }}
+repo: services/{{ name }}
+---
+2
+checkout
+name=checkout owner=team-pay
+none
+banner
+name=banner owner=team-growth
+oncall-override

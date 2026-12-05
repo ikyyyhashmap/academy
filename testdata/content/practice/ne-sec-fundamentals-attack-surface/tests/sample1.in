@@ -1,0 +1,13 @@
+3
+internet 0
+dmz 30
+core 90
+3
+web dmz 2 443/tcp 22/tcp
+db core 1 5432/tcp
+bastion core 2 22/tcp 443/tcp
+4
+internet dmz 1 443/tcp
+dmz core 1 5432/tcp
+internet core 1 443/tcp
+dmz dmz 1 22/tcp

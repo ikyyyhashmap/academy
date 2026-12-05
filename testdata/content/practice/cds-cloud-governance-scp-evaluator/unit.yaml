@@ -1,0 +1,9 @@
+slug: cds-cloud-governance-scp-evaluator
+title: Service Control Policy Guardrail Evaluator
+mode: code
+category: Cloud Platform
+difficulty: medium
+points: 100
+tags: [organizations, scp, landing-zone, guardrails]
+time_limit_ms: 2000
+memory_limit_mb: 128

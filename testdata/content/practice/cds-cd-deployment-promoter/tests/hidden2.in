@@ -1,0 +1,15 @@
+4
+dev tests=
+stage tests=e2e approval=qa
+canary approval=sre
+prod tests=smoke approval=sre,sec
+v dev deploy
+v stage pass e2e
+v stage approved qa
+v stage deploy
+v canary deploy
+v canary approved sre
+v canary deploy
+v prod approved sre
+v prod pass smoke
+v prod deploy

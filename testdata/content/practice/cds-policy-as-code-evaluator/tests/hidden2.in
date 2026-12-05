@@ -1,0 +1,6 @@
+now 2026-06-15
+policy a kind=Pod ns=prod-* require-label=team,runbook
+policy b kind=DaemonSet ns=* forbid-label=debug
+resource Pod prod-eu/web labels=team=shop
+resource DaemonSet kube-system/cni labels=debug=true
+exception a prod-eu/web 2026-12-31

@@ -20,6 +20,8 @@ nodes:
   - Explain Network Engineering Career & Study Map in your own words and trace how it interacts with adjacent layers.
   - Verify Network Engineering Career & Study Map hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-orientation-study-dag
 - id: ne-lab-setup
   title: 'Home Lab: GNS3, EVE-NG, Containerlab & CML'
   summary: Stand up reproducible virtual labs with FRR, Arista cEOS, Nokia SR Linux, MikroTik CHR, and Linux nodes so every
@@ -38,6 +40,8 @@ nodes:
   - 'Explain Home Lab: GNS3, EVE-NG, Containerlab & CML in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Home Lab: GNS3, EVE-NG, Containerlab & CML hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - ne-lab-setup-bringup
 - id: ne-linux-toolbox
   title: Linux, iproute2 & Packet Tooling
   summary: Use ip, ss, tc, tcpdump, iperf3, nmap, conntrack, and network namespaces as daily diagnostic instruments.
@@ -55,6 +59,8 @@ nodes:
   - Explain Linux, iproute2 & Packet Tooling in your own words and trace how it interacts with adjacent layers.
   - Verify Linux, iproute2 & Packet Tooling hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ne-linux-toolbox-diagnostics
 - id: ne-python-git
   title: Python, Git, JSON & YAML for Network Engineers
   summary: Read and write structured data, version configurations and scripts, and automate repetitive verification without
@@ -73,6 +79,8 @@ nodes:
   - Explain Python, Git, JSON & YAML for Network Engineers in your own words and trace how it interacts with adjacent layers.
   - Verify Python, Git, JSON & YAML for Network Engineers hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - ne-python-git-diff-review
 - id: ne-osi-walk
   title: OSI/TCP-IP Model & Encapsulation Walk
   summary: Follow one HTTP request from application data to bits and back, including headers, MTU, ARP/ND, and path selection.
@@ -90,6 +98,8 @@ nodes:
   - Explain OSI/TCP-IP Model & Encapsulation Walk in your own words and trace how it interacts with adjacent layers.
   - Verify OSI/TCP-IP Model & Encapsulation Walk hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ne-osi-walk-encapsulation
 - id: ne-tcp-udp
   title: TCP, UDP, Ports & Flow Control
   summary: Understand handshakes, windowing, retransmission, congestion control, UDP behavior, and how stateful devices track
@@ -108,6 +118,8 @@ nodes:
   - Explain TCP, UDP, Ports & Flow Control in your own words and trace how it interacts with adjacent layers.
   - Verify TCP, UDP, Ports & Flow Control hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ne-tcp-udp-receiver-window
 - id: ne-physical
   title: Cabling, Optics, PoE & the Physical Layer
   summary: Choose copper, multimode, and single-mode media; read optic budgets, connector types, PoE classes, and structured-cabling
@@ -127,6 +139,8 @@ nodes:
   - Explain Cabling, Optics, PoE & the Physical Layer in your own words and trace how it interacts with adjacent layers.
   - Verify Cabling, Optics, PoE & the Physical Layer hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-physical-link-budget
 - id: ne-ethernet
   title: Ethernet, MAC Addressing & Frame Forwarding
   summary: Trace a frame through learning, flooding, forwarding, and aging; understand EtherTypes, FCS, jumbo frames, and
@@ -201,6 +215,8 @@ nodes:
   - Explain Wi-Fi 6/6E/7, RF & Controller Architecture in your own words and trace how it interacts with adjacent layers.
   - Verify Wi-Fi 6/6E/7, RF & Controller Architecture hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-wireless-channel-plan
 - id: ne-optical
   title: 'Optical Transport: DWDM, OTN & Coherent Optics'
   summary: Plan wavelengths, optical budgets, ROADM/OADM rings, OTN framing, and coherent line rates for metro and long-haul
@@ -219,6 +235,8 @@ nodes:
   - 'Explain Optical Transport: DWDM, OTN & Coherent Optics in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Optical Transport: DWDM, OTN & Coherent Optics hands-on in a lab or minimal reproducible example and record one
     common failure mode.'
+  unit_slugs:
+  - ne-optical-dwdm-grid
 - id: ne-access-networks
   title: 'Access Networks: PON, DOCSIS & Fixed Wireless'
   summary: Compare GPON, XGS-PON, 25G/50G-PON, DOCSIS, DSL, and fixed wireless access, including subscriber VLAN/VC models
@@ -256,6 +274,8 @@ nodes:
   - Explain NTP, PTP & Network Synchronization in your own words and trace how it interacts with adjacent layers.
   - Verify NTP, PTP & Network Synchronization hands-on in a lab or minimal reproducible example and record one common failure
     mode.
+  unit_slugs:
+  - ne-network-time-clock-filter
 - id: ne-vlan
   title: VLANs, 802.1Q Trunking & Inter-VLAN Routing
   summary: Segment broadcast domains, design trunk/native VLAN policy, and route between VLANs with SVIs or router-on-a-stick.
@@ -1552,6 +1572,8 @@ nodes:
   - 'Explain Kubernetes Networking: CNI, Services & eBPF in your own words and trace how it interacts with adjacent layers.'
   - 'Verify Kubernetes Networking: CNI, Services & eBPF hands-on in a lab or minimal reproducible example and record one common
     failure mode.'
+  unit_slugs:
+  - ne-k8s-net-service-policy
 - id: ne-edge-cdn
   title: Edge, CDN, DNS Traffic Management & DDoS Absorption
   summary: Place caching and scrubbing close to users, steer with DNS/anycast, and understand origin shielding and cache-key
@@ -1591,6 +1613,8 @@ nodes:
   - Explain Network Security Threat Model & Attack Surface in your own words and trace how it interacts with adjacent layers.
   - Verify Network Security Threat Model & Attack Surface hands-on in a lab or minimal reproducible example and record one
     common failure mode.
+  unit_slugs:
+  - ne-sec-fundamentals-attack-surface
 - id: ne-acl-firewall
   title: ACLs, Stateful Firewalls & Security Zones
   summary: Write least-privilege ACLs, reason about state and asymmetric paths, and design inside/outside/DMZ zone policy.
@@ -2062,6 +2086,8 @@ nodes:
   - Explain Change Management, Runbooks & Documentation in your own words and trace how it interacts with adjacent layers.
   - Verify Change Management, Runbooks & Documentation hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-change-mgmt-risk-gate
 - id: ne-design-enterprise
   title: Enterprise Network Design & High Availability
   summary: Design campus and branch hierarchies with redundant distribution, FHRP, LAG, routing boundaries, and wireless integration.
@@ -2214,6 +2240,8 @@ nodes:
   - Explain Vendor Landscape & Certification Paths in your own words and trace how it interacts with adjacent layers.
   - Verify Vendor Landscape & Certification Paths hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-vendors-certs-path-planner
 - id: ne-career
   title: Portfolio, Interviews & Consulting Skills
   summary: Present lab work and design decisions, handle scenario interviews, write clear assessments, and build a credible
@@ -2229,6 +2257,8 @@ nodes:
   - Explain Portfolio, Interviews & Consulting Skills in your own words and trace how it interacts with adjacent layers.
   - Verify Portfolio, Interviews & Consulting Skills hands-on in a lab or minimal reproducible example and record one common
     failure mode.
+  unit_slugs:
+  - ne-career-portfolio-validator
 - id: ne-capstone-enterprise
   title: 'Capstone: Multi-Site Enterprise'
   summary: Deliver a resilient multi-site enterprise with dual-stack routing, wireless, segmentation, VPN, monitoring, and

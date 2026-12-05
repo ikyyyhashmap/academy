@@ -1,0 +1,7 @@
+dashboard teams=2/4 adoption=50% net_hours=-1
+pipeline teams=2/4 adoption=50% net_hours=5
+toil_before 66 toil_after 54 reduction 12
+checkout engineers=5 toil_before=20 toil_after=16 load=LOW
+data engineers=2 toil_before=12 toil_after=10 load=HIGH
+payments engineers=6 toil_before=30 toil_after=24 load=LOW
+search engineers=3 toil_before=4 toil_after=4 load=LOW

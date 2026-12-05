@@ -1,0 +1,32 @@
+nodes:
+  - id: r1
+    label: R1-Lab
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.60.11/24
+  - id: r2
+    label: R2-Lab
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.60.12/24
+links:
+  - id: l1
+    a: r1:eth1
+    b: r2:eth1
+    subnet: 172.30.60.0/30
+objectives:
+  - id: obj-addr
+    description: Link and loopback addresses match the topology table on both routers
+    weight: 30
+  - id: obj-static
+    description: Static /32 routes to the peer loopback via the p2p link on both routers
+    weight: 25
+  - id: obj-dataplane
+    description: Loopback-to-loopback ping succeeds in both directions
+    weight: 25
+  - id: obj-loopback
+    description: eth1 MTU is 1500 on r1
+    weight: 10
+  - id: obj-hostname
+    description: Both nodes carry their lab hostnames r1 and r2
+    weight: 10

@@ -1,0 +1,9 @@
+slug: cds-policy-as-code-evaluator
+title: "Policy-as-Code Evaluator with Expiring Exceptions"
+mode: code
+category: Security & Compliance
+difficulty: medium
+points: 100
+tags: [opa, rego, kyverno, policy, admission]
+time_limit_ms: 2000
+memory_limit_mb: 128

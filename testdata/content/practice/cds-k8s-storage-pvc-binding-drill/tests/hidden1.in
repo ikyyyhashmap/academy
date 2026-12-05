@@ -1,0 +1,9 @@
+2
+a std 5 ReadWriteOnce -
+b std 8 ReadWriteMany+ReadWriteOnce env=prod
+1
+std - Immediate
+3
+p1 std 5 ReadWriteOnce Filesystem env=prod
+p2 std 5 ReadWriteOnce Filesystem -
+p3 std 6 ReadWriteOnce Filesystem -

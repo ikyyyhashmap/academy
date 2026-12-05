@@ -1,0 +1,7 @@
+3 3
+one 1 10
+two 3 0
+three 100 1
+alpha 10 10 one,two
+beta 10 10 three
+gamma 0 0 one,two,three

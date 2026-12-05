@@ -1,0 +1,5 @@
+~ app
+  type: aws_launch_template -> aws_instance
+~ cache
+  cluster.cache_nodes: 1 -> 2
+Plan: 0 to add, 2 to change, 0 to destroy.

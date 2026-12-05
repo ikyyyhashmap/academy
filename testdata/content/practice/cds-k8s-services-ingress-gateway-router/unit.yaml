@@ -1,0 +1,9 @@
+slug: cds-k8s-services-ingress-gateway-router
+title: Gateway API HTTPRoute Router Simulator
+mode: code
+category: Kubernetes
+difficulty: medium
+points: 100
+tags: [gateway-api, httproute, ingress, routing]
+time_limit_ms: 2000
+memory_limit_mb: 128

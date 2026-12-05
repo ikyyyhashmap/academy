@@ -1,0 +1,5 @@
+templates teams=2/3 adoption=66% net_hours=16
+toil_before 58 toil_after 40 reduction 18
+a engineers=4 toil_before=8 toil_after=0 load=LOW
+b engineers=2 toil_before=50 toil_after=40 load=HIGH
+c engineers=1 toil_before=0 toil_after=0 load=LOW

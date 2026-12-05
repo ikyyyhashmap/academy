@@ -1,0 +1,5 @@
+b allow
+b allow
+a allow
+a deny (egress)
+a deny (egress)

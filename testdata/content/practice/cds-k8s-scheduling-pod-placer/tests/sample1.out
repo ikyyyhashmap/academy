@@ -1,0 +1,4 @@
+web node-a
+api node-b
+batch PENDING
+db node-a

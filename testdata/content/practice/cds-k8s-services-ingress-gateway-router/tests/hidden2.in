@@ -1,0 +1,12 @@
+4
+h.io /a b1
+h.io /a/b b2
+h.io /a/b/ b3
+h.io / b4
+6
+h.io /a
+h.io /a/b
+h.io /a/b/c
+h.io /a/bc
+h.io /a/b/c/d
+h.io /

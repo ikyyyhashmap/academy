@@ -1,0 +1,4 @@
+p ADMITTED tenant=t
+q REJECTED cpu-quota 5+1>5
+FLOW only->only ALLOWED
+QUOTA only cpu=5/5

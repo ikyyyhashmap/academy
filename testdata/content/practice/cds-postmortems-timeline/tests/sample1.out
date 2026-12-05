@@ -1,0 +1,7 @@
+detected_at 01:05
+mitigated_at 02:05
+impact_minutes 60
+changes_before_alert 1
+SUSPECT 00:40 config payment-db-pool=5
+actions 2 open 1 unowned 1 undated 0
+blamey_action_items 0

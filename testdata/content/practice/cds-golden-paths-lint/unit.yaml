@@ -1,0 +1,9 @@
+slug: cds-golden-paths-lint
+title: "Golden Path Template Rendering and Escape Hatch Lint"
+mode: code
+category: CI/CD & GitOps
+difficulty: medium
+points: 100
+tags: [golden-path, templates, scaffolding, escape-hatch]
+time_limit_ms: 2000
+memory_limit_mb: 128

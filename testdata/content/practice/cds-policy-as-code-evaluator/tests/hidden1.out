@@ -1,0 +1,2 @@
+DENY all default/x missing label cost-center
+RESULT 1 denied

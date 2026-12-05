@@ -1,0 +1,9 @@
+8 2
+web sha256:aaa v1 0
+web sha256:bbb v2 0
+api sha256:ccc v1 0
+web sha256:aaa v1 0
+web sha256:ddd v3 1
+api sha256:eee v2 0
+api sha256:fff v3 0
+web sha256:bbb latest 0

@@ -1,0 +1,9 @@
+slug: cds-deployment-strategies-simulator
+title: "Progressive Delivery Step Controller with Abort"
+mode: code
+category: CI/CD & GitOps
+difficulty: easy
+points: 60
+tags: [canary, progressive-delivery, blue-green, rollback]
+time_limit_ms: 2000
+memory_limit_mb: 128

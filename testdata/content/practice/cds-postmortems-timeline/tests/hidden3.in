@@ -1,0 +1,7 @@
+3
+09:00 chat routine-deploy
+09:30 prom ALERT error-budget-burn
+10:00 chat MITIGATE rolled-back
+2
+AI-1 pay-team 2026-03-01 done
+AI-2 db-team 2026-03-05 open engineer forgot to check

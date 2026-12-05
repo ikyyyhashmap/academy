@@ -1,0 +1,9 @@
+slug: cds-multicloud-portability-scoring
+title: Multi-Cloud Portability and Egress Cost Scorer
+mode: code
+category: Platform Architecture
+difficulty: hard
+points: 150
+tags: [multicloud, portability, egress, architecture]
+time_limit_ms: 2000
+memory_limit_mb: 128

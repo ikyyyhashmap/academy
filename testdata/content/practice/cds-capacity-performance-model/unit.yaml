@@ -1,0 +1,9 @@
+slug: cds-capacity-performance-model
+title: "Capacity Model: Saturation Point and Headroom Forecast"
+mode: code
+category: SRE & Reliability
+difficulty: medium
+points: 100
+tags: [capacity-planning, load-testing, headroom, forecasting]
+time_limit_ms: 2000
+memory_limit_mb: 128

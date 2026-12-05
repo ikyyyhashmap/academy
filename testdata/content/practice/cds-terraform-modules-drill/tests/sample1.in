@@ -1,0 +1,5 @@
+4
+app | network.vpc_id, db.endpoint | url
+network | - | vpc_id
+db | network.vpc_id | endpoint, password
+monitor | app.url, app.health | dashboard

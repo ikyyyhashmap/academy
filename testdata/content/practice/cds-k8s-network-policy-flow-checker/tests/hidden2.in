@@ -1,0 +1,13 @@
+3
+a ns 10.0.0.1 app=a
+b ns 10.0.0.2 app=b
+c ns 10.0.0.3 app=c
+1
+p ns app=a Ingress,Egress
+in ipblock 10.0.0.0/29 except 10.0.0.2/32 ANY
+out ipblock 10.0.0.0/30 80
+4
+b a 80
+c a 80
+a b 80
+a c 80

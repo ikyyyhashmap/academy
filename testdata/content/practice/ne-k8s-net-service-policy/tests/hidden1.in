@@ -1,0 +1,20 @@
+PODS 3
+a default 10.0.0.1 x=1
+b default 10.0.0.2 y=2
+c other 10.0.0.3 z=3
+NS 1
+default p=q
+SVC 1
+sv default sel:0 end:2 b c
+POL 2
+pod:1 y=2 types:2 Ingress Egress rules:2
+from 1 pod:0 ns:1 p=q ports:0
+to 1 pod:1 x=1 ports:1 80/tcp
+pod:1 z=3 types:1 Egress rules:1
+to 1 pod:1 y=2 ports:0
+CONN 5
+a sv 80 tcp
+a sv 81 tcp
+b a 80 tcp
+c a 443 tcp
+b a 81 tcp

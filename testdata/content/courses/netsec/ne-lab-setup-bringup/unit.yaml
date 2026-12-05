@@ -1,0 +1,9 @@
+slug: ne-lab-setup-bringup
+title: 'Reproducible Lab Bring-Up: Addresses, Loopbacks & Static Routes'
+mode: network
+category: Network Automation
+difficulty: easy
+points: 100
+tags: [home-lab, containerlab, addressing, static-routes, fundamentals]
+topology: topology.yaml
+grader: grade.sh

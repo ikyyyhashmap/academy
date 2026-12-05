@@ -1,0 +1,9 @@
+slug: cds-config-drift-detector
+title: "Configuration Drift Detector: Desired vs Actual Plan"
+mode: code
+category: IaC & Terraform
+difficulty: medium
+points: 100
+tags: [drift, reconciliation, terraform, iac]
+time_limit_ms: 2000
+memory_limit_mb: 128

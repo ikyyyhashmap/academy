@@ -1,0 +1,9 @@
+slug: cds-cloud-storage-lifecycle-cost-planner
+title: Object Storage Lifecycle and Cost Planner
+mode: code
+category: Cloud Platform
+difficulty: medium
+points: 100
+tags: [s3, lifecycle, storage-classes, cost]
+time_limit_ms: 2000
+memory_limit_mb: 128

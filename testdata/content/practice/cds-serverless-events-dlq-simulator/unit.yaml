@@ -1,0 +1,9 @@
+slug: cds-serverless-events-dlq-simulator
+title: Queue Consumer Retry and DLQ Simulator
+mode: code
+category: Cloud Platform
+difficulty: medium
+points: 100
+tags: [serverless, queues, dlq, event-driven]
+time_limit_ms: 2000
+memory_limit_mb: 128

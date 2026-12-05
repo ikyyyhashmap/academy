@@ -1,0 +1,5 @@
+rtr1/interfaces.conf +2 -1
+rtr1/snmp.conf +2 -0 new
+files 2
+added 4
+removed 1

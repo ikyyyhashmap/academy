@@ -1,0 +1,5 @@
+ignore tags
+D app aws_instance type=t3.small,monitoring=true
+A app aws_launch_template type=t3.small,monitoring=true
+D cache aws_elasticache cluster.cache_nodes=2
+A cache aws_elasticache cluster.cache_nodes=1

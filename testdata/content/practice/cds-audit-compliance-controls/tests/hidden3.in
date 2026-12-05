@@ -1,0 +1,8 @@
+3
+S1 setting logging
+S2 verb exec
+S3 actor root
+today 1000
+retention 365
+setting logging enabled 900
+event 900 root exec pod

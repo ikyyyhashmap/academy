@@ -1,0 +1,9 @@
+slug: cds-self-service-claims
+title: "Self-Service Claims: Quota, TTL and Expiry Accounting"
+mode: code
+category: Platform Architecture
+difficulty: easy
+points: 60
+tags: [self-service, crossplane, quota, ttl]
+time_limit_ms: 2000
+memory_limit_mb: 128

@@ -1,0 +1,13 @@
+6 6
+eth 1
+linux 1
+tcp 1
+ospf 2
+bgp 3
+ipv6 2
+eth tcp
+linux ospf
+tcp ospf
+ospf bgp
+tcp ipv6
+ipv6 bgp

@@ -1,0 +1,10 @@
+PODS 2
+s default 10.0.0.1 t=s
+d default 10.0.0.2 t=d
+NS 0
+SVC 0
+POL 1
+pod:1 t=s types:1 Egress rules:1
+to 1 ip:1 0.0.0.0/0 except:1 10.0.0.2/32 ports:0
+CONN 1
+s d 443 tcp

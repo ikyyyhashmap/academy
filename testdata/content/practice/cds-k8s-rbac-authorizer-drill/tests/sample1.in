@@ -1,0 +1,19 @@
+3
+ClusterRoleBinding ClusterRole view
+subjects group:devs
+rules get,list;pod,service;core;-
+RoleBinding Role reader
+namespace team-a
+subjects user:alice sa:team-a:deployer
+rules get;pod;core;web-1 get,list;configmap;core;-
+RoleBinding ClusterRole editor
+namespace team-b
+subjects group:ops
+rules *;*;*;-
+6
+alice - get pod core team-a web-1
+alice - get pod core team-a web-2
+bob devs get pod core team-z -
+deployer - get pod core team-a web-1
+carol ops delete deployment apps team-b -
+carol ops delete deployment apps team-c -

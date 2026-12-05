@@ -1,0 +1,9 @@
+slug: cds-multitenancy-isolation
+title: "Tenant Isolation: Quotas and Cross-Tenant Network Policy"
+mode: code
+category: Kubernetes
+difficulty: medium
+points: 100
+tags: [multi-tenancy, resourcequota, networkpolicy, isolation]
+time_limit_ms: 2000
+memory_limit_mb: 128

@@ -1,0 +1,9 @@
+FLOW ns1->ns2 ALLOWED
+FLOW ns1->ns3 ALLOWED
+FLOW ns2->ns4 DENIED cross-tenant
+FLOW ns3->ns4 ALLOWED
+FLOW ns4->ns1 DENIED cross-tenant
+QUOTA ns1 cpu=0/10
+QUOTA ns2 cpu=0/10
+QUOTA ns3 cpu=0/10
+QUOTA ns4 cpu=0/10

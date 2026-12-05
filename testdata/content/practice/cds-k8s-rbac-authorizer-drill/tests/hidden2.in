@@ -1,0 +1,9 @@
+1
+RoleBinding Role r
+namespace ns
+subjects user:u
+rules get;pod;core;pod-a get;pod;core;pod-b
+3
+u - get pod core ns pod-a
+u - get pod core ns pod-c
+u - list pod core ns pod-a

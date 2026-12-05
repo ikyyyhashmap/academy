@@ -1,0 +1,6 @@
+1
+spec.containers:name
+{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"web","labels":{"app":"web","tier":"base"}},"spec":{"replicas":2,"containers":[{"name":"web","image":"nginx:1.25","ports":[{"containerPort":80}]}]}}
+2
+{"spec":{"replicas":4,"containers":[{"name":"web","image":"nginx:1.27"}]}}
+{"metadata":{"labels":{"tier":"prod","env":"blue"}},"spec":{"containers":[{"name":"sidecar","image":"envoy:1.30"}]}}

@@ -1,0 +1,9 @@
+slug: cds-helm-kustomize-overlay-merger
+title: Kustomize Overlay Strategic Merge Simulator
+mode: code
+category: Kubernetes
+difficulty: medium
+points: 100
+tags: [kustomize, helm, overlays, manifests]
+time_limit_ms: 2000
+memory_limit_mb: 128

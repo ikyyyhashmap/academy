@@ -1,0 +1,5 @@
+MODE Enforce
+a DENIED p2,p3
+b DENIED p1
+c DENIED p1
+d ALLOWED

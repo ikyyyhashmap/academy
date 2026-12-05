@@ -1,0 +1,14 @@
+2
+level root
+2
+Allow a:* r:*
+Deny na:s3:*,iam:* r:*
+level account-9
+1
+Allow a:s3:*,iam:*,ec2:*,logs:* r:*
+0
+4
+s3:GetObject arn:aws:s3:::b/x
+iam:CreateUser arn:aws:iam::1:user/u
+ec2:RunInstances arn:aws:ec2:us-east-1:1:instance/i
+logs:CreateLogGroup arn:aws:logs:us-east-1:1:*

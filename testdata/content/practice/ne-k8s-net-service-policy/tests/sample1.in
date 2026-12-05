@@ -1,0 +1,17 @@
+PODS 3
+web default 10.0.0.1 app=web tier=front
+api default 10.0.0.2 app=api
+db prod 10.0.1.3 app=db
+NS 2
+default env=dev
+prod env=prod
+SVC 2
+api default sel:1 app=api end:1 api
+db-svc prod sel:1 app=db end:0
+POL 1
+pod:1 app=api types:1 Ingress rules:1
+from 1 pod:1 app=web ports:0
+CONN 3
+web api 8080 tcp
+db api 8080 tcp
+web db-svc 5432 tcp

@@ -1,0 +1,6 @@
+checkout RENDERED
+  owner: team-pay
+  repo: services/checkout
+banner RENDERED escape-hatch=oncall-override waiver=REQUIRED
+  owner: team-growth
+  repo: services/banner

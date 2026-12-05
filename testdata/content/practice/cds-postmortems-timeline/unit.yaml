@@ -1,0 +1,9 @@
+slug: cds-postmortems-timeline
+title: "Postmortem Evidence Timeline and Action-Item Audit"
+mode: code
+category: SRE & Reliability
+difficulty: medium
+points: 100
+tags: [postmortem, blameless, timeline, action-items]
+time_limit_ms: 2000
+memory_limit_mb: 128

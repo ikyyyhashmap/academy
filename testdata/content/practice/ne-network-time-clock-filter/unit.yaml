@@ -1,0 +1,9 @@
+slug: ne-network-time-clock-filter
+title: 'NTPv4 Clock Filter & Source Selection'
+mode: code
+category: SRE & Reliability
+difficulty: medium
+points: 100
+tags: [ntp, time-sync, algorithms, troubleshooting]
+time_limit_ms: 2000
+memory_limit_mb: 128

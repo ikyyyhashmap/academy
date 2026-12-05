@@ -1,0 +1,9 @@
+slug: ne-sec-fundamentals-attack-surface
+title: 'Trust Boundary & Attack Surface Map'
+mode: code
+category: Network Security
+difficulty: medium
+points: 100
+tags: [threat-model, attack-surface, trust-boundaries, risk]
+time_limit_ms: 2000
+memory_limit_mb: 128

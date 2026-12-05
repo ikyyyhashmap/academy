@@ -1,0 +1,8 @@
+c1 PROVISIONED expires_at 130
+c2 PROVISIONED expires_at 130
+c3 PROVISIONED expires_at 580
+c4 PROVISIONED expires_at 110
+c5 DENIED quota bucket limit 1 used 1
+USAGE blue db 1/2
+USAGE red bucket 1/1
+USAGE red db 2/2

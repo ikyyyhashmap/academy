@@ -1,0 +1,9 @@
+slug: cds-finops-allocation
+title: "FinOps Cost Allocation, Budget Status and Unit Cost"
+mode: code
+category: Cloud Platform
+difficulty: easy
+points: 60
+tags: [finops, cost-allocation, budgets, unit-economics]
+time_limit_ms: 2000
+memory_limit_mb: 128

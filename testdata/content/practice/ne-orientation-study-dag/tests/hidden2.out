@@ -1,0 +1,3 @@
+Phase 1: a b
+Phase 2: c d
+Critical path: 2 a -> c

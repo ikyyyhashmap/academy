@@ -1,0 +1,7 @@
+6
+core | - | net_id, role_arn
+cluster | core.net_id | kubeconfig
+workers | cluster.kubeconfig, core.role_arn | nodes
+apps | workers.nodes | urls
+dash | apps.urls | panel
+broken | dash.missing | out

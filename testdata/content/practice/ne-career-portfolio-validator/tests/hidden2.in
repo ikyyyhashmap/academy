@@ -1,0 +1,14 @@
+## PROBLEM
+a
+b
+## TOPOLOGY
+```text
+r1 --- r2
+```
+## VERIFICATION
+$ show ip route
+$ ping
+## DESIGN DECISIONS
+- chose ospf because the team knows it
+## References
+- RFC 4271

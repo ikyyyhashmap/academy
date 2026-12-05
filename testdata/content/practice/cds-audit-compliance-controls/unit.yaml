@@ -1,0 +1,9 @@
+slug: cds-audit-compliance-controls
+title: "Compliance Evidence Collector with Retention Window"
+mode: code
+category: Security & Compliance
+difficulty: medium
+points: 100
+tags: [audit-logging, compliance-as-code, evidence, controls]
+time_limit_ms: 2000
+memory_limit_mb: 128

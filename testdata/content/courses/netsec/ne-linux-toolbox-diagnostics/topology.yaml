@@ -1,0 +1,44 @@
+nodes:
+  - id: h1
+    label: H1-Client
+    kind: pc
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.50.11/24
+  - id: h2
+    label: H2-Server
+    kind: server
+    image: forgejo.lan/academy/alpine-net:latest
+    mgmt_ip: 10.20.50.12/24
+  - id: r1
+    label: R1-Gateway
+    kind: router
+    image: forgejo.lan/academy/frr-lab:10.1
+    mgmt_ip: 10.20.50.10/24
+links:
+  - id: l1
+    a: h1:eth1
+    b: r1:eth1
+    subnet: 172.30.50.0/30
+  - id: l2
+    a: h2:eth1
+    b: r1:eth2
+    subnet: 172.30.51.0/30
+objectives:
+  - id: obj-addr
+    description: All four link interfaces carry the addresses from the topology table
+    weight: 25
+  - id: obj-ping
+    description: H1 can reach H2 (172.30.51.2) across R1
+    weight: 25
+  - id: obj-route
+    description: H1 has a default route via 172.30.50.2 dev eth1
+    weight: 10
+  - id: obj-forward
+    description: IPv4 forwarding is enabled on R1
+    weight: 10
+  - id: obj-sock
+    description: R1 listens on 172.30.50.2:8080 and answers HTTP from H1
+    weight: 15
+  - id: obj-tcpdump
+    description: /tmp/h1-eth1.pcap on H1 contains ICMP echo requests captured live
+    weight: 15

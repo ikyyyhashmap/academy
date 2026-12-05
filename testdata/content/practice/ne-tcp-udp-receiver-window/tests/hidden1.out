@@ -1,0 +1,9 @@
+ACK 0 30
+ACK 0 20
+ACK 40 50
+ACK 50 50
+ACK 50 50
+delivered 50
+duplicates 1
+drops 0
+out-of-order 2

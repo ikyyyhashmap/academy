@@ -1,0 +1,8 @@
+ACK 0 0
+ACK 15 10
+ACK 15 10
+WINDOW 100
+delivered 15
+duplicates 1
+drops 0
+out-of-order 1

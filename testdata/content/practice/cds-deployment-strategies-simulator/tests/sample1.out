@@ -1,0 +1,6 @@
+PASS at 5%
+SHIFT 5->25
+HOLD
+BLOCKED no passing report
+ROLLED BACK at 25%
+FINAL weight=0 state=ROLLED_BACK

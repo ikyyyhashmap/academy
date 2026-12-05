@@ -1,0 +1,18 @@
+3
+dev tests=unit
+staging tests=integration approval=qa-lead
+prod tests=smoke approval=oncall,security
+sha-a dev pass unit
+sha-a dev deploy
+sha-a staging pass integration
+sha-a staging approved qa-lead
+sha-a staging deploy
+sha-a prod deploy
+sha-a prod pass smoke
+sha-a prod approved oncall
+sha-a prod approved security
+sha-a prod deploy
+sha-b staging deploy
+sha-b dev pass unit
+sha-b dev deploy
+sha-b dev deploy

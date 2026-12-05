@@ -1,0 +1,11 @@
+2
+dev tests=unit,lint
+prod tests=smoke approval=a,b
+x dev pass unit
+x dev deploy
+x prod approved a
+x prod approved b
+x prod pass smoke
+x prod deploy
+x dev pass lint
+x prod deploy

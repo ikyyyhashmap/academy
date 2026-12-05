@@ -1,0 +1,10 @@
+2
+payments 1000
+search 500
+5
+payments api 400
+payments web 300
+search idx 400
+payments auth 50
+search crawl 150
+10000

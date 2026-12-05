@@ -1,0 +1,9 @@
+slug: cds-platform-engineering-scorecard
+title: "Platform Adoption and Cognitive Load Scorecard"
+mode: code
+category: Platform Architecture
+difficulty: medium
+points: 100
+tags: [platform-engineering, adoption, cognitive-load, scorecard]
+time_limit_ms: 2000
+memory_limit_mb: 128

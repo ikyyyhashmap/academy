@@ -1,0 +1,13 @@
+3
+pv-small fast 10 ReadWriteOnce+ReadOnlyMany tier=gold
+pv-med fast 50 ReadWriteOnce tier=silver
+pv-wide slow 20 ReadWriteMany+ReadWriteOnce -
+2
+fast csi.example.com Immediate
+slow - Immediate
+5
+data1 fast 10 ReadWriteOnce Filesystem -
+data2 fast 10 ReadWriteOnce Filesystem tier=gold
+data3 fast 20 ReadWriteOnce Filesystem -
+shared slow 20 ReadWriteMany Filesystem -
+late fast 5 ReadWriteOnce Filesystem -

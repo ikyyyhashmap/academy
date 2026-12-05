@@ -1,0 +1,3 @@
+cache score=60 tier=tier2 depth=0 missing=runbook,oncall
+db score=100 tier=critical depth=0 missing=none
+web score=100 tier=tier2 depth=1 missing=none

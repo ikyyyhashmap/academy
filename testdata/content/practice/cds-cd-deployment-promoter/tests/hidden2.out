@@ -1,0 +1,5 @@
+v dev OK
+v stage OK
+v canary REJECTED approvals sre
+v canary OK
+v prod REJECTED approvals sec

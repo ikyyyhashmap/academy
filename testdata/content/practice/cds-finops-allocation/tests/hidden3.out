@@ -1,0 +1,6 @@
+solo spent=800 budget=1000 pct=80 status=ALERT
+  svc 799 share=99%
+  svc2 1 share=0%
+untagged 0
+grand_total 800
+unit_cost 800000 micro-cents/request

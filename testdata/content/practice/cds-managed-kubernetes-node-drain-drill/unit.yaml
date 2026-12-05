@@ -1,0 +1,9 @@
+slug: cds-managed-kubernetes-node-drain-drill
+title: Managed Cluster Node Pool Rolling Upgrade Planner
+mode: code
+category: Cloud Platform
+difficulty: medium
+points: 100
+tags: [eks, gke, aks, node-pools, upgrades]
+time_limit_ms: 2000
+memory_limit_mb: 128

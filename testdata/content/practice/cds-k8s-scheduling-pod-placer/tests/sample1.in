@@ -1,0 +1,9 @@
+3
+node-a 4 8 -
+node-b 8 16 key=value:NoSchedule
+node-c 8 16 dedicated=team:NoSchedule
+4
+web 2 4 - -
+api 2 4 key:NoSchedule web
+batch 4 8 - web
+db 1 1 - -

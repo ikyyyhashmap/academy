@@ -1,0 +1,14 @@
+2
+LOG_LEVEL=info
+APP=web
+2
+app-config APP_
+2
+LOG_LEVEL=debug
+feature_x=on
+db-secret
+1
+password=s3cret
+2
+DB_PASS<-db-secret/password
+MISSING<-nope/key

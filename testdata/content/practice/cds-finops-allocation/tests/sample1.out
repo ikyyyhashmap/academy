@@ -1,0 +1,10 @@
+payments spent=750 budget=1000 pct=75 status=OK
+  api 400 share=53%
+  auth 50 share=6%
+  web 300 share=40%
+search spent=550 budget=500 pct=110 status=OVER
+  crawl 150 share=27%
+  idx 400 share=72%
+untagged 0
+grand_total 1300
+unit_cost 130000 micro-cents/request

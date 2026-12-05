@@ -1,0 +1,8 @@
+2
+ca 0 3650 ca
+front-proxy-client 0 365 leaf
+4
+rotate 400
+query 450 front-proxy-client
+renewca 500
+query 600 front-proxy-client

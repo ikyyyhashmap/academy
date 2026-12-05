@@ -1,0 +1,8 @@
+title: Core switch reboot with no redundancy during peak
+risk: critical
+window: Sun 03:00-02:00
+rollback: 1. power cycle
+devices: sw-core
+redundancy: no
+approval: one
+maintenance: Sun 02:00-04:00

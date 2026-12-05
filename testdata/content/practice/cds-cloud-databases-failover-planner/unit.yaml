@@ -1,0 +1,9 @@
+slug: cds-cloud-databases-failover-planner
+title: Managed Database Failover and Replica Lag Planner
+mode: code
+category: Cloud Platform
+difficulty: hard
+points: 150
+tags: [rds, read-replicas, failover, backups]
+time_limit_ms: 2000
+memory_limit_mb: 128

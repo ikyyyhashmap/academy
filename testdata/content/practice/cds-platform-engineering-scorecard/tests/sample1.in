@@ -1,0 +1,7 @@
+4 2
+pipeline 4 3
+dashboard 2 5
+checkout 5 20 pipeline
+payments 6 30 pipeline,dashboard
+search 3 4 -
+data 2 12 dashboard

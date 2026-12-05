@@ -1,0 +1,5 @@
+api score=100 tier=critical depth=1 missing=none
+auth score=100 tier=critical depth=0 missing=none
+billing score=100 tier=tier2 depth=2 missing=none
+index score=80 tier=tier2 depth=0 missing=runbook
+search score=80 tier=tier2 depth=1 missing=oncall

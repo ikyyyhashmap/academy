@@ -1,0 +1,14 @@
+5
+*.example.com /api api-svc
+*.example.com / web-svc
+api.example.com /api/v1 api-v1
+* / fallback
+example.com / root
+7
+api.example.com /api/v1/users
+api.example.com /api
+www.example.com /api/x
+www.example.com /
+a.b.example.com /deep
+other.org /
+example.com /api

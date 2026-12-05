@@ -1,0 +1,1 @@
+{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"labels":{"app":"web","env":"blue","tier":"prod"},"name":"web"},"spec":{"containers":[{"image":"nginx:1.27","name":"web","ports":[{"containerPort":80}]},{"image":"envoy:1.30","name":"sidecar"}],"replicas":4}}

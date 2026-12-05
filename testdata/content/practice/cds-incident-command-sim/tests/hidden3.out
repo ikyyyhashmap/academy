@@ -1,0 +1,8 @@
+time_to_ic 5
+time_to_mitigation 60
+severity 4
+updates 1
+max_gap 20
+violations 2
+- resolved_before_mitigation
+- cadence_gap at 520 gap 20

@@ -1,0 +1,9 @@
+slug: ne-change-mgmt-risk-gate
+title: 'Change Request Risk Gate & Rollback Validator'
+mode: code
+category: SRE & Reliability
+difficulty: medium
+points: 100
+tags: [change-management, risk, runbook, validation]
+time_limit_ms: 2000
+memory_limit_mb: 128

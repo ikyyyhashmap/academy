@@ -1,0 +1,11 @@
+ACK 100 100
+ACK 100 100
+ACK 150 100
+ACK 150 100
+WINDOW 50
+ACK 150 50
+WINDOW 1000
+delivered 150
+duplicates 1
+drops 2
+out-of-order 0

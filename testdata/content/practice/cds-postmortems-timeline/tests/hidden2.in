@@ -1,0 +1,6 @@
+4
+10:00 deploy deploy-v7
+10:20 config change feature-flag-x=on
+11:40 prom ALERT latency
+12:00 chat mitigate rolled-back-v7
+0

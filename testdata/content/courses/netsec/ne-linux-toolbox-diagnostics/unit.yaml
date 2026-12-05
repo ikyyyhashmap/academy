@@ -1,0 +1,9 @@
+slug: ne-linux-toolbox-diagnostics
+title: Linux Network Diagnostics With iproute2, ss, curl & tcpdump
+mode: network
+category: Network Automation
+difficulty: easy
+points: 100
+tags: [linux, iproute2, tcpdump, diagnostics, fundamentals]
+topology: topology.yaml
+grader: grade.sh

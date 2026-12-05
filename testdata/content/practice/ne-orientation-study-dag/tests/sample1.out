@@ -1,0 +1,4 @@
+Phase 1: eth linux tcp
+Phase 2: ipv6 ospf
+Phase 3: bgp
+Critical path: 4 eth -> tcp -> ipv6 -> bgp

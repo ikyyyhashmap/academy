@@ -1,0 +1,12 @@
+1
+level root
+2
+Allow a:s3:* r:arn:aws:s3:::b/*
+Deny a:s3:Delete* r:*
+1
+aws:RequestedRegion eu-west-1
+4
+s3:GetObject arn:aws:s3:::b/x
+s3:DeleteObject arn:aws:s3:::b/x
+s3:PutObject arn:aws:s3:::c/x
+s3:ListBucket arn:aws:s3:::b

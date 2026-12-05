@@ -1,0 +1,9 @@
+slug: ne-k8s-net-service-policy
+title: 'Kubernetes Service & NetworkPolicy Resolver'
+mode: code
+category: Kubernetes
+difficulty: hard
+points: 150
+tags: [kubernetes, networkpolicy, services, cilium]
+time_limit_ms: 3000
+memory_limit_mb: 256

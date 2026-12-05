@@ -1,0 +1,7 @@
+ACK 400 1000
+ACK 400 800
+WINDOW 300
+delivered 400
+duplicates 0
+drops 0
+out-of-order 1

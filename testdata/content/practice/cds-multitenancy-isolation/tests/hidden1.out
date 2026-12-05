@@ -1,0 +1,5 @@
+x ADMITTED tenant=t1
+y REJECTED cpu-quota 1+1>1
+FLOW a->b DENIED cross-tenant
+QUOTA a cpu=1/1
+QUOTA b cpu=0/1

@@ -1,0 +1,9 @@
+slug: cds-k8s-workloads-rolling-update-drill
+title: Deployment Rolling Update Simulator
+mode: code
+category: Kubernetes
+difficulty: easy
+points: 60
+tags: [kubernetes, deployment, rolling-update, workloads]
+time_limit_ms: 2000
+memory_limit_mb: 128

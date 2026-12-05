@@ -1,0 +1,9 @@
+slug: ne-orientation-study-dag
+title: 'Roadmap Study DAG: Phase Order & Critical Path'
+mode: code
+category: Network Design
+difficulty: easy
+points: 60
+tags: [roadmap, topological-sort, study-plan, dags]
+time_limit_ms: 2000
+memory_limit_mb: 128

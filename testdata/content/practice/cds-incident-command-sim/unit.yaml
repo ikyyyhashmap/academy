@@ -1,0 +1,9 @@
+slug: cds-incident-command-sim
+title: "Incident Command Timeline Audit"
+mode: code
+category: Incident Response
+difficulty: medium
+points: 100
+tags: [incident-command, oncall, communication, postmortem]
+time_limit_ms: 2000
+memory_limit_mb: 128

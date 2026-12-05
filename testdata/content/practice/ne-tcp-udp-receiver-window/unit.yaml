@@ -1,0 +1,9 @@
+slug: ne-tcp-udp-receiver-window
+title: 'TCP Receiver Window Simulator'
+mode: code
+category: Networking (CS)
+difficulty: medium
+points: 100
+tags: [tcp, sliding-window, flow-control, reliability]
+time_limit_ms: 2000
+memory_limit_mb: 128

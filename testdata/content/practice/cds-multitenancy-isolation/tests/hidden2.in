@@ -1,0 +1,14 @@
+4 3
+ns1 t1 10
+ns2 t1 10
+ns3 t2 10
+ns4 t3 10
+ns1 ns3
+ns2 ns3
+ns3 ns4
+5
+flow ns1 ns2
+flow ns1 ns3
+flow ns2 ns4
+flow ns3 ns4
+flow ns4 ns1

@@ -1,0 +1,11 @@
+time_to_ic 70
+time_to_mitigation 160
+severity UNDECLARED
+updates 3
+max_gap 70
+violations 5
+- uncoordinated_update at 20
+- role_conflict sam at 70
+- ic_sla_breached
+- severity_undeclared_at_mitigation
+- cadence_gap at 150 gap 70

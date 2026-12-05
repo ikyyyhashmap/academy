@@ -1,0 +1,8 @@
+db=2 bucket=1
+100
+5
+c1 red db 1 50 80
+c2 blue db 1 50 80
+c3 red db 1 500 80
+c4 red bucket 1 50 60
+c5 red bucket 1 50 90

@@ -1,0 +1,2 @@
+DENY b kube-system/cni forbidden label debug=true
+RESULT 1 denied

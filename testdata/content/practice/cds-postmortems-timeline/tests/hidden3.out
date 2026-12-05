@@ -1,0 +1,7 @@
+detected_at 09:30
+mitigated_at 10:00
+impact_minutes 30
+changes_before_alert 0
+actions 2 open 1 unowned 0 undated 0
+blamey_action_items 1
+BLAME AI-2

@@ -1,0 +1,11 @@
+3 1
+shop-a red 4
+shop-b blue 2
+shared red 8
+shop-a shared
+4
+pod web shop-a 2
+pod api shop-b 3
+pod side shared 6
+flow shop-a shared
+flow shop-a shop-b

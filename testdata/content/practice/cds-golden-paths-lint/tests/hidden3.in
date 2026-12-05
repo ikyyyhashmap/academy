@@ -1,0 +1,9 @@
+img: {{ repo }}:{{ tag }}
+---
+2
+web
+repo=shop web=1 tag=1.2
+none
+srv
+repo=shop tag=1.3
+none

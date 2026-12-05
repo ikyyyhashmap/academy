@@ -1,0 +1,6 @@
+0
+1
+dyn csi.e.com WaitForFirstConsumer
+2
+w1 dyn 10 ReadWriteOnce Filesystem -
+w2 dyn 1 ReadWriteMany Filesystem -

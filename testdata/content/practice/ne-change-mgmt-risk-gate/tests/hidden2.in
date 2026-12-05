@@ -1,0 +1,8 @@
+title: BGP community policy update for peers
+risk: critical
+window: Tue 22:00-23:30
+rollback: 1. Remove policy. 2. soft reconfig in. 3. confirm
+devices: rtr-a,rtr-b
+redundancy: yes
+approval: net-lead, change-manager
+maintenance: Tue 21:00-23:59
